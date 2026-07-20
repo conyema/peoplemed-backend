@@ -1,3 +1,7 @@
+# Developer-specific files
+archive/
+
+
 # Logs
 logs
 *.log
