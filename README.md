@@ -1,72 +1,119 @@
 # peoplemed-backend
 
-Backend API for PeopleMed services.
+A backend API for PeopleMed built with **Node.js**, **Express.js**, **PostgreSQL** (via Docker), and **Prisma ORM**. TypeScript is configured for future migration; all API source files are currently plain JavaScript.
 
-## Local Docker development database
+---
 
-Start the local PostgreSQL database using Docker Compose:
+## Tech Stack
+
+| Layer     | Technology                           |
+| --------- | ------------------------------------ |
+| Runtime   | Node.js                              |
+| Framework | Express.js                           |
+| Database  | PostgreSQL 17-alpine (Docker)        |
+| ORM       | Prisma                               |
+| Language  | JavaScript (TypeScript config ready) |
+
+---
+
+## Prerequisites
+
+- [Node.js](https://nodejs.org/) v18+
+- [Docker](https://www.docker.com/) & Docker Compose
+- npm
+
+---
+
+## Getting Started
+
+### 1. Clone the repository
 
 ```bash
-npm run docker:dev-db
+git clone https://github.com/Conyema/peoplemed-backend.git
+cd peoplemed-backend
 ```
 
-This brings up a local PostgreSQL container with the following default connection settings:
-
-- Host: `localhost`
-- Port: `5432`
-- Database: `pmed_dev_db`
-- User: `admin`
-- Password: `password123`
-
-> If your `.env` file uses `DATABASE_URL`, set it to:
->
-> ```bash
-> DATABASE_URL="postgresql://admin:password123@localhost:5432/pmed_dev_db"
-> ```
-
-## Setup
-
-1. Install dependencies:
+### 2. Install dependencies
 
 ```bash
 npm install
 ```
 
-2. Create a `.env` file in the project root with at least:
+### 3. Set up environment variables
 
-```env
-PORT=5000
-NODE_ENV=development
-DATABASE_URL="postgresql://admin:password123@localhost:5432/pmed_dev_db"
+```bash
+cp .env.example .env
 ```
 
-## Run locally
+Edit `.env` with your preferred values (the defaults work out of the box with Docker Compose).
 
-Start the backend server in development mode:
+### 4. Start the PostgreSQL database
+
+```bash
+docker compose up -d
+```
+
+### 5. Generate the Prisma client
+
+```bash
+npm run db:generate
+```
+
+### 6. Run database migrations
+
+```bash
+npm run db:migrate
+```
+
+### 7. Start the development server
 
 ```bash
 npm run dev
 ```
 
-Then open `http://localhost:5000` to verify the server is running.
+The API will be available at **http://localhost:5000**.
 
-## Start production server
+---
 
-```bash
-npm start
+## Available Scripts
+
+| Script                      | Description                                  |
+| --------------------------- | -------------------------------------------- |
+| `npm start`                 | Start the server (production)                |
+| `npm run dev`               | Start with nodemon (auto-restart on change)  |
+| `npm run build`             | Compile TypeScript to `dist/`                |
+| `npm run db:generate`       | Generate the Prisma client                   |
+| `npm run db:migrate`        | Create and apply a new migration (dev)       |
+| `npm run db:migrate:deploy` | Apply pending migrations (production)        |
+| `npm run db:push`           | Push schema changes without a migration file |
+| `npm run db:studio`         | Open Prisma Studio (database GUI)            |
+
+---
+
+## API Endpoints
+
+| Method | Path      | Description                    |
+| ------ | --------- | ------------------------------ |
+| GET    | `/health` | Server & database health check |
+
+---
+
+## Project Structure
+
 ```
-
-## Prisma
-
-This project uses Prisma and reads the database connection from `DATABASE_URL`. If you make schema changes, run:
-
-```bash
-npx prisma migrate dev
-npx prisma generate
+peoplemed-backend/
+├── prisma/
+│   ├── schema.prisma       # Prisma data models
+│   └── migrations/         # Database migration history
+├── src/
+│   ├── index.js            # Server entry point
+│   ├── app.js              # Express app setup
+│   ├── lib/
+│   │   └── prisma.js       # Prisma client singleton
+│   └── routes/
+│       └── health.js       # Health-check route
+├── docker-compose.yml      # PostgreSQL 17-alpine container
+├── prisma.config.ts        # Prisma configuration
+├── tsconfig.json           # TypeScript configuration
+└── .env.example            # Environment variable template
 ```
-
-## Notes
-
-- The Docker Compose service is defined in `docker-compose.yml`.
-- The `docker:dev-db` script is configured in `package.json`.
-- The backend server entrypoint is `server.js`.

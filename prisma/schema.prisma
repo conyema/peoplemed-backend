@@ -1,13 +1,85 @@
 // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
-// Get a free hosted Postgres database in seconds: `npx create-db`
-
 generator client {
   provider = "prisma-client"
-  output   = "../generated/prisma"
+  // output   = "../src/config/prisma"
+  output   = "../prisma/generated"
 }
 
 datasource db {
   provider = "postgresql"
+}
+
+enum Role {
+  professional
+  recruiter
+  admin
+}
+
+enum VerificationStatus {
+  unverified
+  pending
+  verified
+}
+
+model User {
+  id           String         @id @default(uuid())
+  email        String         @unique
+  password     String
+  role         Role           @default(professional)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  professional Professional?
+  recruiter    Recruiter?
+  posts        Post[]
+  comments     Comment[]
+}
+
+model Professional {
+  id                 String             @id @default(uuid())
+  userId             String             @unique
+  firstName          String
+  lastName           String
+  phoneNumber        String?
+  specialization     String?
+  verificationStatus VerificationStatus @default(unverified)
+  nyscCertUrl        String?
+  licenceNumber      String?
+  user               User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Recruiter {
+  id              String   @id @default(uuid())
+  userId          String   @unique
+  firstName       String
+  lastName        String
+  institutionName String
+  institutionType String
+  phoneNumber     String?
+  location        String?
+  isVerified      Boolean  @default(false)
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Post {
+  id        String         @id @default(uuid())
+  title     String
+  content   String
+  authorId  String
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  author    User           @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  comments  Comment[]
+}
+
+model Comment {
+  id        String    @id @default(uuid())
+  content   String
+  postId    String
+  authorId  String
+  replyTo   String?
+  createdAt DateTime  @default(now())
+  post      Post @relation(fields: [postId], references: [id], onDelete: Cascade)
+  author    User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
 }
