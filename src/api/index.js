@@ -3,9 +3,9 @@ const express = require("express");
 // const users = require("./users/router");
 // const auth = require("./auth/router");
 
-import authRoutes from "./routes/auth";
-import forumRoutes from "./routes/forum";
-import { healthCheck } from "./routes/health";
+import authRoutes from "./auth/auth.route";
+import forumRoutes from "./forum/forum.route";
+import { healthCheck } from "../lib/healthCheck";
 
 const api = express();
 
@@ -13,7 +13,7 @@ const api = express();
 // api.use("/users", users);
 // api.use("/auth", auth);
 api.get("/health", healthCheck);
-api.use("/auth", authRoutes);
-api.use("/forum", forumRoutes);
+//api.use("/auth", authRoutes);
+//api.use("/forum", forumRoutes);
 
 export default api;

@@ -2,10 +2,10 @@ import express from "express";
 import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import rateLimit from "express-rate-limit";
-import prisma from "../../lib/prisma";
+import prisma from "../../lib/prisma.js";
 
 // Import validation schemas and middleware
-import validate from "../../lib/validator.js";
+import validate from "../../../archive/validator.js";
 import { registerSchema, signInSchema } from "../../lib/schemas.js";
 import { access } from "node:fs";
 
