@@ -1,56 +1,49 @@
 // src/lib/utils/schemas.js
 import { z } from "zod";
 
-// 1. User Registration Schema
+// User Registration Schema
 export const registerSchema = {
     body: z
         .object({
-            email: z.string().email("Invalid email address"),
+            email: z.email({ error: "Please enter a valid email." }).trim(),
             password: z
                 .string()
-                .min(6, "Password must be at least 6 characters long"),
-            role: z
-                .enum(["professional", "recruiter"], {
-                    errorMap: () => ({
-                        message:
-                            "Role must be either professional or recruiter",
-                    }),
+                .min(8, { error: "Be at least 8 characters long" })
+                .regex(/[a-zA-Z]/, { error: "Contain at least one letter." })
+                .regex(/[0-9]/, { error: "Contain at least one number." })
+                .regex(/[^a-zA-Z0-9]/, {
+                    error: "Contain at least one special character.",
                 })
+                .trim(),
+            role: z.enum(["professional", "recruiter"]),
+            firstName: z
+                .string()
+                .min(2, { error: "Name must be at least 2 characters long." })
+                .trim()
                 .optional(),
-            phoneNumber: z.string().optional(),
-
-            // Professional fields
-            fullName: z.string().optional(),
+            lastName: z
+                .string()
+                .min(2, { error: "Name must be at least 2 characters long." })
+                .trim()
+                .optional(),
             medicalProfession: z.string().optional(),
 
             // Recruiter fields
-            companyName: z.string().optional(),
+            institutionName: z.string().optional(),
+            institutionType: z.string().optional(),
             location: z.string().optional(),
         })
         .refine(
             (data) => {
-                if (data.role === "professional") {
-                    return !!data.fullName && !!data.medicalProfession;
-                }
-                return true;
-            },
-            {
-                message:
-                    "fullName and medicalProfession are required for professional role",
-                path: ["fullName"],
-            },
-        )
-        .refine(
-            (data) => {
                 if (data.role === "recruiter") {
-                    return !!data.companyName && !!data.location;
+                    return !!data.institutionName && !!data.location;
                 }
                 return true;
             },
             {
                 message:
-                    "companyName and location are required for recruiter role",
-                path: ["companyName"],
+                    "institutionName and location are required for recruiter role",
+                path: ["institutionName"],
             },
         ),
 };

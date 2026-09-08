@@ -1,7 +1,10 @@
 require("dotenv").config();
 
+import Debug from "debug";
 import app from "./app";
-const debug = require("debug")("app:server");
+
+// const debug = require("debug")("app:server");
+const debug = Debug("app:server");
 
 const PORT = process.env.PORT || 5000;
 

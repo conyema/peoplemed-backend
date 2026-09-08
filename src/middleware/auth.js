@@ -1,8 +1,10 @@
 import jwt from "jsonwebtoken";
-import debug from "debug";
+import Debug from "debug";
+
+const debug = Debug("app:authentication");
 
 /**
- *  Verifies user authentication with JWT
+ *  Verify user authentication with JWT
  */
 export const authJWT = (req, res, next) => {
     const authHeader = req.headers.authorization;
@@ -18,7 +20,7 @@ export const authJWT = (req, res, next) => {
 
     try {
         const token = authHeader.split(" ")[1];
-        const decodedUser = jwt.verify(token, secret);
+        const decodedUser = jwt.verify(token, authSecret);
 
         req.user = decodedUser;
         next();

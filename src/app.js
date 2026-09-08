@@ -5,7 +5,7 @@ import { config } from "dotenv";
 import logger from "morgan";
 import helmet from "helmet";
 
-import errorHandler from "./lib/errorHandler";
+import errorHandler from "./middleware/errorHandler";
 import api from "./api/index";
 
 const app = express();

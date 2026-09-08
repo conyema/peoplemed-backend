@@ -12,8 +12,9 @@ const api = express();
 // API routes
 // api.use("/users", users);
 // api.use("/auth", auth);
+
 api.get("/health", healthCheck);
-//api.use("/auth", authRoutes);
-//api.use("/forum", forumRoutes);
+api.use("/auth", authRoutes);
+api.use("/forum", forumRoutes);
 
 export default api;

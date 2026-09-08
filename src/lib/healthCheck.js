@@ -1,5 +1,7 @@
+import Debug from "debug";
 import prisma from "../../src/lib/prisma";
-import debug from "debug";
+
+const debug = Debug("app:health-check");
 
 /**
  * GET /health
@@ -10,7 +12,7 @@ export const healthCheck = async (req, res) => {
         await prisma.$queryRaw`SELECT 1`;
         res.status(200).json({
             // status: "ok",
-            status: "success",
+            success: true,
             database: "connected",
             // message: "connected",
             timestamp: new Date().toISOString(),
@@ -20,7 +22,7 @@ export const healthCheck = async (req, res) => {
         debug("Health Check Error: %o", error);
 
         res.status(500).json({
-            status: "error",
+            success: false,
             database: "disconnected",
             // message: error.message,
             timestamp: new Date().toISOString(),
