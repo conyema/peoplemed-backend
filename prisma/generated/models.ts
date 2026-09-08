@@ -11,6 +11,6 @@
 export type * from './models/User.ts'
 export type * from './models/Professional.ts'
 export type * from './models/Recruiter.ts'
-export type * from './models/ForumPost.ts'
-export type * from './models/ForumComment.ts'
+export type * from './models/Post.ts'
+export type * from './models/Comment.ts'
 export type * from './commonInputTypes.ts'

@@ -27,8 +27,10 @@ export type AggregateProfessional = {
 export type ProfessionalMinAggregateOutputType = {
   id: string | null
   userId: string | null
-  fullName: string | null
+  firstName: string | null
+  lastName: string | null
   phoneNumber: string | null
+  location: string | null
   specialization: string | null
   verificationStatus: $Enums.VerificationStatus | null
   nyscCertUrl: string | null
@@ -38,8 +40,10 @@ export type ProfessionalMinAggregateOutputType = {
 export type ProfessionalMaxAggregateOutputType = {
   id: string | null
   userId: string | null
-  fullName: string | null
+  firstName: string | null
+  lastName: string | null
   phoneNumber: string | null
+  location: string | null
   specialization: string | null
   verificationStatus: $Enums.VerificationStatus | null
   nyscCertUrl: string | null
@@ -49,8 +53,10 @@ export type ProfessionalMaxAggregateOutputType = {
 export type ProfessionalCountAggregateOutputType = {
   id: number
   userId: number
-  fullName: number
+  firstName: number
+  lastName: number
   phoneNumber: number
+  location: number
   specialization: number
   verificationStatus: number
   nyscCertUrl: number
@@ -62,8 +68,10 @@ export type ProfessionalCountAggregateOutputType = {
 export type ProfessionalMinAggregateInputType = {
   id?: true
   userId?: true
-  fullName?: true
+  firstName?: true
+  lastName?: true
   phoneNumber?: true
+  location?: true
   specialization?: true
   verificationStatus?: true
   nyscCertUrl?: true
@@ -73,8 +81,10 @@ export type ProfessionalMinAggregateInputType = {
 export type ProfessionalMaxAggregateInputType = {
   id?: true
   userId?: true
-  fullName?: true
+  firstName?: true
+  lastName?: true
   phoneNumber?: true
+  location?: true
   specialization?: true
   verificationStatus?: true
   nyscCertUrl?: true
@@ -84,8 +94,10 @@ export type ProfessionalMaxAggregateInputType = {
 export type ProfessionalCountAggregateInputType = {
   id?: true
   userId?: true
-  fullName?: true
+  firstName?: true
+  lastName?: true
   phoneNumber?: true
+  location?: true
   specialization?: true
   verificationStatus?: true
   nyscCertUrl?: true
@@ -168,8 +180,10 @@ export type ProfessionalGroupByArgs<ExtArgs extends runtime.Types.Extensions.Int
 export type ProfessionalGroupByOutputType = {
   id: string
   userId: string
-  fullName: string
+  firstName: string
+  lastName: string
   phoneNumber: string | null
+  location: string | null
   specialization: string | null
   verificationStatus: $Enums.VerificationStatus
   nyscCertUrl: string | null
@@ -200,8 +214,10 @@ export type ProfessionalWhereInput = {
   NOT?: Prisma.ProfessionalWhereInput | Prisma.ProfessionalWhereInput[]
   id?: Prisma.StringFilter<"Professional"> | string
   userId?: Prisma.StringFilter<"Professional"> | string
-  fullName?: Prisma.StringFilter<"Professional"> | string
+  firstName?: Prisma.StringFilter<"Professional"> | string
+  lastName?: Prisma.StringFilter<"Professional"> | string
   phoneNumber?: Prisma.StringNullableFilter<"Professional"> | string | null
+  location?: Prisma.StringNullableFilter<"Professional"> | string | null
   specialization?: Prisma.StringNullableFilter<"Professional"> | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFilter<"Professional"> | $Enums.VerificationStatus
   nyscCertUrl?: Prisma.StringNullableFilter<"Professional"> | string | null
@@ -212,8 +228,10 @@ export type ProfessionalWhereInput = {
 export type ProfessionalOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  fullName?: Prisma.SortOrder
+  firstName?: Prisma.SortOrder
+  lastName?: Prisma.SortOrder
   phoneNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  location?: Prisma.SortOrderInput | Prisma.SortOrder
   specialization?: Prisma.SortOrderInput | Prisma.SortOrder
   verificationStatus?: Prisma.SortOrder
   nyscCertUrl?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -227,8 +245,10 @@ export type ProfessionalWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.ProfessionalWhereInput | Prisma.ProfessionalWhereInput[]
   OR?: Prisma.ProfessionalWhereInput[]
   NOT?: Prisma.ProfessionalWhereInput | Prisma.ProfessionalWhereInput[]
-  fullName?: Prisma.StringFilter<"Professional"> | string
+  firstName?: Prisma.StringFilter<"Professional"> | string
+  lastName?: Prisma.StringFilter<"Professional"> | string
   phoneNumber?: Prisma.StringNullableFilter<"Professional"> | string | null
+  location?: Prisma.StringNullableFilter<"Professional"> | string | null
   specialization?: Prisma.StringNullableFilter<"Professional"> | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFilter<"Professional"> | $Enums.VerificationStatus
   nyscCertUrl?: Prisma.StringNullableFilter<"Professional"> | string | null
@@ -239,8 +259,10 @@ export type ProfessionalWhereUniqueInput = Prisma.AtLeast<{
 export type ProfessionalOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  fullName?: Prisma.SortOrder
+  firstName?: Prisma.SortOrder
+  lastName?: Prisma.SortOrder
   phoneNumber?: Prisma.SortOrderInput | Prisma.SortOrder
+  location?: Prisma.SortOrderInput | Prisma.SortOrder
   specialization?: Prisma.SortOrderInput | Prisma.SortOrder
   verificationStatus?: Prisma.SortOrder
   nyscCertUrl?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -256,8 +278,10 @@ export type ProfessionalScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ProfessionalScalarWhereWithAggregatesInput | Prisma.ProfessionalScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Professional"> | string
   userId?: Prisma.StringWithAggregatesFilter<"Professional"> | string
-  fullName?: Prisma.StringWithAggregatesFilter<"Professional"> | string
+  firstName?: Prisma.StringWithAggregatesFilter<"Professional"> | string
+  lastName?: Prisma.StringWithAggregatesFilter<"Professional"> | string
   phoneNumber?: Prisma.StringNullableWithAggregatesFilter<"Professional"> | string | null
+  location?: Prisma.StringNullableWithAggregatesFilter<"Professional"> | string | null
   specialization?: Prisma.StringNullableWithAggregatesFilter<"Professional"> | string | null
   verificationStatus?: Prisma.EnumVerificationStatusWithAggregatesFilter<"Professional"> | $Enums.VerificationStatus
   nyscCertUrl?: Prisma.StringNullableWithAggregatesFilter<"Professional"> | string | null
@@ -266,8 +290,10 @@ export type ProfessionalScalarWhereWithAggregatesInput = {
 
 export type ProfessionalCreateInput = {
   id?: string
-  fullName: string
+  firstName: string
+  lastName: string
   phoneNumber?: string | null
+  location?: string | null
   specialization?: string | null
   verificationStatus?: $Enums.VerificationStatus
   nyscCertUrl?: string | null
@@ -278,8 +304,10 @@ export type ProfessionalCreateInput = {
 export type ProfessionalUncheckedCreateInput = {
   id?: string
   userId: string
-  fullName: string
+  firstName: string
+  lastName: string
   phoneNumber?: string | null
+  location?: string | null
   specialization?: string | null
   verificationStatus?: $Enums.VerificationStatus
   nyscCertUrl?: string | null
@@ -288,8 +316,10 @@ export type ProfessionalUncheckedCreateInput = {
 
 export type ProfessionalUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   nyscCertUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -300,8 +330,10 @@ export type ProfessionalUpdateInput = {
 export type ProfessionalUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   nyscCertUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -311,8 +343,10 @@ export type ProfessionalUncheckedUpdateInput = {
 export type ProfessionalCreateManyInput = {
   id?: string
   userId: string
-  fullName: string
+  firstName: string
+  lastName: string
   phoneNumber?: string | null
+  location?: string | null
   specialization?: string | null
   verificationStatus?: $Enums.VerificationStatus
   nyscCertUrl?: string | null
@@ -321,8 +355,10 @@ export type ProfessionalCreateManyInput = {
 
 export type ProfessionalUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   nyscCertUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -332,8 +368,10 @@ export type ProfessionalUpdateManyMutationInput = {
 export type ProfessionalUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   nyscCertUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -348,8 +386,10 @@ export type ProfessionalNullableScalarRelationFilter = {
 export type ProfessionalCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  fullName?: Prisma.SortOrder
+  firstName?: Prisma.SortOrder
+  lastName?: Prisma.SortOrder
   phoneNumber?: Prisma.SortOrder
+  location?: Prisma.SortOrder
   specialization?: Prisma.SortOrder
   verificationStatus?: Prisma.SortOrder
   nyscCertUrl?: Prisma.SortOrder
@@ -359,8 +399,10 @@ export type ProfessionalCountOrderByAggregateInput = {
 export type ProfessionalMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  fullName?: Prisma.SortOrder
+  firstName?: Prisma.SortOrder
+  lastName?: Prisma.SortOrder
   phoneNumber?: Prisma.SortOrder
+  location?: Prisma.SortOrder
   specialization?: Prisma.SortOrder
   verificationStatus?: Prisma.SortOrder
   nyscCertUrl?: Prisma.SortOrder
@@ -370,8 +412,10 @@ export type ProfessionalMaxOrderByAggregateInput = {
 export type ProfessionalMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  fullName?: Prisma.SortOrder
+  firstName?: Prisma.SortOrder
+  lastName?: Prisma.SortOrder
   phoneNumber?: Prisma.SortOrder
+  location?: Prisma.SortOrder
   specialization?: Prisma.SortOrder
   verificationStatus?: Prisma.SortOrder
   nyscCertUrl?: Prisma.SortOrder
@@ -420,8 +464,10 @@ export type EnumVerificationStatusFieldUpdateOperationsInput = {
 
 export type ProfessionalCreateWithoutUserInput = {
   id?: string
-  fullName: string
+  firstName: string
+  lastName: string
   phoneNumber?: string | null
+  location?: string | null
   specialization?: string | null
   verificationStatus?: $Enums.VerificationStatus
   nyscCertUrl?: string | null
@@ -430,8 +476,10 @@ export type ProfessionalCreateWithoutUserInput = {
 
 export type ProfessionalUncheckedCreateWithoutUserInput = {
   id?: string
-  fullName: string
+  firstName: string
+  lastName: string
   phoneNumber?: string | null
+  location?: string | null
   specialization?: string | null
   verificationStatus?: $Enums.VerificationStatus
   nyscCertUrl?: string | null
@@ -456,8 +504,10 @@ export type ProfessionalUpdateToOneWithWhereWithoutUserInput = {
 
 export type ProfessionalUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   nyscCertUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -466,8 +516,10 @@ export type ProfessionalUpdateWithoutUserInput = {
 
 export type ProfessionalUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   nyscCertUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -479,8 +531,10 @@ export type ProfessionalUncheckedUpdateWithoutUserInput = {
 export type ProfessionalSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
-  fullName?: boolean
+  firstName?: boolean
+  lastName?: boolean
   phoneNumber?: boolean
+  location?: boolean
   specialization?: boolean
   verificationStatus?: boolean
   nyscCertUrl?: boolean
@@ -491,8 +545,10 @@ export type ProfessionalSelect<ExtArgs extends runtime.Types.Extensions.Internal
 export type ProfessionalSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
-  fullName?: boolean
+  firstName?: boolean
+  lastName?: boolean
   phoneNumber?: boolean
+  location?: boolean
   specialization?: boolean
   verificationStatus?: boolean
   nyscCertUrl?: boolean
@@ -503,8 +559,10 @@ export type ProfessionalSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
 export type ProfessionalSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
-  fullName?: boolean
+  firstName?: boolean
+  lastName?: boolean
   phoneNumber?: boolean
+  location?: boolean
   specialization?: boolean
   verificationStatus?: boolean
   nyscCertUrl?: boolean
@@ -515,15 +573,17 @@ export type ProfessionalSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
 export type ProfessionalSelectScalar = {
   id?: boolean
   userId?: boolean
-  fullName?: boolean
+  firstName?: boolean
+  lastName?: boolean
   phoneNumber?: boolean
+  location?: boolean
   specialization?: boolean
   verificationStatus?: boolean
   nyscCertUrl?: boolean
   licenceNumber?: boolean
 }
 
-export type ProfessionalOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "fullName" | "phoneNumber" | "specialization" | "verificationStatus" | "nyscCertUrl" | "licenceNumber", ExtArgs["result"]["professional"]>
+export type ProfessionalOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "firstName" | "lastName" | "phoneNumber" | "location" | "specialization" | "verificationStatus" | "nyscCertUrl" | "licenceNumber", ExtArgs["result"]["professional"]>
 export type ProfessionalInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -542,8 +602,10 @@ export type $ProfessionalPayload<ExtArgs extends runtime.Types.Extensions.Intern
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     userId: string
-    fullName: string
+    firstName: string
+    lastName: string
     phoneNumber: string | null
+    location: string | null
     specialization: string | null
     verificationStatus: $Enums.VerificationStatus
     nyscCertUrl: string | null
@@ -974,8 +1036,10 @@ export interface Prisma__ProfessionalClient<T, Null = never, ExtArgs extends run
 export interface ProfessionalFieldRefs {
   readonly id: Prisma.FieldRef<"Professional", 'String'>
   readonly userId: Prisma.FieldRef<"Professional", 'String'>
-  readonly fullName: Prisma.FieldRef<"Professional", 'String'>
+  readonly firstName: Prisma.FieldRef<"Professional", 'String'>
+  readonly lastName: Prisma.FieldRef<"Professional", 'String'>
   readonly phoneNumber: Prisma.FieldRef<"Professional", 'String'>
+  readonly location: Prisma.FieldRef<"Professional", 'String'>
   readonly specialization: Prisma.FieldRef<"Professional", 'String'>
   readonly verificationStatus: Prisma.FieldRef<"Professional", 'VerificationStatus'>
   readonly nyscCertUrl: Prisma.FieldRef<"Professional", 'String'>

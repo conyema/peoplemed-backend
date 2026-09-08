@@ -1,6 +1,11 @@
 import prisma from "../../lib/prisma.js";
 
-export const getUserById = async () => {};
+export const getUserById = async (userId) => {
+    return prisma.user.findUnique({
+        where: { id: userId },
+        // include: { professional: true, recruiter: true }
+    });
+};
 
 export const getUserByEmail = async (email) => {
     return prisma.user.findUnique({

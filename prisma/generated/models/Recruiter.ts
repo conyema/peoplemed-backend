@@ -27,27 +27,39 @@ export type AggregateRecruiter = {
 export type RecruiterMinAggregateOutputType = {
   id: string | null
   userId: string | null
-  companyName: string | null
+  firstName: string | null
+  lastName: string | null
   phoneNumber: string | null
   location: string | null
+  institutionName: string | null
+  institutionType: string | null
+  cacReg: string | null
   isVerified: boolean | null
 }
 
 export type RecruiterMaxAggregateOutputType = {
   id: string | null
   userId: string | null
-  companyName: string | null
+  firstName: string | null
+  lastName: string | null
   phoneNumber: string | null
   location: string | null
+  institutionName: string | null
+  institutionType: string | null
+  cacReg: string | null
   isVerified: boolean | null
 }
 
 export type RecruiterCountAggregateOutputType = {
   id: number
   userId: number
-  companyName: number
+  firstName: number
+  lastName: number
   phoneNumber: number
   location: number
+  institutionName: number
+  institutionType: number
+  cacReg: number
   isVerified: number
   _all: number
 }
@@ -56,27 +68,39 @@ export type RecruiterCountAggregateOutputType = {
 export type RecruiterMinAggregateInputType = {
   id?: true
   userId?: true
-  companyName?: true
+  firstName?: true
+  lastName?: true
   phoneNumber?: true
   location?: true
+  institutionName?: true
+  institutionType?: true
+  cacReg?: true
   isVerified?: true
 }
 
 export type RecruiterMaxAggregateInputType = {
   id?: true
   userId?: true
-  companyName?: true
+  firstName?: true
+  lastName?: true
   phoneNumber?: true
   location?: true
+  institutionName?: true
+  institutionType?: true
+  cacReg?: true
   isVerified?: true
 }
 
 export type RecruiterCountAggregateInputType = {
   id?: true
   userId?: true
-  companyName?: true
+  firstName?: true
+  lastName?: true
   phoneNumber?: true
   location?: true
+  institutionName?: true
+  institutionType?: true
+  cacReg?: true
   isVerified?: true
   _all?: true
 }
@@ -156,9 +180,13 @@ export type RecruiterGroupByArgs<ExtArgs extends runtime.Types.Extensions.Intern
 export type RecruiterGroupByOutputType = {
   id: string
   userId: string
-  companyName: string
+  firstName: string
+  lastName: string
   phoneNumber: string | null
   location: string | null
+  institutionName: string
+  institutionType: string
+  cacReg: string | null
   isVerified: boolean
   _count: RecruiterCountAggregateOutputType | null
   _min: RecruiterMinAggregateOutputType | null
@@ -186,9 +214,13 @@ export type RecruiterWhereInput = {
   NOT?: Prisma.RecruiterWhereInput | Prisma.RecruiterWhereInput[]
   id?: Prisma.StringFilter<"Recruiter"> | string
   userId?: Prisma.StringFilter<"Recruiter"> | string
-  companyName?: Prisma.StringFilter<"Recruiter"> | string
+  firstName?: Prisma.StringFilter<"Recruiter"> | string
+  lastName?: Prisma.StringFilter<"Recruiter"> | string
   phoneNumber?: Prisma.StringNullableFilter<"Recruiter"> | string | null
   location?: Prisma.StringNullableFilter<"Recruiter"> | string | null
+  institutionName?: Prisma.StringFilter<"Recruiter"> | string
+  institutionType?: Prisma.StringFilter<"Recruiter"> | string
+  cacReg?: Prisma.StringNullableFilter<"Recruiter"> | string | null
   isVerified?: Prisma.BoolFilter<"Recruiter"> | boolean
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
@@ -196,9 +228,13 @@ export type RecruiterWhereInput = {
 export type RecruiterOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  companyName?: Prisma.SortOrder
+  firstName?: Prisma.SortOrder
+  lastName?: Prisma.SortOrder
   phoneNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   location?: Prisma.SortOrderInput | Prisma.SortOrder
+  institutionName?: Prisma.SortOrder
+  institutionType?: Prisma.SortOrder
+  cacReg?: Prisma.SortOrderInput | Prisma.SortOrder
   isVerified?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
 }
@@ -209,9 +245,13 @@ export type RecruiterWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.RecruiterWhereInput | Prisma.RecruiterWhereInput[]
   OR?: Prisma.RecruiterWhereInput[]
   NOT?: Prisma.RecruiterWhereInput | Prisma.RecruiterWhereInput[]
-  companyName?: Prisma.StringFilter<"Recruiter"> | string
+  firstName?: Prisma.StringFilter<"Recruiter"> | string
+  lastName?: Prisma.StringFilter<"Recruiter"> | string
   phoneNumber?: Prisma.StringNullableFilter<"Recruiter"> | string | null
   location?: Prisma.StringNullableFilter<"Recruiter"> | string | null
+  institutionName?: Prisma.StringFilter<"Recruiter"> | string
+  institutionType?: Prisma.StringFilter<"Recruiter"> | string
+  cacReg?: Prisma.StringNullableFilter<"Recruiter"> | string | null
   isVerified?: Prisma.BoolFilter<"Recruiter"> | boolean
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id" | "userId">
@@ -219,9 +259,13 @@ export type RecruiterWhereUniqueInput = Prisma.AtLeast<{
 export type RecruiterOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  companyName?: Prisma.SortOrder
+  firstName?: Prisma.SortOrder
+  lastName?: Prisma.SortOrder
   phoneNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   location?: Prisma.SortOrderInput | Prisma.SortOrder
+  institutionName?: Prisma.SortOrder
+  institutionType?: Prisma.SortOrder
+  cacReg?: Prisma.SortOrderInput | Prisma.SortOrder
   isVerified?: Prisma.SortOrder
   _count?: Prisma.RecruiterCountOrderByAggregateInput
   _max?: Prisma.RecruiterMaxOrderByAggregateInput
@@ -234,17 +278,25 @@ export type RecruiterScalarWhereWithAggregatesInput = {
   NOT?: Prisma.RecruiterScalarWhereWithAggregatesInput | Prisma.RecruiterScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"Recruiter"> | string
   userId?: Prisma.StringWithAggregatesFilter<"Recruiter"> | string
-  companyName?: Prisma.StringWithAggregatesFilter<"Recruiter"> | string
+  firstName?: Prisma.StringWithAggregatesFilter<"Recruiter"> | string
+  lastName?: Prisma.StringWithAggregatesFilter<"Recruiter"> | string
   phoneNumber?: Prisma.StringNullableWithAggregatesFilter<"Recruiter"> | string | null
   location?: Prisma.StringNullableWithAggregatesFilter<"Recruiter"> | string | null
+  institutionName?: Prisma.StringWithAggregatesFilter<"Recruiter"> | string
+  institutionType?: Prisma.StringWithAggregatesFilter<"Recruiter"> | string
+  cacReg?: Prisma.StringNullableWithAggregatesFilter<"Recruiter"> | string | null
   isVerified?: Prisma.BoolWithAggregatesFilter<"Recruiter"> | boolean
 }
 
 export type RecruiterCreateInput = {
   id?: string
-  companyName: string
+  firstName: string
+  lastName: string
   phoneNumber?: string | null
   location?: string | null
+  institutionName: string
+  institutionType: string
+  cacReg?: string | null
   isVerified?: boolean
   user: Prisma.UserCreateNestedOneWithoutRecruiterInput
 }
@@ -252,17 +304,25 @@ export type RecruiterCreateInput = {
 export type RecruiterUncheckedCreateInput = {
   id?: string
   userId: string
-  companyName: string
+  firstName: string
+  lastName: string
   phoneNumber?: string | null
   location?: string | null
+  institutionName: string
+  institutionType: string
+  cacReg?: string | null
   isVerified?: boolean
 }
 
 export type RecruiterUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  companyName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institutionName?: Prisma.StringFieldUpdateOperationsInput | string
+  institutionType?: Prisma.StringFieldUpdateOperationsInput | string
+  cacReg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   user?: Prisma.UserUpdateOneRequiredWithoutRecruiterNestedInput
 }
@@ -270,35 +330,51 @@ export type RecruiterUpdateInput = {
 export type RecruiterUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  companyName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institutionName?: Prisma.StringFieldUpdateOperationsInput | string
+  institutionType?: Prisma.StringFieldUpdateOperationsInput | string
+  cacReg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type RecruiterCreateManyInput = {
   id?: string
   userId: string
-  companyName: string
+  firstName: string
+  lastName: string
   phoneNumber?: string | null
   location?: string | null
+  institutionName: string
+  institutionType: string
+  cacReg?: string | null
   isVerified?: boolean
 }
 
 export type RecruiterUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  companyName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institutionName?: Prisma.StringFieldUpdateOperationsInput | string
+  institutionType?: Prisma.StringFieldUpdateOperationsInput | string
+  cacReg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type RecruiterUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   userId?: Prisma.StringFieldUpdateOperationsInput | string
-  companyName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institutionName?: Prisma.StringFieldUpdateOperationsInput | string
+  institutionType?: Prisma.StringFieldUpdateOperationsInput | string
+  cacReg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
@@ -310,27 +386,39 @@ export type RecruiterNullableScalarRelationFilter = {
 export type RecruiterCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  companyName?: Prisma.SortOrder
+  firstName?: Prisma.SortOrder
+  lastName?: Prisma.SortOrder
   phoneNumber?: Prisma.SortOrder
   location?: Prisma.SortOrder
+  institutionName?: Prisma.SortOrder
+  institutionType?: Prisma.SortOrder
+  cacReg?: Prisma.SortOrder
   isVerified?: Prisma.SortOrder
 }
 
 export type RecruiterMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  companyName?: Prisma.SortOrder
+  firstName?: Prisma.SortOrder
+  lastName?: Prisma.SortOrder
   phoneNumber?: Prisma.SortOrder
   location?: Prisma.SortOrder
+  institutionName?: Prisma.SortOrder
+  institutionType?: Prisma.SortOrder
+  cacReg?: Prisma.SortOrder
   isVerified?: Prisma.SortOrder
 }
 
 export type RecruiterMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
-  companyName?: Prisma.SortOrder
+  firstName?: Prisma.SortOrder
+  lastName?: Prisma.SortOrder
   phoneNumber?: Prisma.SortOrder
   location?: Prisma.SortOrder
+  institutionName?: Prisma.SortOrder
+  institutionType?: Prisma.SortOrder
+  cacReg?: Prisma.SortOrder
   isVerified?: Prisma.SortOrder
 }
 
@@ -372,17 +460,25 @@ export type BoolFieldUpdateOperationsInput = {
 
 export type RecruiterCreateWithoutUserInput = {
   id?: string
-  companyName: string
+  firstName: string
+  lastName: string
   phoneNumber?: string | null
   location?: string | null
+  institutionName: string
+  institutionType: string
+  cacReg?: string | null
   isVerified?: boolean
 }
 
 export type RecruiterUncheckedCreateWithoutUserInput = {
   id?: string
-  companyName: string
+  firstName: string
+  lastName: string
   phoneNumber?: string | null
   location?: string | null
+  institutionName: string
+  institutionType: string
+  cacReg?: string | null
   isVerified?: boolean
 }
 
@@ -404,17 +500,25 @@ export type RecruiterUpdateToOneWithWhereWithoutUserInput = {
 
 export type RecruiterUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  companyName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institutionName?: Prisma.StringFieldUpdateOperationsInput | string
+  institutionType?: Prisma.StringFieldUpdateOperationsInput | string
+  cacReg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type RecruiterUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
-  companyName?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institutionName?: Prisma.StringFieldUpdateOperationsInput | string
+  institutionType?: Prisma.StringFieldUpdateOperationsInput | string
+  cacReg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
@@ -423,9 +527,13 @@ export type RecruiterUncheckedUpdateWithoutUserInput = {
 export type RecruiterSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
-  companyName?: boolean
+  firstName?: boolean
+  lastName?: boolean
   phoneNumber?: boolean
   location?: boolean
+  institutionName?: boolean
+  institutionType?: boolean
+  cacReg?: boolean
   isVerified?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["recruiter"]>
@@ -433,9 +541,13 @@ export type RecruiterSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
 export type RecruiterSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
-  companyName?: boolean
+  firstName?: boolean
+  lastName?: boolean
   phoneNumber?: boolean
   location?: boolean
+  institutionName?: boolean
+  institutionType?: boolean
+  cacReg?: boolean
   isVerified?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["recruiter"]>
@@ -443,9 +555,13 @@ export type RecruiterSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ext
 export type RecruiterSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   userId?: boolean
-  companyName?: boolean
+  firstName?: boolean
+  lastName?: boolean
   phoneNumber?: boolean
   location?: boolean
+  institutionName?: boolean
+  institutionType?: boolean
+  cacReg?: boolean
   isVerified?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["recruiter"]>
@@ -453,13 +569,17 @@ export type RecruiterSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
 export type RecruiterSelectScalar = {
   id?: boolean
   userId?: boolean
-  companyName?: boolean
+  firstName?: boolean
+  lastName?: boolean
   phoneNumber?: boolean
   location?: boolean
+  institutionName?: boolean
+  institutionType?: boolean
+  cacReg?: boolean
   isVerified?: boolean
 }
 
-export type RecruiterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "companyName" | "phoneNumber" | "location" | "isVerified", ExtArgs["result"]["recruiter"]>
+export type RecruiterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "firstName" | "lastName" | "phoneNumber" | "location" | "institutionName" | "institutionType" | "cacReg" | "isVerified", ExtArgs["result"]["recruiter"]>
 export type RecruiterInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -478,9 +598,13 @@ export type $RecruiterPayload<ExtArgs extends runtime.Types.Extensions.InternalA
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     userId: string
-    companyName: string
+    firstName: string
+    lastName: string
     phoneNumber: string | null
     location: string | null
+    institutionName: string
+    institutionType: string
+    cacReg: string | null
     isVerified: boolean
   }, ExtArgs["result"]["recruiter"]>
   composites: {}
@@ -908,9 +1032,13 @@ export interface Prisma__RecruiterClient<T, Null = never, ExtArgs extends runtim
 export interface RecruiterFieldRefs {
   readonly id: Prisma.FieldRef<"Recruiter", 'String'>
   readonly userId: Prisma.FieldRef<"Recruiter", 'String'>
-  readonly companyName: Prisma.FieldRef<"Recruiter", 'String'>
+  readonly firstName: Prisma.FieldRef<"Recruiter", 'String'>
+  readonly lastName: Prisma.FieldRef<"Recruiter", 'String'>
   readonly phoneNumber: Prisma.FieldRef<"Recruiter", 'String'>
   readonly location: Prisma.FieldRef<"Recruiter", 'String'>
+  readonly institutionName: Prisma.FieldRef<"Recruiter", 'String'>
+  readonly institutionType: Prisma.FieldRef<"Recruiter", 'String'>
+  readonly cacReg: Prisma.FieldRef<"Recruiter", 'String'>
   readonly isVerified: Prisma.FieldRef<"Recruiter", 'Boolean'>
 }
     

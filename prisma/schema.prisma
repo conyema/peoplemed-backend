@@ -42,6 +42,7 @@ model Professional {
   firstName          String
   lastName           String
   phoneNumber        String?
+  location           String?
   specialization     String?
   verificationStatus VerificationStatus @default(unverified)
   nyscCertUrl        String?
@@ -54,10 +55,11 @@ model Recruiter {
   userId          String   @unique
   firstName       String
   lastName        String
-  institutionName String
-  institutionType String
   phoneNumber     String?
   location        String?
+  institutionName String
+  institutionType String
+  cacReg          String?
   isVerified      Boolean  @default(false)
   user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
 }

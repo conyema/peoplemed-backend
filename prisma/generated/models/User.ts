@@ -192,8 +192,8 @@ export type UserWhereInput = {
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   professional?: Prisma.XOR<Prisma.ProfessionalNullableScalarRelationFilter, Prisma.ProfessionalWhereInput> | null
   recruiter?: Prisma.XOR<Prisma.RecruiterNullableScalarRelationFilter, Prisma.RecruiterWhereInput> | null
-  posts?: Prisma.ForumPostListRelationFilter
-  comments?: Prisma.ForumCommentListRelationFilter
+  posts?: Prisma.PostListRelationFilter
+  comments?: Prisma.CommentListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -205,8 +205,8 @@ export type UserOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   professional?: Prisma.ProfessionalOrderByWithRelationInput
   recruiter?: Prisma.RecruiterOrderByWithRelationInput
-  posts?: Prisma.ForumPostOrderByRelationAggregateInput
-  comments?: Prisma.ForumCommentOrderByRelationAggregateInput
+  posts?: Prisma.PostOrderByRelationAggregateInput
+  comments?: Prisma.CommentOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -221,8 +221,8 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   professional?: Prisma.XOR<Prisma.ProfessionalNullableScalarRelationFilter, Prisma.ProfessionalWhereInput> | null
   recruiter?: Prisma.XOR<Prisma.RecruiterNullableScalarRelationFilter, Prisma.RecruiterWhereInput> | null
-  posts?: Prisma.ForumPostListRelationFilter
-  comments?: Prisma.ForumCommentListRelationFilter
+  posts?: Prisma.PostListRelationFilter
+  comments?: Prisma.CommentListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -258,8 +258,8 @@ export type UserCreateInput = {
   updatedAt?: Date | string
   professional?: Prisma.ProfessionalCreateNestedOneWithoutUserInput
   recruiter?: Prisma.RecruiterCreateNestedOneWithoutUserInput
-  posts?: Prisma.ForumPostCreateNestedManyWithoutAuthorInput
-  comments?: Prisma.ForumCommentCreateNestedManyWithoutAuthorInput
+  posts?: Prisma.PostCreateNestedManyWithoutAuthorInput
+  comments?: Prisma.CommentCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -271,8 +271,8 @@ export type UserUncheckedCreateInput = {
   updatedAt?: Date | string
   professional?: Prisma.ProfessionalUncheckedCreateNestedOneWithoutUserInput
   recruiter?: Prisma.RecruiterUncheckedCreateNestedOneWithoutUserInput
-  posts?: Prisma.ForumPostUncheckedCreateNestedManyWithoutAuthorInput
-  comments?: Prisma.ForumCommentUncheckedCreateNestedManyWithoutAuthorInput
+  posts?: Prisma.PostUncheckedCreateNestedManyWithoutAuthorInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUpdateInput = {
@@ -284,8 +284,8 @@ export type UserUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   professional?: Prisma.ProfessionalUpdateOneWithoutUserNestedInput
   recruiter?: Prisma.RecruiterUpdateOneWithoutUserNestedInput
-  posts?: Prisma.ForumPostUpdateManyWithoutAuthorNestedInput
-  comments?: Prisma.ForumCommentUpdateManyWithoutAuthorNestedInput
+  posts?: Prisma.PostUpdateManyWithoutAuthorNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -297,8 +297,8 @@ export type UserUncheckedUpdateInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   professional?: Prisma.ProfessionalUncheckedUpdateOneWithoutUserNestedInput
   recruiter?: Prisma.RecruiterUncheckedUpdateOneWithoutUserNestedInput
-  posts?: Prisma.ForumPostUncheckedUpdateManyWithoutAuthorNestedInput
-  comments?: Prisma.ForumCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  posts?: Prisma.PostUncheckedUpdateManyWithoutAuthorNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -436,8 +436,8 @@ export type UserCreateWithoutProfessionalInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   recruiter?: Prisma.RecruiterCreateNestedOneWithoutUserInput
-  posts?: Prisma.ForumPostCreateNestedManyWithoutAuthorInput
-  comments?: Prisma.ForumCommentCreateNestedManyWithoutAuthorInput
+  posts?: Prisma.PostCreateNestedManyWithoutAuthorInput
+  comments?: Prisma.CommentCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateWithoutProfessionalInput = {
@@ -448,8 +448,8 @@ export type UserUncheckedCreateWithoutProfessionalInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   recruiter?: Prisma.RecruiterUncheckedCreateNestedOneWithoutUserInput
-  posts?: Prisma.ForumPostUncheckedCreateNestedManyWithoutAuthorInput
-  comments?: Prisma.ForumCommentUncheckedCreateNestedManyWithoutAuthorInput
+  posts?: Prisma.PostUncheckedCreateNestedManyWithoutAuthorInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserCreateOrConnectWithoutProfessionalInput = {
@@ -476,8 +476,8 @@ export type UserUpdateWithoutProfessionalInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recruiter?: Prisma.RecruiterUpdateOneWithoutUserNestedInput
-  posts?: Prisma.ForumPostUpdateManyWithoutAuthorNestedInput
-  comments?: Prisma.ForumCommentUpdateManyWithoutAuthorNestedInput
+  posts?: Prisma.PostUpdateManyWithoutAuthorNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutProfessionalInput = {
@@ -488,8 +488,8 @@ export type UserUncheckedUpdateWithoutProfessionalInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   recruiter?: Prisma.RecruiterUncheckedUpdateOneWithoutUserNestedInput
-  posts?: Prisma.ForumPostUncheckedUpdateManyWithoutAuthorNestedInput
-  comments?: Prisma.ForumCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  posts?: Prisma.PostUncheckedUpdateManyWithoutAuthorNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateWithoutRecruiterInput = {
@@ -500,8 +500,8 @@ export type UserCreateWithoutRecruiterInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   professional?: Prisma.ProfessionalCreateNestedOneWithoutUserInput
-  posts?: Prisma.ForumPostCreateNestedManyWithoutAuthorInput
-  comments?: Prisma.ForumCommentCreateNestedManyWithoutAuthorInput
+  posts?: Prisma.PostCreateNestedManyWithoutAuthorInput
+  comments?: Prisma.CommentCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateWithoutRecruiterInput = {
@@ -512,8 +512,8 @@ export type UserUncheckedCreateWithoutRecruiterInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   professional?: Prisma.ProfessionalUncheckedCreateNestedOneWithoutUserInput
-  posts?: Prisma.ForumPostUncheckedCreateNestedManyWithoutAuthorInput
-  comments?: Prisma.ForumCommentUncheckedCreateNestedManyWithoutAuthorInput
+  posts?: Prisma.PostUncheckedCreateNestedManyWithoutAuthorInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserCreateOrConnectWithoutRecruiterInput = {
@@ -540,8 +540,8 @@ export type UserUpdateWithoutRecruiterInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   professional?: Prisma.ProfessionalUpdateOneWithoutUserNestedInput
-  posts?: Prisma.ForumPostUpdateManyWithoutAuthorNestedInput
-  comments?: Prisma.ForumCommentUpdateManyWithoutAuthorNestedInput
+  posts?: Prisma.PostUpdateManyWithoutAuthorNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutRecruiterInput = {
@@ -552,8 +552,8 @@ export type UserUncheckedUpdateWithoutRecruiterInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   professional?: Prisma.ProfessionalUncheckedUpdateOneWithoutUserNestedInput
-  posts?: Prisma.ForumPostUncheckedUpdateManyWithoutAuthorNestedInput
-  comments?: Prisma.ForumCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  posts?: Prisma.PostUncheckedUpdateManyWithoutAuthorNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateWithoutPostsInput = {
@@ -565,7 +565,7 @@ export type UserCreateWithoutPostsInput = {
   updatedAt?: Date | string
   professional?: Prisma.ProfessionalCreateNestedOneWithoutUserInput
   recruiter?: Prisma.RecruiterCreateNestedOneWithoutUserInput
-  comments?: Prisma.ForumCommentCreateNestedManyWithoutAuthorInput
+  comments?: Prisma.CommentCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateWithoutPostsInput = {
@@ -577,7 +577,7 @@ export type UserUncheckedCreateWithoutPostsInput = {
   updatedAt?: Date | string
   professional?: Prisma.ProfessionalUncheckedCreateNestedOneWithoutUserInput
   recruiter?: Prisma.RecruiterUncheckedCreateNestedOneWithoutUserInput
-  comments?: Prisma.ForumCommentUncheckedCreateNestedManyWithoutAuthorInput
+  comments?: Prisma.CommentUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserCreateOrConnectWithoutPostsInput = {
@@ -605,7 +605,7 @@ export type UserUpdateWithoutPostsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   professional?: Prisma.ProfessionalUpdateOneWithoutUserNestedInput
   recruiter?: Prisma.RecruiterUpdateOneWithoutUserNestedInput
-  comments?: Prisma.ForumCommentUpdateManyWithoutAuthorNestedInput
+  comments?: Prisma.CommentUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutPostsInput = {
@@ -617,7 +617,7 @@ export type UserUncheckedUpdateWithoutPostsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   professional?: Prisma.ProfessionalUncheckedUpdateOneWithoutUserNestedInput
   recruiter?: Prisma.RecruiterUncheckedUpdateOneWithoutUserNestedInput
-  comments?: Prisma.ForumCommentUncheckedUpdateManyWithoutAuthorNestedInput
+  comments?: Prisma.CommentUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserCreateWithoutCommentsInput = {
@@ -629,7 +629,7 @@ export type UserCreateWithoutCommentsInput = {
   updatedAt?: Date | string
   professional?: Prisma.ProfessionalCreateNestedOneWithoutUserInput
   recruiter?: Prisma.RecruiterCreateNestedOneWithoutUserInput
-  posts?: Prisma.ForumPostCreateNestedManyWithoutAuthorInput
+  posts?: Prisma.PostCreateNestedManyWithoutAuthorInput
 }
 
 export type UserUncheckedCreateWithoutCommentsInput = {
@@ -641,7 +641,7 @@ export type UserUncheckedCreateWithoutCommentsInput = {
   updatedAt?: Date | string
   professional?: Prisma.ProfessionalUncheckedCreateNestedOneWithoutUserInput
   recruiter?: Prisma.RecruiterUncheckedCreateNestedOneWithoutUserInput
-  posts?: Prisma.ForumPostUncheckedCreateNestedManyWithoutAuthorInput
+  posts?: Prisma.PostUncheckedCreateNestedManyWithoutAuthorInput
 }
 
 export type UserCreateOrConnectWithoutCommentsInput = {
@@ -669,7 +669,7 @@ export type UserUpdateWithoutCommentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   professional?: Prisma.ProfessionalUpdateOneWithoutUserNestedInput
   recruiter?: Prisma.RecruiterUpdateOneWithoutUserNestedInput
-  posts?: Prisma.ForumPostUpdateManyWithoutAuthorNestedInput
+  posts?: Prisma.PostUpdateManyWithoutAuthorNestedInput
 }
 
 export type UserUncheckedUpdateWithoutCommentsInput = {
@@ -681,7 +681,7 @@ export type UserUncheckedUpdateWithoutCommentsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   professional?: Prisma.ProfessionalUncheckedUpdateOneWithoutUserNestedInput
   recruiter?: Prisma.RecruiterUncheckedUpdateOneWithoutUserNestedInput
-  posts?: Prisma.ForumPostUncheckedUpdateManyWithoutAuthorNestedInput
+  posts?: Prisma.PostUncheckedUpdateManyWithoutAuthorNestedInput
 }
 
 
@@ -713,14 +713,14 @@ export type UserCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensi
  * UserCountOutputType without action
  */
 export type UserCountOutputTypeCountPostsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ForumPostWhereInput
+  where?: Prisma.PostWhereInput
 }
 
 /**
  * UserCountOutputType without action
  */
 export type UserCountOutputTypeCountCommentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  where?: Prisma.ForumCommentWhereInput
+  where?: Prisma.CommentWhereInput
 }
 
 
@@ -781,8 +781,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
   objects: {
     professional: Prisma.$ProfessionalPayload<ExtArgs> | null
     recruiter: Prisma.$RecruiterPayload<ExtArgs> | null
-    posts: Prisma.$ForumPostPayload<ExtArgs>[]
-    comments: Prisma.$ForumCommentPayload<ExtArgs>[]
+    posts: Prisma.$PostPayload<ExtArgs>[]
+    comments: Prisma.$CommentPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1187,8 +1187,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   readonly [Symbol.toStringTag]: "PrismaPromise"
   professional<T extends Prisma.User$professionalArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$professionalArgs<ExtArgs>>): Prisma.Prisma__ProfessionalClient<runtime.Types.Result.GetResult<Prisma.$ProfessionalPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   recruiter<T extends Prisma.User$recruiterArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$recruiterArgs<ExtArgs>>): Prisma.Prisma__RecruiterClient<runtime.Types.Result.GetResult<Prisma.$RecruiterPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  posts<T extends Prisma.User$postsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$postsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ForumPostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
-  comments<T extends Prisma.User$commentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ForumCommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  posts<T extends Prisma.User$postsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$postsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PostPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  comments<T extends Prisma.User$commentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$commentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$CommentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1659,23 +1659,23 @@ export type User$recruiterArgs<ExtArgs extends runtime.Types.Extensions.Internal
  */
 export type User$postsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the ForumPost
+   * Select specific fields to fetch from the Post
    */
-  select?: Prisma.ForumPostSelect<ExtArgs> | null
+  select?: Prisma.PostSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the ForumPost
+   * Omit specific fields from the Post
    */
-  omit?: Prisma.ForumPostOmit<ExtArgs> | null
+  omit?: Prisma.PostOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.ForumPostInclude<ExtArgs> | null
-  where?: Prisma.ForumPostWhereInput
-  orderBy?: Prisma.ForumPostOrderByWithRelationInput | Prisma.ForumPostOrderByWithRelationInput[]
-  cursor?: Prisma.ForumPostWhereUniqueInput
+  include?: Prisma.PostInclude<ExtArgs> | null
+  where?: Prisma.PostWhereInput
+  orderBy?: Prisma.PostOrderByWithRelationInput | Prisma.PostOrderByWithRelationInput[]
+  cursor?: Prisma.PostWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.ForumPostScalarFieldEnum | Prisma.ForumPostScalarFieldEnum[]
+  distinct?: Prisma.PostScalarFieldEnum | Prisma.PostScalarFieldEnum[]
 }
 
 /**
@@ -1683,23 +1683,23 @@ export type User$postsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs
  */
 export type User$commentsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the ForumComment
+   * Select specific fields to fetch from the Comment
    */
-  select?: Prisma.ForumCommentSelect<ExtArgs> | null
+  select?: Prisma.CommentSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the ForumComment
+   * Omit specific fields from the Comment
    */
-  omit?: Prisma.ForumCommentOmit<ExtArgs> | null
+  omit?: Prisma.CommentOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.ForumCommentInclude<ExtArgs> | null
-  where?: Prisma.ForumCommentWhereInput
-  orderBy?: Prisma.ForumCommentOrderByWithRelationInput | Prisma.ForumCommentOrderByWithRelationInput[]
-  cursor?: Prisma.ForumCommentWhereUniqueInput
+  include?: Prisma.CommentInclude<ExtArgs> | null
+  where?: Prisma.CommentWhereInput
+  orderBy?: Prisma.CommentOrderByWithRelationInput | Prisma.CommentOrderByWithRelationInput[]
+  cursor?: Prisma.CommentWhereUniqueInput
   take?: number
   skip?: number
-  distinct?: Prisma.ForumCommentScalarFieldEnum | Prisma.ForumCommentScalarFieldEnum[]
+  distinct?: Prisma.CommentScalarFieldEnum | Prisma.CommentScalarFieldEnum[]
 }
 
 /**

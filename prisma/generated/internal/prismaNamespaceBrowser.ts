@@ -54,8 +54,8 @@ export const ModelName = {
   User: 'User',
   Professional: 'Professional',
   Recruiter: 'Recruiter',
-  ForumPost: 'ForumPost',
-  ForumComment: 'ForumComment'
+  Post: 'Post',
+  Comment: 'Comment'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -89,8 +89,10 @@ export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof User
 export const ProfessionalScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
-  fullName: 'fullName',
+  firstName: 'firstName',
+  lastName: 'lastName',
   phoneNumber: 'phoneNumber',
+  location: 'location',
   specialization: 'specialization',
   verificationStatus: 'verificationStatus',
   nyscCertUrl: 'nyscCertUrl',
@@ -103,16 +105,20 @@ export type ProfessionalScalarFieldEnum = (typeof ProfessionalScalarFieldEnum)[k
 export const RecruiterScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
-  companyName: 'companyName',
+  firstName: 'firstName',
+  lastName: 'lastName',
   phoneNumber: 'phoneNumber',
   location: 'location',
+  institutionName: 'institutionName',
+  institutionType: 'institutionType',
+  cacReg: 'cacReg',
   isVerified: 'isVerified'
 } as const
 
 export type RecruiterScalarFieldEnum = (typeof RecruiterScalarFieldEnum)[keyof typeof RecruiterScalarFieldEnum]
 
 
-export const ForumPostScalarFieldEnum = {
+export const PostScalarFieldEnum = {
   id: 'id',
   title: 'title',
   content: 'content',
@@ -121,10 +127,10 @@ export const ForumPostScalarFieldEnum = {
   updatedAt: 'updatedAt'
 } as const
 
-export type ForumPostScalarFieldEnum = (typeof ForumPostScalarFieldEnum)[keyof typeof ForumPostScalarFieldEnum]
+export type PostScalarFieldEnum = (typeof PostScalarFieldEnum)[keyof typeof PostScalarFieldEnum]
 
 
-export const ForumCommentScalarFieldEnum = {
+export const CommentScalarFieldEnum = {
   id: 'id',
   content: 'content',
   postId: 'postId',
@@ -133,7 +139,7 @@ export const ForumCommentScalarFieldEnum = {
   createdAt: 'createdAt'
 } as const
 
-export type ForumCommentScalarFieldEnum = (typeof ForumCommentScalarFieldEnum)[keyof typeof ForumCommentScalarFieldEnum]
+export type CommentScalarFieldEnum = (typeof CommentScalarFieldEnum)[keyof typeof CommentScalarFieldEnum]
 
 
 export const SortOrder = {

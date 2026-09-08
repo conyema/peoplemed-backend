@@ -33,12 +33,12 @@ export type Professional = Prisma.ProfessionalModel
  */
 export type Recruiter = Prisma.RecruiterModel
 /**
- * Model ForumPost
+ * Model Post
  * 
  */
-export type ForumPost = Prisma.ForumPostModel
+export type Post = Prisma.PostModel
 /**
- * Model ForumComment
+ * Model Comment
  * 
  */
-export type ForumComment = Prisma.ForumCommentModel
+export type Comment = Prisma.CommentModel
