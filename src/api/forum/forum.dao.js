@@ -65,6 +65,7 @@ export const selectAllPosts = async () => {
     });
 };
 
+/*
 export const selectOnePost = async (postId) => {
     return await prisma.post.findUnique({
         where: { id: postId },
@@ -82,6 +83,54 @@ export const selectOnePost = async (postId) => {
                             specialization: true,
                         },
                     },
+                },
+            },
+        },
+    });
+}; */
+
+export const selectOnePost = async (postId) => {
+    return prisma.post.findUnique({
+        where: {
+            id: postId,
+        },
+        include: {
+            author: {
+                select: {
+                    role: true,
+                    professional: {
+                        select: {
+                            firstName: true,
+                            lastName: true,
+                            location: true,
+                            specialization: true,
+                        },
+                    },
+                },
+            },
+            comments: {
+                orderBy: {
+                    createdAt: "asc",
+                },
+                include: {
+                    author: {
+                        select: {
+                            role: true,
+                            professional: {
+                                select: {
+                                    firstName: true,
+                                    lastName: true,
+                                    location: true,
+                                    specialization: true,
+                                },
+                            },
+                        },
+                    },
+                },
+            },
+            _count: {
+                select: {
+                    comments: true,
                 },
             },
         },

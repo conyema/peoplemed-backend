@@ -23,6 +23,8 @@ enum VerificationStatus {
   verified
 }
 
+// USER
+
 model User {
   id           String         @id @default(uuid())
   email        String         @unique
@@ -39,6 +41,7 @@ model User {
 model Professional {
   id                 String             @id @default(uuid())
   userId             String             @unique
+  user               User               @relation(fields: [userId], references: [id], onDelete: Cascade)
   firstName          String
   lastName           String
   phoneNumber        String?
@@ -47,12 +50,13 @@ model Professional {
   verificationStatus VerificationStatus @default(unverified)
   nyscCertUrl        String?
   licenceNumber      String?
-  user               User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+  applications       JobApplication[]
 }
 
 model Recruiter {
   id              String   @id @default(uuid())
   userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
   firstName       String
   lastName        String
   phoneNumber     String?
@@ -61,8 +65,10 @@ model Recruiter {
   institutionType String
   cacReg          String?
   isVerified      Boolean  @default(false)
-  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  jobs            Job[]
 }
+
+// FORUM
 
 model Post {
   id        String         @id @default(uuid())
@@ -84,4 +90,75 @@ model Comment {
   createdAt DateTime  @default(now())
   post      Post @relation(fields: [postId], references: [id], onDelete: Cascade)
   author    User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
+}
+
+
+// JOB
+
+enum JobStatus {
+  draft
+  active
+  closed
+}
+
+enum WorkArrangement {
+  on_site
+  hybrid
+  remote
+}
+
+enum EducationRequirement {
+  diploma
+  bachelors
+  masters
+  doctorate
+  other
+}
+
+enum JobType {
+  full_time
+  part_time
+  locum
+  contract
+}
+
+enum ApplicationStatus {
+  submitted
+  reviewing
+  shortlisted
+  rejected
+}
+
+model Job {
+  id                    String               @id @default(uuid())
+  recruiterId           String
+  recruiter             Recruiter            @relation(fields: [recruiterId], references: [id], onDelete: Cascade)
+  jobTitle              String
+  status                JobStatus            @default(ACTIVE)
+  requiredExperience    Int                  // Years of experience
+  certifications        String[]             // An array of strings
+  salaryRange           String?
+  workArrangement       WorkArrangement      @default(ON_SITE)
+  requiredSkills        String[]             // An array of skills
+  educationRequirements EducationRequirement @default(BACHELORS)
+  state                 String               // Job location/state
+  jobType               JobType              @default(FULL_TIME)
+  jobDescription        String
+  responsibility        String
+  aiMatchingEnabled     Boolean              @default(false) // AI matching engine
+  applications          JobApplication[]
+  createdAt             DateTime             @default(now())
+  updatedAt             DateTime             @updatedAt
+}
+
+model JobApplication {
+  id             String            @id @default(uuid())
+  jobId          String
+  job            Job               @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  professionalId String
+  professional   Professional      @relation(fields: [professionalId], references: [id], onDelete: Cascade)
+  status         ApplicationStatus @default(SUBMITTED)
+  createdAt      DateTime          @default(now())
+
+  @@unique([jobId, professionalId])
 }

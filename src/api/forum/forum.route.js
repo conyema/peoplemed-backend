@@ -3,6 +3,7 @@ import rateLimit from "express-rate-limit";
 import prisma from "../../lib/prisma.js";
 
 // Validation schemas and middleware
+import validate from "../../middleware/validator.js";
 import { authJWT, authorize } from "../../middleware/auth";
 import { createPostSchema, createCommentSchema } from "../../lib/schemas.js";
 import { writeLimiter } from "../../middleware/rateLimiter.js";
@@ -29,12 +30,19 @@ router.get("/posts/:id", getPost);
 router.post(
     "/posts",
     writeLimiter,
+    validate(createPostSchema),
     authJWT,
     authorize("professional"),
     addPost,
 );
 
 // Add a comment to a post
-router.post("/posts/:postId/comments", writeLimiter, authJWT, addComment);
+router.post(
+    "/posts/:postId/comments",
+    writeLimiter,
+    validate(createCommentSchema),
+    authJWT,
+    addComment,
+);
 
 export default router;
