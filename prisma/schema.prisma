@@ -134,15 +134,15 @@ model Job {
   recruiterId           String
   recruiter             Recruiter            @relation(fields: [recruiterId], references: [id], onDelete: Cascade)
   jobTitle              String
-  status                JobStatus            @default(ACTIVE)
+  status                JobStatus            @default(active)
   requiredExperience    Int                  // Years of experience
   certifications        String[]             // An array of strings
   salaryRange           String?
-  workArrangement       WorkArrangement      @default(ON_SITE)
+  workArrangement       WorkArrangement      @default(on_site)
   requiredSkills        String[]             // An array of skills
-  educationRequirements EducationRequirement @default(BACHELORS)
+  educationRequirements EducationRequirement @default(bachelors)
   state                 String               // Job location/state
-  jobType               JobType              @default(FULL_TIME)
+  jobType               JobType              @default(full_time)
   jobDescription        String
   responsibility        String
   aiMatchingEnabled     Boolean              @default(false) // AI matching engine
@@ -157,7 +157,7 @@ model JobApplication {
   job            Job               @relation(fields: [jobId], references: [id], onDelete: Cascade)
   professionalId String
   professional   Professional      @relation(fields: [professionalId], references: [id], onDelete: Cascade)
-  status         ApplicationStatus @default(SUBMITTED)
+  status         ApplicationStatus @default(submitted)
   createdAt      DateTime          @default(now())
 
   @@unique([jobId, professionalId])
