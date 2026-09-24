@@ -25,3 +25,65 @@ export const VerificationStatus = {
 } as const
 
 export type VerificationStatus = (typeof VerificationStatus)[keyof typeof VerificationStatus]
+
+
+export const JobStatus = {
+  draft: 'draft',
+  active: 'active',
+  closed: 'closed'
+} as const
+
+export type JobStatus = (typeof JobStatus)[keyof typeof JobStatus]
+
+
+export const WorkArrangement = {
+  on_site: 'on_site',
+  hybrid: 'hybrid',
+  remote: 'remote'
+} as const
+
+export type WorkArrangement = (typeof WorkArrangement)[keyof typeof WorkArrangement]
+
+
+export const EducationRequirement = {
+  diploma: 'diploma',
+  hnd: 'hnd',
+  bachelors: 'bachelors',
+  masters: 'masters',
+  doctorate: 'doctorate',
+  other: 'other'
+} as const
+
+export type EducationRequirement = (typeof EducationRequirement)[keyof typeof EducationRequirement]
+
+
+export const JobType = {
+  full_time: 'full_time',
+  part_time: 'part_time',
+  locum: 'locum',
+  contract: 'contract'
+} as const
+
+export type JobType = (typeof JobType)[keyof typeof JobType]
+
+
+export const SalaryPeriod = {
+  hourly: 'hourly',
+  daily: 'daily',
+  monthly: 'monthly',
+  yearly: 'yearly'
+} as const
+
+export type SalaryPeriod = (typeof SalaryPeriod)[keyof typeof SalaryPeriod]
+
+
+export const ApplicationStatus = {
+  submitted: 'submitted',
+  reviewing: 'reviewing',
+  shortlisted: 'shortlisted',
+  rejected: 'rejected',
+  hired: 'hired',
+  withdrawn: 'withdrawn'
+} as const
+
+export type ApplicationStatus = (typeof ApplicationStatus)[keyof typeof ApplicationStatus]

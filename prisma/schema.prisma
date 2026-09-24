@@ -9,7 +9,13 @@ generator client {
 
 datasource db {
   provider = "postgresql"
+  // url      = env("DATABASE_URL")
 }
+
+
+// ============================================================
+// ENUMS
+// ============================================================
 
 enum Role {
   professional
@@ -22,78 +28,6 @@ enum VerificationStatus {
   pending
   verified
 }
-
-// USER
-
-model User {
-  id           String         @id @default(uuid())
-  email        String         @unique
-  password     String
-  role         Role           @default(professional)
-  createdAt    DateTime       @default(now())
-  updatedAt    DateTime       @updatedAt
-  professional Professional?
-  recruiter    Recruiter?
-  posts        Post[]
-  comments     Comment[]
-}
-
-model Professional {
-  id                 String             @id @default(uuid())
-  userId             String             @unique
-  user               User               @relation(fields: [userId], references: [id], onDelete: Cascade)
-  firstName          String
-  lastName           String
-  phoneNumber        String?
-  location           String?
-  specialization     String?
-  verificationStatus VerificationStatus @default(unverified)
-  nyscCertUrl        String?
-  licenceNumber      String?
-  applications       JobApplication[]
-}
-
-model Recruiter {
-  id              String   @id @default(uuid())
-  userId          String   @unique
-  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  firstName       String
-  lastName        String
-  phoneNumber     String?
-  location        String?
-  institutionName String
-  institutionType String
-  cacReg          String?
-  isVerified      Boolean  @default(false)
-  jobs            Job[]
-}
-
-// FORUM
-
-model Post {
-  id        String         @id @default(uuid())
-  title     String
-  content   String
-  authorId  String
-  createdAt DateTime       @default(now())
-  updatedAt DateTime       @updatedAt
-  author    User           @relation(fields: [authorId], references: [id], onDelete: Cascade)
-  comments  Comment[]
-}
-
-model Comment {
-  id        String    @id @default(uuid())
-  content   String
-  postId    String
-  authorId  String
-  replyTo   String?
-  createdAt DateTime  @default(now())
-  post      Post @relation(fields: [postId], references: [id], onDelete: Cascade)
-  author    User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
-}
-
-
-// JOB
 
 enum JobStatus {
   draft
@@ -109,6 +43,7 @@ enum WorkArrangement {
 
 enum EducationRequirement {
   diploma
+  hnd
   bachelors
   masters
   doctorate
@@ -122,34 +57,213 @@ enum JobType {
   contract
 }
 
+enum SalaryPeriod {
+  hourly
+  daily
+  monthly
+  yearly
+}
+
 enum ApplicationStatus {
   submitted
   reviewing
   shortlisted
   rejected
+  hired
+  withdrawn
 }
+
+// ============================================================
+// USER
+// ============================================================
+
+model User {
+  id        String   @id @default(uuid())
+  username  String?   @unique
+  email     String   @unique
+  password  String
+  role      Role     @default(professional)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  professional Professional?
+  recruiter    Recruiter?
+
+  posts    Post[]
+  comments Comment[]
+}
+
+// ============================================================
+// PROFESSIONAL
+// ============================================================
+
+model Professional {
+  id                 String             @id @default(uuid())
+  userId             String             @unique
+  user               User               @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  firstName          String
+  lastName           String
+  phoneNumber        String?
+  location           String?
+  specialization     String?
+  yearsOfExperience  Int                @default(0)
+  verificationStatus VerificationStatus @default(unverified)
+  nyscCertUrl        String?
+  licenceNumber      String?
+
+  experiences  ProfessionalExperience[]
+  applications JobApplication[]
+  matches      JobMatch[]
+
+  @@index([specialization])
+  @@index([location])
+}
+
+// ============================================================
+// PROFESSIONAL EXPERIENCE
+// ============================================================
+
+model ProfessionalExperience {
+  id             String       @id @default(uuid())
+  professionalId String
+  professional   Professional @relation(fields: [professionalId], references: [id], onDelete: Cascade)
+
+  organization   String
+  jobTitle       String
+  startDate      DateTime
+  endDate        DateTime?
+  description    String?
+
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@index([professionalId])
+}
+
+// ============================================================
+// RECRUITER
+// ============================================================
+
+model Recruiter {
+  id              String   @id @default(uuid())
+  userId          String   @unique
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  firstName       String
+  lastName        String
+  phoneNumber     String?
+  location        String?
+  institutionName String
+  institutionType String
+  cacReg          String?
+  isVerified      Boolean  @default(false)
+
+  jobs Job[]
+
+  @@index([institutionName])
+  @@index([location])
+}
+
+// ============================================================
+// FORUM
+// ============================================================
+
+model Post {
+  id        String    @id @default(uuid())
+  title     String
+  content   String
+  authorId  String
+  author    User      @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  comments  Comment[]
+
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  @@index([authorId])
+  @@index([createdAt])
+}
+
+model Comment {
+  id        String   @id @default(uuid())
+  content   String
+  postId    String
+  authorId  String
+  replyTo   String?
+
+  post      Post     @relation(fields: [postId], references: [id], onDelete: Cascade)
+  author    User     @relation(fields: [authorId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+
+  @@index([postId])
+  @@index([authorId])
+  @@index([createdAt])
+}
+
+// ============================================================
+// JOB
+// ============================================================
 
 model Job {
   id                    String               @id @default(uuid())
   recruiterId           String
   recruiter             Recruiter            @relation(fields: [recruiterId], references: [id], onDelete: Cascade)
+
+  // Basic Information
   jobTitle              String
-  status                JobStatus            @default(active)
-  requiredExperience    Int                  // Years of experience
-  certifications        String[]             // An array of strings
-  salaryRange           String?
-  workArrangement       WorkArrangement      @default(on_site)
-  requiredSkills        String[]             // An array of skills
-  educationRequirements EducationRequirement @default(bachelors)
-  state                 String               // Job location/state
+  status                JobStatus            @default(draft)
+  state                 String
   jobType               JobType              @default(full_time)
+  workArrangement       WorkArrangement      @default(on_site)
+  educationRequirements EducationRequirement @default(bachelors)
+
+  // Requirements
+  requiredExperience    Int
+  requiredSkills        String[]
+  certifications        String[]
+
+  // Salary
+  salaryMin             Decimal?
+  salaryMax             Decimal?
+  salaryCurrency        String               @default("NGN")
+  salaryPeriod          SalaryPeriod?
+
+  // Description
   jobDescription        String
   responsibility        String
-  aiMatchingEnabled     Boolean              @default(false) // AI matching engine
+
+  // Application
+  applicationDeadline   DateTime?
+
+  // AI & Lifecycle
+  aiMatchingEnabled     Boolean              @default(false)
+  publishedAt           DateTime?
+  closedAt              DateTime?
+
+  // Relations
   applications          JobApplication[]
+  matches               JobMatch[]
+
+  // Timestamps
   createdAt             DateTime             @default(now())
   updatedAt             DateTime             @updatedAt
+
+  @@index([recruiterId])
+  @@index([status])
+  @@index([state])
+  @@index([jobType])
+  @@index([workArrangement])
+  @@index([educationRequirements])
+  @@index([createdAt])
+  @@index([applicationDeadline])
 }
+
+// ============================================================
+// JOB APPLICATION
+// ============================================================
 
 model JobApplication {
   id             String            @id @default(uuid())
@@ -157,8 +271,37 @@ model JobApplication {
   job            Job               @relation(fields: [jobId], references: [id], onDelete: Cascade)
   professionalId String
   professional   Professional      @relation(fields: [professionalId], references: [id], onDelete: Cascade)
+
   status         ApplicationStatus @default(submitted)
+
   createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
 
   @@unique([jobId, professionalId])
+  @@index([jobId])
+  @@index([professionalId])
+  @@index([status])
+  @@index([createdAt])
+}
+
+// ============================================================
+// JOB MATCH
+// ============================================================
+
+model JobMatch {
+  id             String       @id @default(uuid())
+  jobId          String
+  job            Job          @relation(fields: [jobId], references: [id], onDelete: Cascade)
+  professionalId String
+  professional   Professional @relation(fields: [professionalId], references: [id], onDelete: Cascade)
+
+  score          Float        // Range: 0 - 100
+  reasons        Json?        // Detailed breakdown of score factors
+
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+
+  @@unique([jobId, professionalId])
+  @@index([jobId, score])
+  @@index([professionalId])
 }

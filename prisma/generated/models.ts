@@ -10,7 +10,11 @@
  */
 export type * from './models/User.ts'
 export type * from './models/Professional.ts'
+export type * from './models/ProfessionalExperience.ts'
 export type * from './models/Recruiter.ts'
 export type * from './models/Post.ts'
 export type * from './models/Comment.ts'
+export type * from './models/Job.ts'
+export type * from './models/JobApplication.ts'
+export type * from './models/JobMatch.ts'
 export type * from './commonInputTypes.ts'

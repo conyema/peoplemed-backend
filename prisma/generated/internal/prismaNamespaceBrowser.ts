@@ -53,9 +53,13 @@ export const AnyNull = runtime.AnyNull
 export const ModelName = {
   User: 'User',
   Professional: 'Professional',
+  ProfessionalExperience: 'ProfessionalExperience',
   Recruiter: 'Recruiter',
   Post: 'Post',
-  Comment: 'Comment'
+  Comment: 'Comment',
+  Job: 'Job',
+  JobApplication: 'JobApplication',
+  JobMatch: 'JobMatch'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -76,6 +80,7 @@ export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof
 
 export const UserScalarFieldEnum = {
   id: 'id',
+  username: 'username',
   email: 'email',
   password: 'password',
   role: 'role',
@@ -94,12 +99,28 @@ export const ProfessionalScalarFieldEnum = {
   phoneNumber: 'phoneNumber',
   location: 'location',
   specialization: 'specialization',
+  yearsOfExperience: 'yearsOfExperience',
   verificationStatus: 'verificationStatus',
   nyscCertUrl: 'nyscCertUrl',
   licenceNumber: 'licenceNumber'
 } as const
 
 export type ProfessionalScalarFieldEnum = (typeof ProfessionalScalarFieldEnum)[keyof typeof ProfessionalScalarFieldEnum]
+
+
+export const ProfessionalExperienceScalarFieldEnum = {
+  id: 'id',
+  professionalId: 'professionalId',
+  organization: 'organization',
+  jobTitle: 'jobTitle',
+  startDate: 'startDate',
+  endDate: 'endDate',
+  description: 'description',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProfessionalExperienceScalarFieldEnum = (typeof ProfessionalExperienceScalarFieldEnum)[keyof typeof ProfessionalExperienceScalarFieldEnum]
 
 
 export const RecruiterScalarFieldEnum = {
@@ -142,12 +163,74 @@ export const CommentScalarFieldEnum = {
 export type CommentScalarFieldEnum = (typeof CommentScalarFieldEnum)[keyof typeof CommentScalarFieldEnum]
 
 
+export const JobScalarFieldEnum = {
+  id: 'id',
+  recruiterId: 'recruiterId',
+  jobTitle: 'jobTitle',
+  status: 'status',
+  state: 'state',
+  jobType: 'jobType',
+  workArrangement: 'workArrangement',
+  educationRequirements: 'educationRequirements',
+  requiredExperience: 'requiredExperience',
+  requiredSkills: 'requiredSkills',
+  certifications: 'certifications',
+  salaryMin: 'salaryMin',
+  salaryMax: 'salaryMax',
+  salaryCurrency: 'salaryCurrency',
+  salaryPeriod: 'salaryPeriod',
+  jobDescription: 'jobDescription',
+  responsibility: 'responsibility',
+  applicationDeadline: 'applicationDeadline',
+  aiMatchingEnabled: 'aiMatchingEnabled',
+  publishedAt: 'publishedAt',
+  closedAt: 'closedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type JobScalarFieldEnum = (typeof JobScalarFieldEnum)[keyof typeof JobScalarFieldEnum]
+
+
+export const JobApplicationScalarFieldEnum = {
+  id: 'id',
+  jobId: 'jobId',
+  professionalId: 'professionalId',
+  status: 'status',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type JobApplicationScalarFieldEnum = (typeof JobApplicationScalarFieldEnum)[keyof typeof JobApplicationScalarFieldEnum]
+
+
+export const JobMatchScalarFieldEnum = {
+  id: 'id',
+  jobId: 'jobId',
+  professionalId: 'professionalId',
+  score: 'score',
+  reasons: 'reasons',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type JobMatchScalarFieldEnum = (typeof JobMatchScalarFieldEnum)[keyof typeof JobMatchScalarFieldEnum]
+
+
 export const SortOrder = {
   asc: 'asc',
   desc: 'desc'
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
@@ -164,4 +247,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

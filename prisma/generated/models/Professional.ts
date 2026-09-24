@@ -20,8 +20,18 @@ export type ProfessionalModel = runtime.Types.Result.DefaultSelection<Prisma.$Pr
 
 export type AggregateProfessional = {
   _count: ProfessionalCountAggregateOutputType | null
+  _avg: ProfessionalAvgAggregateOutputType | null
+  _sum: ProfessionalSumAggregateOutputType | null
   _min: ProfessionalMinAggregateOutputType | null
   _max: ProfessionalMaxAggregateOutputType | null
+}
+
+export type ProfessionalAvgAggregateOutputType = {
+  yearsOfExperience: number | null
+}
+
+export type ProfessionalSumAggregateOutputType = {
+  yearsOfExperience: number | null
 }
 
 export type ProfessionalMinAggregateOutputType = {
@@ -32,6 +42,7 @@ export type ProfessionalMinAggregateOutputType = {
   phoneNumber: string | null
   location: string | null
   specialization: string | null
+  yearsOfExperience: number | null
   verificationStatus: $Enums.VerificationStatus | null
   nyscCertUrl: string | null
   licenceNumber: string | null
@@ -45,6 +56,7 @@ export type ProfessionalMaxAggregateOutputType = {
   phoneNumber: string | null
   location: string | null
   specialization: string | null
+  yearsOfExperience: number | null
   verificationStatus: $Enums.VerificationStatus | null
   nyscCertUrl: string | null
   licenceNumber: string | null
@@ -58,12 +70,21 @@ export type ProfessionalCountAggregateOutputType = {
   phoneNumber: number
   location: number
   specialization: number
+  yearsOfExperience: number
   verificationStatus: number
   nyscCertUrl: number
   licenceNumber: number
   _all: number
 }
 
+
+export type ProfessionalAvgAggregateInputType = {
+  yearsOfExperience?: true
+}
+
+export type ProfessionalSumAggregateInputType = {
+  yearsOfExperience?: true
+}
 
 export type ProfessionalMinAggregateInputType = {
   id?: true
@@ -73,6 +94,7 @@ export type ProfessionalMinAggregateInputType = {
   phoneNumber?: true
   location?: true
   specialization?: true
+  yearsOfExperience?: true
   verificationStatus?: true
   nyscCertUrl?: true
   licenceNumber?: true
@@ -86,6 +108,7 @@ export type ProfessionalMaxAggregateInputType = {
   phoneNumber?: true
   location?: true
   specialization?: true
+  yearsOfExperience?: true
   verificationStatus?: true
   nyscCertUrl?: true
   licenceNumber?: true
@@ -99,6 +122,7 @@ export type ProfessionalCountAggregateInputType = {
   phoneNumber?: true
   location?: true
   specialization?: true
+  yearsOfExperience?: true
   verificationStatus?: true
   nyscCertUrl?: true
   licenceNumber?: true
@@ -143,6 +167,18 @@ export type ProfessionalAggregateArgs<ExtArgs extends runtime.Types.Extensions.I
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: ProfessionalAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: ProfessionalSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: ProfessionalMinAggregateInputType
@@ -173,6 +209,8 @@ export type ProfessionalGroupByArgs<ExtArgs extends runtime.Types.Extensions.Int
   take?: number
   skip?: number
   _count?: ProfessionalCountAggregateInputType | true
+  _avg?: ProfessionalAvgAggregateInputType
+  _sum?: ProfessionalSumAggregateInputType
   _min?: ProfessionalMinAggregateInputType
   _max?: ProfessionalMaxAggregateInputType
 }
@@ -185,10 +223,13 @@ export type ProfessionalGroupByOutputType = {
   phoneNumber: string | null
   location: string | null
   specialization: string | null
+  yearsOfExperience: number
   verificationStatus: $Enums.VerificationStatus
   nyscCertUrl: string | null
   licenceNumber: string | null
   _count: ProfessionalCountAggregateOutputType | null
+  _avg: ProfessionalAvgAggregateOutputType | null
+  _sum: ProfessionalSumAggregateOutputType | null
   _min: ProfessionalMinAggregateOutputType | null
   _max: ProfessionalMaxAggregateOutputType | null
 }
@@ -219,10 +260,14 @@ export type ProfessionalWhereInput = {
   phoneNumber?: Prisma.StringNullableFilter<"Professional"> | string | null
   location?: Prisma.StringNullableFilter<"Professional"> | string | null
   specialization?: Prisma.StringNullableFilter<"Professional"> | string | null
+  yearsOfExperience?: Prisma.IntFilter<"Professional"> | number
   verificationStatus?: Prisma.EnumVerificationStatusFilter<"Professional"> | $Enums.VerificationStatus
   nyscCertUrl?: Prisma.StringNullableFilter<"Professional"> | string | null
   licenceNumber?: Prisma.StringNullableFilter<"Professional"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  experiences?: Prisma.ProfessionalExperienceListRelationFilter
+  applications?: Prisma.JobApplicationListRelationFilter
+  matches?: Prisma.JobMatchListRelationFilter
 }
 
 export type ProfessionalOrderByWithRelationInput = {
@@ -233,10 +278,14 @@ export type ProfessionalOrderByWithRelationInput = {
   phoneNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   location?: Prisma.SortOrderInput | Prisma.SortOrder
   specialization?: Prisma.SortOrderInput | Prisma.SortOrder
+  yearsOfExperience?: Prisma.SortOrder
   verificationStatus?: Prisma.SortOrder
   nyscCertUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   licenceNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
+  experiences?: Prisma.ProfessionalExperienceOrderByRelationAggregateInput
+  applications?: Prisma.JobApplicationOrderByRelationAggregateInput
+  matches?: Prisma.JobMatchOrderByRelationAggregateInput
 }
 
 export type ProfessionalWhereUniqueInput = Prisma.AtLeast<{
@@ -250,10 +299,14 @@ export type ProfessionalWhereUniqueInput = Prisma.AtLeast<{
   phoneNumber?: Prisma.StringNullableFilter<"Professional"> | string | null
   location?: Prisma.StringNullableFilter<"Professional"> | string | null
   specialization?: Prisma.StringNullableFilter<"Professional"> | string | null
+  yearsOfExperience?: Prisma.IntFilter<"Professional"> | number
   verificationStatus?: Prisma.EnumVerificationStatusFilter<"Professional"> | $Enums.VerificationStatus
   nyscCertUrl?: Prisma.StringNullableFilter<"Professional"> | string | null
   licenceNumber?: Prisma.StringNullableFilter<"Professional"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  experiences?: Prisma.ProfessionalExperienceListRelationFilter
+  applications?: Prisma.JobApplicationListRelationFilter
+  matches?: Prisma.JobMatchListRelationFilter
 }, "id" | "userId">
 
 export type ProfessionalOrderByWithAggregationInput = {
@@ -264,12 +317,15 @@ export type ProfessionalOrderByWithAggregationInput = {
   phoneNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   location?: Prisma.SortOrderInput | Prisma.SortOrder
   specialization?: Prisma.SortOrderInput | Prisma.SortOrder
+  yearsOfExperience?: Prisma.SortOrder
   verificationStatus?: Prisma.SortOrder
   nyscCertUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   licenceNumber?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.ProfessionalCountOrderByAggregateInput
+  _avg?: Prisma.ProfessionalAvgOrderByAggregateInput
   _max?: Prisma.ProfessionalMaxOrderByAggregateInput
   _min?: Prisma.ProfessionalMinOrderByAggregateInput
+  _sum?: Prisma.ProfessionalSumOrderByAggregateInput
 }
 
 export type ProfessionalScalarWhereWithAggregatesInput = {
@@ -283,6 +339,7 @@ export type ProfessionalScalarWhereWithAggregatesInput = {
   phoneNumber?: Prisma.StringNullableWithAggregatesFilter<"Professional"> | string | null
   location?: Prisma.StringNullableWithAggregatesFilter<"Professional"> | string | null
   specialization?: Prisma.StringNullableWithAggregatesFilter<"Professional"> | string | null
+  yearsOfExperience?: Prisma.IntWithAggregatesFilter<"Professional"> | number
   verificationStatus?: Prisma.EnumVerificationStatusWithAggregatesFilter<"Professional"> | $Enums.VerificationStatus
   nyscCertUrl?: Prisma.StringNullableWithAggregatesFilter<"Professional"> | string | null
   licenceNumber?: Prisma.StringNullableWithAggregatesFilter<"Professional"> | string | null
@@ -295,10 +352,14 @@ export type ProfessionalCreateInput = {
   phoneNumber?: string | null
   location?: string | null
   specialization?: string | null
+  yearsOfExperience?: number
   verificationStatus?: $Enums.VerificationStatus
   nyscCertUrl?: string | null
   licenceNumber?: string | null
   user: Prisma.UserCreateNestedOneWithoutProfessionalInput
+  experiences?: Prisma.ProfessionalExperienceCreateNestedManyWithoutProfessionalInput
+  applications?: Prisma.JobApplicationCreateNestedManyWithoutProfessionalInput
+  matches?: Prisma.JobMatchCreateNestedManyWithoutProfessionalInput
 }
 
 export type ProfessionalUncheckedCreateInput = {
@@ -309,9 +370,13 @@ export type ProfessionalUncheckedCreateInput = {
   phoneNumber?: string | null
   location?: string | null
   specialization?: string | null
+  yearsOfExperience?: number
   verificationStatus?: $Enums.VerificationStatus
   nyscCertUrl?: string | null
   licenceNumber?: string | null
+  experiences?: Prisma.ProfessionalExperienceUncheckedCreateNestedManyWithoutProfessionalInput
+  applications?: Prisma.JobApplicationUncheckedCreateNestedManyWithoutProfessionalInput
+  matches?: Prisma.JobMatchUncheckedCreateNestedManyWithoutProfessionalInput
 }
 
 export type ProfessionalUpdateInput = {
@@ -321,10 +386,14 @@ export type ProfessionalUpdateInput = {
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsOfExperience?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   nyscCertUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   licenceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutProfessionalNestedInput
+  experiences?: Prisma.ProfessionalExperienceUpdateManyWithoutProfessionalNestedInput
+  applications?: Prisma.JobApplicationUpdateManyWithoutProfessionalNestedInput
+  matches?: Prisma.JobMatchUpdateManyWithoutProfessionalNestedInput
 }
 
 export type ProfessionalUncheckedUpdateInput = {
@@ -335,9 +404,13 @@ export type ProfessionalUncheckedUpdateInput = {
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsOfExperience?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   nyscCertUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   licenceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experiences?: Prisma.ProfessionalExperienceUncheckedUpdateManyWithoutProfessionalNestedInput
+  applications?: Prisma.JobApplicationUncheckedUpdateManyWithoutProfessionalNestedInput
+  matches?: Prisma.JobMatchUncheckedUpdateManyWithoutProfessionalNestedInput
 }
 
 export type ProfessionalCreateManyInput = {
@@ -348,6 +421,7 @@ export type ProfessionalCreateManyInput = {
   phoneNumber?: string | null
   location?: string | null
   specialization?: string | null
+  yearsOfExperience?: number
   verificationStatus?: $Enums.VerificationStatus
   nyscCertUrl?: string | null
   licenceNumber?: string | null
@@ -360,6 +434,7 @@ export type ProfessionalUpdateManyMutationInput = {
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsOfExperience?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   nyscCertUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   licenceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -373,6 +448,7 @@ export type ProfessionalUncheckedUpdateManyInput = {
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsOfExperience?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   nyscCertUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   licenceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -391,9 +467,14 @@ export type ProfessionalCountOrderByAggregateInput = {
   phoneNumber?: Prisma.SortOrder
   location?: Prisma.SortOrder
   specialization?: Prisma.SortOrder
+  yearsOfExperience?: Prisma.SortOrder
   verificationStatus?: Prisma.SortOrder
   nyscCertUrl?: Prisma.SortOrder
   licenceNumber?: Prisma.SortOrder
+}
+
+export type ProfessionalAvgOrderByAggregateInput = {
+  yearsOfExperience?: Prisma.SortOrder
 }
 
 export type ProfessionalMaxOrderByAggregateInput = {
@@ -404,6 +485,7 @@ export type ProfessionalMaxOrderByAggregateInput = {
   phoneNumber?: Prisma.SortOrder
   location?: Prisma.SortOrder
   specialization?: Prisma.SortOrder
+  yearsOfExperience?: Prisma.SortOrder
   verificationStatus?: Prisma.SortOrder
   nyscCertUrl?: Prisma.SortOrder
   licenceNumber?: Prisma.SortOrder
@@ -417,9 +499,19 @@ export type ProfessionalMinOrderByAggregateInput = {
   phoneNumber?: Prisma.SortOrder
   location?: Prisma.SortOrder
   specialization?: Prisma.SortOrder
+  yearsOfExperience?: Prisma.SortOrder
   verificationStatus?: Prisma.SortOrder
   nyscCertUrl?: Prisma.SortOrder
   licenceNumber?: Prisma.SortOrder
+}
+
+export type ProfessionalSumOrderByAggregateInput = {
+  yearsOfExperience?: Prisma.SortOrder
+}
+
+export type ProfessionalScalarRelationFilter = {
+  is?: Prisma.ProfessionalWhereInput
+  isNot?: Prisma.ProfessionalWhereInput
 }
 
 export type ProfessionalCreateNestedOneWithoutUserInput = {
@@ -454,12 +546,58 @@ export type ProfessionalUncheckedUpdateOneWithoutUserNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.ProfessionalUpdateToOneWithWhereWithoutUserInput, Prisma.ProfessionalUpdateWithoutUserInput>, Prisma.ProfessionalUncheckedUpdateWithoutUserInput>
 }
 
-export type NullableStringFieldUpdateOperationsInput = {
-  set?: string | null
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
 }
 
 export type EnumVerificationStatusFieldUpdateOperationsInput = {
   set?: $Enums.VerificationStatus
+}
+
+export type ProfessionalCreateNestedOneWithoutExperiencesInput = {
+  create?: Prisma.XOR<Prisma.ProfessionalCreateWithoutExperiencesInput, Prisma.ProfessionalUncheckedCreateWithoutExperiencesInput>
+  connectOrCreate?: Prisma.ProfessionalCreateOrConnectWithoutExperiencesInput
+  connect?: Prisma.ProfessionalWhereUniqueInput
+}
+
+export type ProfessionalUpdateOneRequiredWithoutExperiencesNestedInput = {
+  create?: Prisma.XOR<Prisma.ProfessionalCreateWithoutExperiencesInput, Prisma.ProfessionalUncheckedCreateWithoutExperiencesInput>
+  connectOrCreate?: Prisma.ProfessionalCreateOrConnectWithoutExperiencesInput
+  upsert?: Prisma.ProfessionalUpsertWithoutExperiencesInput
+  connect?: Prisma.ProfessionalWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProfessionalUpdateToOneWithWhereWithoutExperiencesInput, Prisma.ProfessionalUpdateWithoutExperiencesInput>, Prisma.ProfessionalUncheckedUpdateWithoutExperiencesInput>
+}
+
+export type ProfessionalCreateNestedOneWithoutApplicationsInput = {
+  create?: Prisma.XOR<Prisma.ProfessionalCreateWithoutApplicationsInput, Prisma.ProfessionalUncheckedCreateWithoutApplicationsInput>
+  connectOrCreate?: Prisma.ProfessionalCreateOrConnectWithoutApplicationsInput
+  connect?: Prisma.ProfessionalWhereUniqueInput
+}
+
+export type ProfessionalUpdateOneRequiredWithoutApplicationsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProfessionalCreateWithoutApplicationsInput, Prisma.ProfessionalUncheckedCreateWithoutApplicationsInput>
+  connectOrCreate?: Prisma.ProfessionalCreateOrConnectWithoutApplicationsInput
+  upsert?: Prisma.ProfessionalUpsertWithoutApplicationsInput
+  connect?: Prisma.ProfessionalWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProfessionalUpdateToOneWithWhereWithoutApplicationsInput, Prisma.ProfessionalUpdateWithoutApplicationsInput>, Prisma.ProfessionalUncheckedUpdateWithoutApplicationsInput>
+}
+
+export type ProfessionalCreateNestedOneWithoutMatchesInput = {
+  create?: Prisma.XOR<Prisma.ProfessionalCreateWithoutMatchesInput, Prisma.ProfessionalUncheckedCreateWithoutMatchesInput>
+  connectOrCreate?: Prisma.ProfessionalCreateOrConnectWithoutMatchesInput
+  connect?: Prisma.ProfessionalWhereUniqueInput
+}
+
+export type ProfessionalUpdateOneRequiredWithoutMatchesNestedInput = {
+  create?: Prisma.XOR<Prisma.ProfessionalCreateWithoutMatchesInput, Prisma.ProfessionalUncheckedCreateWithoutMatchesInput>
+  connectOrCreate?: Prisma.ProfessionalCreateOrConnectWithoutMatchesInput
+  upsert?: Prisma.ProfessionalUpsertWithoutMatchesInput
+  connect?: Prisma.ProfessionalWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProfessionalUpdateToOneWithWhereWithoutMatchesInput, Prisma.ProfessionalUpdateWithoutMatchesInput>, Prisma.ProfessionalUncheckedUpdateWithoutMatchesInput>
 }
 
 export type ProfessionalCreateWithoutUserInput = {
@@ -469,9 +607,13 @@ export type ProfessionalCreateWithoutUserInput = {
   phoneNumber?: string | null
   location?: string | null
   specialization?: string | null
+  yearsOfExperience?: number
   verificationStatus?: $Enums.VerificationStatus
   nyscCertUrl?: string | null
   licenceNumber?: string | null
+  experiences?: Prisma.ProfessionalExperienceCreateNestedManyWithoutProfessionalInput
+  applications?: Prisma.JobApplicationCreateNestedManyWithoutProfessionalInput
+  matches?: Prisma.JobMatchCreateNestedManyWithoutProfessionalInput
 }
 
 export type ProfessionalUncheckedCreateWithoutUserInput = {
@@ -481,9 +623,13 @@ export type ProfessionalUncheckedCreateWithoutUserInput = {
   phoneNumber?: string | null
   location?: string | null
   specialization?: string | null
+  yearsOfExperience?: number
   verificationStatus?: $Enums.VerificationStatus
   nyscCertUrl?: string | null
   licenceNumber?: string | null
+  experiences?: Prisma.ProfessionalExperienceUncheckedCreateNestedManyWithoutProfessionalInput
+  applications?: Prisma.JobApplicationUncheckedCreateNestedManyWithoutProfessionalInput
+  matches?: Prisma.JobMatchUncheckedCreateNestedManyWithoutProfessionalInput
 }
 
 export type ProfessionalCreateOrConnectWithoutUserInput = {
@@ -509,9 +655,13 @@ export type ProfessionalUpdateWithoutUserInput = {
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsOfExperience?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   nyscCertUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   licenceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experiences?: Prisma.ProfessionalExperienceUpdateManyWithoutProfessionalNestedInput
+  applications?: Prisma.JobApplicationUpdateManyWithoutProfessionalNestedInput
+  matches?: Prisma.JobMatchUpdateManyWithoutProfessionalNestedInput
 }
 
 export type ProfessionalUncheckedUpdateWithoutUserInput = {
@@ -521,11 +671,302 @@ export type ProfessionalUncheckedUpdateWithoutUserInput = {
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsOfExperience?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
   nyscCertUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   licenceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experiences?: Prisma.ProfessionalExperienceUncheckedUpdateManyWithoutProfessionalNestedInput
+  applications?: Prisma.JobApplicationUncheckedUpdateManyWithoutProfessionalNestedInput
+  matches?: Prisma.JobMatchUncheckedUpdateManyWithoutProfessionalNestedInput
 }
 
+export type ProfessionalCreateWithoutExperiencesInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  phoneNumber?: string | null
+  location?: string | null
+  specialization?: string | null
+  yearsOfExperience?: number
+  verificationStatus?: $Enums.VerificationStatus
+  nyscCertUrl?: string | null
+  licenceNumber?: string | null
+  user: Prisma.UserCreateNestedOneWithoutProfessionalInput
+  applications?: Prisma.JobApplicationCreateNestedManyWithoutProfessionalInput
+  matches?: Prisma.JobMatchCreateNestedManyWithoutProfessionalInput
+}
+
+export type ProfessionalUncheckedCreateWithoutExperiencesInput = {
+  id?: string
+  userId: string
+  firstName: string
+  lastName: string
+  phoneNumber?: string | null
+  location?: string | null
+  specialization?: string | null
+  yearsOfExperience?: number
+  verificationStatus?: $Enums.VerificationStatus
+  nyscCertUrl?: string | null
+  licenceNumber?: string | null
+  applications?: Prisma.JobApplicationUncheckedCreateNestedManyWithoutProfessionalInput
+  matches?: Prisma.JobMatchUncheckedCreateNestedManyWithoutProfessionalInput
+}
+
+export type ProfessionalCreateOrConnectWithoutExperiencesInput = {
+  where: Prisma.ProfessionalWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProfessionalCreateWithoutExperiencesInput, Prisma.ProfessionalUncheckedCreateWithoutExperiencesInput>
+}
+
+export type ProfessionalUpsertWithoutExperiencesInput = {
+  update: Prisma.XOR<Prisma.ProfessionalUpdateWithoutExperiencesInput, Prisma.ProfessionalUncheckedUpdateWithoutExperiencesInput>
+  create: Prisma.XOR<Prisma.ProfessionalCreateWithoutExperiencesInput, Prisma.ProfessionalUncheckedCreateWithoutExperiencesInput>
+  where?: Prisma.ProfessionalWhereInput
+}
+
+export type ProfessionalUpdateToOneWithWhereWithoutExperiencesInput = {
+  where?: Prisma.ProfessionalWhereInput
+  data: Prisma.XOR<Prisma.ProfessionalUpdateWithoutExperiencesInput, Prisma.ProfessionalUncheckedUpdateWithoutExperiencesInput>
+}
+
+export type ProfessionalUpdateWithoutExperiencesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsOfExperience?: Prisma.IntFieldUpdateOperationsInput | number
+  verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+  nyscCertUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  user?: Prisma.UserUpdateOneRequiredWithoutProfessionalNestedInput
+  applications?: Prisma.JobApplicationUpdateManyWithoutProfessionalNestedInput
+  matches?: Prisma.JobMatchUpdateManyWithoutProfessionalNestedInput
+}
+
+export type ProfessionalUncheckedUpdateWithoutExperiencesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsOfExperience?: Prisma.IntFieldUpdateOperationsInput | number
+  verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+  nyscCertUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  applications?: Prisma.JobApplicationUncheckedUpdateManyWithoutProfessionalNestedInput
+  matches?: Prisma.JobMatchUncheckedUpdateManyWithoutProfessionalNestedInput
+}
+
+export type ProfessionalCreateWithoutApplicationsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  phoneNumber?: string | null
+  location?: string | null
+  specialization?: string | null
+  yearsOfExperience?: number
+  verificationStatus?: $Enums.VerificationStatus
+  nyscCertUrl?: string | null
+  licenceNumber?: string | null
+  user: Prisma.UserCreateNestedOneWithoutProfessionalInput
+  experiences?: Prisma.ProfessionalExperienceCreateNestedManyWithoutProfessionalInput
+  matches?: Prisma.JobMatchCreateNestedManyWithoutProfessionalInput
+}
+
+export type ProfessionalUncheckedCreateWithoutApplicationsInput = {
+  id?: string
+  userId: string
+  firstName: string
+  lastName: string
+  phoneNumber?: string | null
+  location?: string | null
+  specialization?: string | null
+  yearsOfExperience?: number
+  verificationStatus?: $Enums.VerificationStatus
+  nyscCertUrl?: string | null
+  licenceNumber?: string | null
+  experiences?: Prisma.ProfessionalExperienceUncheckedCreateNestedManyWithoutProfessionalInput
+  matches?: Prisma.JobMatchUncheckedCreateNestedManyWithoutProfessionalInput
+}
+
+export type ProfessionalCreateOrConnectWithoutApplicationsInput = {
+  where: Prisma.ProfessionalWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProfessionalCreateWithoutApplicationsInput, Prisma.ProfessionalUncheckedCreateWithoutApplicationsInput>
+}
+
+export type ProfessionalUpsertWithoutApplicationsInput = {
+  update: Prisma.XOR<Prisma.ProfessionalUpdateWithoutApplicationsInput, Prisma.ProfessionalUncheckedUpdateWithoutApplicationsInput>
+  create: Prisma.XOR<Prisma.ProfessionalCreateWithoutApplicationsInput, Prisma.ProfessionalUncheckedCreateWithoutApplicationsInput>
+  where?: Prisma.ProfessionalWhereInput
+}
+
+export type ProfessionalUpdateToOneWithWhereWithoutApplicationsInput = {
+  where?: Prisma.ProfessionalWhereInput
+  data: Prisma.XOR<Prisma.ProfessionalUpdateWithoutApplicationsInput, Prisma.ProfessionalUncheckedUpdateWithoutApplicationsInput>
+}
+
+export type ProfessionalUpdateWithoutApplicationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsOfExperience?: Prisma.IntFieldUpdateOperationsInput | number
+  verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+  nyscCertUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  user?: Prisma.UserUpdateOneRequiredWithoutProfessionalNestedInput
+  experiences?: Prisma.ProfessionalExperienceUpdateManyWithoutProfessionalNestedInput
+  matches?: Prisma.JobMatchUpdateManyWithoutProfessionalNestedInput
+}
+
+export type ProfessionalUncheckedUpdateWithoutApplicationsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsOfExperience?: Prisma.IntFieldUpdateOperationsInput | number
+  verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+  nyscCertUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experiences?: Prisma.ProfessionalExperienceUncheckedUpdateManyWithoutProfessionalNestedInput
+  matches?: Prisma.JobMatchUncheckedUpdateManyWithoutProfessionalNestedInput
+}
+
+export type ProfessionalCreateWithoutMatchesInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  phoneNumber?: string | null
+  location?: string | null
+  specialization?: string | null
+  yearsOfExperience?: number
+  verificationStatus?: $Enums.VerificationStatus
+  nyscCertUrl?: string | null
+  licenceNumber?: string | null
+  user: Prisma.UserCreateNestedOneWithoutProfessionalInput
+  experiences?: Prisma.ProfessionalExperienceCreateNestedManyWithoutProfessionalInput
+  applications?: Prisma.JobApplicationCreateNestedManyWithoutProfessionalInput
+}
+
+export type ProfessionalUncheckedCreateWithoutMatchesInput = {
+  id?: string
+  userId: string
+  firstName: string
+  lastName: string
+  phoneNumber?: string | null
+  location?: string | null
+  specialization?: string | null
+  yearsOfExperience?: number
+  verificationStatus?: $Enums.VerificationStatus
+  nyscCertUrl?: string | null
+  licenceNumber?: string | null
+  experiences?: Prisma.ProfessionalExperienceUncheckedCreateNestedManyWithoutProfessionalInput
+  applications?: Prisma.JobApplicationUncheckedCreateNestedManyWithoutProfessionalInput
+}
+
+export type ProfessionalCreateOrConnectWithoutMatchesInput = {
+  where: Prisma.ProfessionalWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProfessionalCreateWithoutMatchesInput, Prisma.ProfessionalUncheckedCreateWithoutMatchesInput>
+}
+
+export type ProfessionalUpsertWithoutMatchesInput = {
+  update: Prisma.XOR<Prisma.ProfessionalUpdateWithoutMatchesInput, Prisma.ProfessionalUncheckedUpdateWithoutMatchesInput>
+  create: Prisma.XOR<Prisma.ProfessionalCreateWithoutMatchesInput, Prisma.ProfessionalUncheckedCreateWithoutMatchesInput>
+  where?: Prisma.ProfessionalWhereInput
+}
+
+export type ProfessionalUpdateToOneWithWhereWithoutMatchesInput = {
+  where?: Prisma.ProfessionalWhereInput
+  data: Prisma.XOR<Prisma.ProfessionalUpdateWithoutMatchesInput, Prisma.ProfessionalUncheckedUpdateWithoutMatchesInput>
+}
+
+export type ProfessionalUpdateWithoutMatchesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsOfExperience?: Prisma.IntFieldUpdateOperationsInput | number
+  verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+  nyscCertUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  user?: Prisma.UserUpdateOneRequiredWithoutProfessionalNestedInput
+  experiences?: Prisma.ProfessionalExperienceUpdateManyWithoutProfessionalNestedInput
+  applications?: Prisma.JobApplicationUpdateManyWithoutProfessionalNestedInput
+}
+
+export type ProfessionalUncheckedUpdateWithoutMatchesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  yearsOfExperience?: Prisma.IntFieldUpdateOperationsInput | number
+  verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
+  nyscCertUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  licenceNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  experiences?: Prisma.ProfessionalExperienceUncheckedUpdateManyWithoutProfessionalNestedInput
+  applications?: Prisma.JobApplicationUncheckedUpdateManyWithoutProfessionalNestedInput
+}
+
+
+/**
+ * Count Type ProfessionalCountOutputType
+ */
+
+export type ProfessionalCountOutputType = {
+  experiences: number
+  applications: number
+  matches: number
+}
+
+export type ProfessionalCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  experiences?: boolean | ProfessionalCountOutputTypeCountExperiencesArgs
+  applications?: boolean | ProfessionalCountOutputTypeCountApplicationsArgs
+  matches?: boolean | ProfessionalCountOutputTypeCountMatchesArgs
+}
+
+/**
+ * ProfessionalCountOutputType without action
+ */
+export type ProfessionalCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProfessionalCountOutputType
+   */
+  select?: Prisma.ProfessionalCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ProfessionalCountOutputType without action
+ */
+export type ProfessionalCountOutputTypeCountExperiencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProfessionalExperienceWhereInput
+}
+
+/**
+ * ProfessionalCountOutputType without action
+ */
+export type ProfessionalCountOutputTypeCountApplicationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.JobApplicationWhereInput
+}
+
+/**
+ * ProfessionalCountOutputType without action
+ */
+export type ProfessionalCountOutputTypeCountMatchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.JobMatchWhereInput
+}
 
 
 export type ProfessionalSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -536,10 +977,15 @@ export type ProfessionalSelect<ExtArgs extends runtime.Types.Extensions.Internal
   phoneNumber?: boolean
   location?: boolean
   specialization?: boolean
+  yearsOfExperience?: boolean
   verificationStatus?: boolean
   nyscCertUrl?: boolean
   licenceNumber?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  experiences?: boolean | Prisma.Professional$experiencesArgs<ExtArgs>
+  applications?: boolean | Prisma.Professional$applicationsArgs<ExtArgs>
+  matches?: boolean | Prisma.Professional$matchesArgs<ExtArgs>
+  _count?: boolean | Prisma.ProfessionalCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["professional"]>
 
 export type ProfessionalSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -550,6 +996,7 @@ export type ProfessionalSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   phoneNumber?: boolean
   location?: boolean
   specialization?: boolean
+  yearsOfExperience?: boolean
   verificationStatus?: boolean
   nyscCertUrl?: boolean
   licenceNumber?: boolean
@@ -564,6 +1011,7 @@ export type ProfessionalSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   phoneNumber?: boolean
   location?: boolean
   specialization?: boolean
+  yearsOfExperience?: boolean
   verificationStatus?: boolean
   nyscCertUrl?: boolean
   licenceNumber?: boolean
@@ -578,14 +1026,19 @@ export type ProfessionalSelectScalar = {
   phoneNumber?: boolean
   location?: boolean
   specialization?: boolean
+  yearsOfExperience?: boolean
   verificationStatus?: boolean
   nyscCertUrl?: boolean
   licenceNumber?: boolean
 }
 
-export type ProfessionalOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "firstName" | "lastName" | "phoneNumber" | "location" | "specialization" | "verificationStatus" | "nyscCertUrl" | "licenceNumber", ExtArgs["result"]["professional"]>
+export type ProfessionalOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "firstName" | "lastName" | "phoneNumber" | "location" | "specialization" | "yearsOfExperience" | "verificationStatus" | "nyscCertUrl" | "licenceNumber", ExtArgs["result"]["professional"]>
 export type ProfessionalInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  experiences?: boolean | Prisma.Professional$experiencesArgs<ExtArgs>
+  applications?: boolean | Prisma.Professional$applicationsArgs<ExtArgs>
+  matches?: boolean | Prisma.Professional$matchesArgs<ExtArgs>
+  _count?: boolean | Prisma.ProfessionalCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type ProfessionalIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -598,6 +1051,9 @@ export type $ProfessionalPayload<ExtArgs extends runtime.Types.Extensions.Intern
   name: "Professional"
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
+    experiences: Prisma.$ProfessionalExperiencePayload<ExtArgs>[]
+    applications: Prisma.$JobApplicationPayload<ExtArgs>[]
+    matches: Prisma.$JobMatchPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -607,6 +1063,7 @@ export type $ProfessionalPayload<ExtArgs extends runtime.Types.Extensions.Intern
     phoneNumber: string | null
     location: string | null
     specialization: string | null
+    yearsOfExperience: number
     verificationStatus: $Enums.VerificationStatus
     nyscCertUrl: string | null
     licenceNumber: string | null
@@ -1005,6 +1462,9 @@ readonly fields: ProfessionalFieldRefs;
 export interface Prisma__ProfessionalClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  experiences<T extends Prisma.Professional$experiencesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Professional$experiencesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProfessionalExperiencePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  applications<T extends Prisma.Professional$applicationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Professional$applicationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobApplicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  matches<T extends Prisma.Professional$matchesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Professional$matchesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobMatchPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1041,6 +1501,7 @@ export interface ProfessionalFieldRefs {
   readonly phoneNumber: Prisma.FieldRef<"Professional", 'String'>
   readonly location: Prisma.FieldRef<"Professional", 'String'>
   readonly specialization: Prisma.FieldRef<"Professional", 'String'>
+  readonly yearsOfExperience: Prisma.FieldRef<"Professional", 'Int'>
   readonly verificationStatus: Prisma.FieldRef<"Professional", 'VerificationStatus'>
   readonly nyscCertUrl: Prisma.FieldRef<"Professional", 'String'>
   readonly licenceNumber: Prisma.FieldRef<"Professional", 'String'>
@@ -1442,6 +1903,78 @@ export type ProfessionalDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Limit how many Professionals to delete.
    */
   limit?: number
+}
+
+/**
+ * Professional.experiences
+ */
+export type Professional$experiencesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProfessionalExperience
+   */
+  select?: Prisma.ProfessionalExperienceSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProfessionalExperience
+   */
+  omit?: Prisma.ProfessionalExperienceOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProfessionalExperienceInclude<ExtArgs> | null
+  where?: Prisma.ProfessionalExperienceWhereInput
+  orderBy?: Prisma.ProfessionalExperienceOrderByWithRelationInput | Prisma.ProfessionalExperienceOrderByWithRelationInput[]
+  cursor?: Prisma.ProfessionalExperienceWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProfessionalExperienceScalarFieldEnum | Prisma.ProfessionalExperienceScalarFieldEnum[]
+}
+
+/**
+ * Professional.applications
+ */
+export type Professional$applicationsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the JobApplication
+   */
+  select?: Prisma.JobApplicationSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the JobApplication
+   */
+  omit?: Prisma.JobApplicationOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobApplicationInclude<ExtArgs> | null
+  where?: Prisma.JobApplicationWhereInput
+  orderBy?: Prisma.JobApplicationOrderByWithRelationInput | Prisma.JobApplicationOrderByWithRelationInput[]
+  cursor?: Prisma.JobApplicationWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.JobApplicationScalarFieldEnum | Prisma.JobApplicationScalarFieldEnum[]
+}
+
+/**
+ * Professional.matches
+ */
+export type Professional$matchesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the JobMatch
+   */
+  select?: Prisma.JobMatchSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the JobMatch
+   */
+  omit?: Prisma.JobMatchOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobMatchInclude<ExtArgs> | null
+  where?: Prisma.JobMatchWhereInput
+  orderBy?: Prisma.JobMatchOrderByWithRelationInput | Prisma.JobMatchOrderByWithRelationInput[]
+  cursor?: Prisma.JobMatchWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.JobMatchScalarFieldEnum | Prisma.JobMatchScalarFieldEnum[]
 }
 
 /**

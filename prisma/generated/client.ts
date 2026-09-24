@@ -52,6 +52,11 @@ export type User = Prisma.UserModel
  */
 export type Professional = Prisma.ProfessionalModel
 /**
+ * Model ProfessionalExperience
+ * 
+ */
+export type ProfessionalExperience = Prisma.ProfessionalExperienceModel
+/**
  * Model Recruiter
  * 
  */
@@ -66,3 +71,18 @@ export type Post = Prisma.PostModel
  * 
  */
 export type Comment = Prisma.CommentModel
+/**
+ * Model Job
+ * 
+ */
+export type Job = Prisma.JobModel
+/**
+ * Model JobApplication
+ * 
+ */
+export type JobApplication = Prisma.JobApplicationModel
+/**
+ * Model JobMatch
+ * 
+ */
+export type JobMatch = Prisma.JobMatchModel

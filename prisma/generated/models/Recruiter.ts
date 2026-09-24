@@ -223,6 +223,7 @@ export type RecruiterWhereInput = {
   cacReg?: Prisma.StringNullableFilter<"Recruiter"> | string | null
   isVerified?: Prisma.BoolFilter<"Recruiter"> | boolean
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  jobs?: Prisma.JobListRelationFilter
 }
 
 export type RecruiterOrderByWithRelationInput = {
@@ -237,6 +238,7 @@ export type RecruiterOrderByWithRelationInput = {
   cacReg?: Prisma.SortOrderInput | Prisma.SortOrder
   isVerified?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
+  jobs?: Prisma.JobOrderByRelationAggregateInput
 }
 
 export type RecruiterWhereUniqueInput = Prisma.AtLeast<{
@@ -254,6 +256,7 @@ export type RecruiterWhereUniqueInput = Prisma.AtLeast<{
   cacReg?: Prisma.StringNullableFilter<"Recruiter"> | string | null
   isVerified?: Prisma.BoolFilter<"Recruiter"> | boolean
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
+  jobs?: Prisma.JobListRelationFilter
 }, "id" | "userId">
 
 export type RecruiterOrderByWithAggregationInput = {
@@ -299,6 +302,7 @@ export type RecruiterCreateInput = {
   cacReg?: string | null
   isVerified?: boolean
   user: Prisma.UserCreateNestedOneWithoutRecruiterInput
+  jobs?: Prisma.JobCreateNestedManyWithoutRecruiterInput
 }
 
 export type RecruiterUncheckedCreateInput = {
@@ -312,6 +316,7 @@ export type RecruiterUncheckedCreateInput = {
   institutionType: string
   cacReg?: string | null
   isVerified?: boolean
+  jobs?: Prisma.JobUncheckedCreateNestedManyWithoutRecruiterInput
 }
 
 export type RecruiterUpdateInput = {
@@ -325,6 +330,7 @@ export type RecruiterUpdateInput = {
   cacReg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
   user?: Prisma.UserUpdateOneRequiredWithoutRecruiterNestedInput
+  jobs?: Prisma.JobUpdateManyWithoutRecruiterNestedInput
 }
 
 export type RecruiterUncheckedUpdateInput = {
@@ -338,6 +344,7 @@ export type RecruiterUncheckedUpdateInput = {
   institutionType?: Prisma.StringFieldUpdateOperationsInput | string
   cacReg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  jobs?: Prisma.JobUncheckedUpdateManyWithoutRecruiterNestedInput
 }
 
 export type RecruiterCreateManyInput = {
@@ -422,6 +429,11 @@ export type RecruiterMinOrderByAggregateInput = {
   isVerified?: Prisma.SortOrder
 }
 
+export type RecruiterScalarRelationFilter = {
+  is?: Prisma.RecruiterWhereInput
+  isNot?: Prisma.RecruiterWhereInput
+}
+
 export type RecruiterCreateNestedOneWithoutUserInput = {
   create?: Prisma.XOR<Prisma.RecruiterCreateWithoutUserInput, Prisma.RecruiterUncheckedCreateWithoutUserInput>
   connectOrCreate?: Prisma.RecruiterCreateOrConnectWithoutUserInput
@@ -458,6 +470,20 @@ export type BoolFieldUpdateOperationsInput = {
   set?: boolean
 }
 
+export type RecruiterCreateNestedOneWithoutJobsInput = {
+  create?: Prisma.XOR<Prisma.RecruiterCreateWithoutJobsInput, Prisma.RecruiterUncheckedCreateWithoutJobsInput>
+  connectOrCreate?: Prisma.RecruiterCreateOrConnectWithoutJobsInput
+  connect?: Prisma.RecruiterWhereUniqueInput
+}
+
+export type RecruiterUpdateOneRequiredWithoutJobsNestedInput = {
+  create?: Prisma.XOR<Prisma.RecruiterCreateWithoutJobsInput, Prisma.RecruiterUncheckedCreateWithoutJobsInput>
+  connectOrCreate?: Prisma.RecruiterCreateOrConnectWithoutJobsInput
+  upsert?: Prisma.RecruiterUpsertWithoutJobsInput
+  connect?: Prisma.RecruiterWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.RecruiterUpdateToOneWithWhereWithoutJobsInput, Prisma.RecruiterUpdateWithoutJobsInput>, Prisma.RecruiterUncheckedUpdateWithoutJobsInput>
+}
+
 export type RecruiterCreateWithoutUserInput = {
   id?: string
   firstName: string
@@ -468,6 +494,7 @@ export type RecruiterCreateWithoutUserInput = {
   institutionType: string
   cacReg?: string | null
   isVerified?: boolean
+  jobs?: Prisma.JobCreateNestedManyWithoutRecruiterInput
 }
 
 export type RecruiterUncheckedCreateWithoutUserInput = {
@@ -480,6 +507,7 @@ export type RecruiterUncheckedCreateWithoutUserInput = {
   institutionType: string
   cacReg?: string | null
   isVerified?: boolean
+  jobs?: Prisma.JobUncheckedCreateNestedManyWithoutRecruiterInput
 }
 
 export type RecruiterCreateOrConnectWithoutUserInput = {
@@ -508,6 +536,7 @@ export type RecruiterUpdateWithoutUserInput = {
   institutionType?: Prisma.StringFieldUpdateOperationsInput | string
   cacReg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  jobs?: Prisma.JobUpdateManyWithoutRecruiterNestedInput
 }
 
 export type RecruiterUncheckedUpdateWithoutUserInput = {
@@ -520,8 +549,106 @@ export type RecruiterUncheckedUpdateWithoutUserInput = {
   institutionType?: Prisma.StringFieldUpdateOperationsInput | string
   cacReg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  jobs?: Prisma.JobUncheckedUpdateManyWithoutRecruiterNestedInput
 }
 
+export type RecruiterCreateWithoutJobsInput = {
+  id?: string
+  firstName: string
+  lastName: string
+  phoneNumber?: string | null
+  location?: string | null
+  institutionName: string
+  institutionType: string
+  cacReg?: string | null
+  isVerified?: boolean
+  user: Prisma.UserCreateNestedOneWithoutRecruiterInput
+}
+
+export type RecruiterUncheckedCreateWithoutJobsInput = {
+  id?: string
+  userId: string
+  firstName: string
+  lastName: string
+  phoneNumber?: string | null
+  location?: string | null
+  institutionName: string
+  institutionType: string
+  cacReg?: string | null
+  isVerified?: boolean
+}
+
+export type RecruiterCreateOrConnectWithoutJobsInput = {
+  where: Prisma.RecruiterWhereUniqueInput
+  create: Prisma.XOR<Prisma.RecruiterCreateWithoutJobsInput, Prisma.RecruiterUncheckedCreateWithoutJobsInput>
+}
+
+export type RecruiterUpsertWithoutJobsInput = {
+  update: Prisma.XOR<Prisma.RecruiterUpdateWithoutJobsInput, Prisma.RecruiterUncheckedUpdateWithoutJobsInput>
+  create: Prisma.XOR<Prisma.RecruiterCreateWithoutJobsInput, Prisma.RecruiterUncheckedCreateWithoutJobsInput>
+  where?: Prisma.RecruiterWhereInput
+}
+
+export type RecruiterUpdateToOneWithWhereWithoutJobsInput = {
+  where?: Prisma.RecruiterWhereInput
+  data: Prisma.XOR<Prisma.RecruiterUpdateWithoutJobsInput, Prisma.RecruiterUncheckedUpdateWithoutJobsInput>
+}
+
+export type RecruiterUpdateWithoutJobsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institutionName?: Prisma.StringFieldUpdateOperationsInput | string
+  institutionType?: Prisma.StringFieldUpdateOperationsInput | string
+  cacReg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  user?: Prisma.UserUpdateOneRequiredWithoutRecruiterNestedInput
+}
+
+export type RecruiterUncheckedUpdateWithoutJobsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  firstName?: Prisma.StringFieldUpdateOperationsInput | string
+  lastName?: Prisma.StringFieldUpdateOperationsInput | string
+  phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  institutionName?: Prisma.StringFieldUpdateOperationsInput | string
+  institutionType?: Prisma.StringFieldUpdateOperationsInput | string
+  cacReg?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isVerified?: Prisma.BoolFieldUpdateOperationsInput | boolean
+}
+
+
+/**
+ * Count Type RecruiterCountOutputType
+ */
+
+export type RecruiterCountOutputType = {
+  jobs: number
+}
+
+export type RecruiterCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  jobs?: boolean | RecruiterCountOutputTypeCountJobsArgs
+}
+
+/**
+ * RecruiterCountOutputType without action
+ */
+export type RecruiterCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the RecruiterCountOutputType
+   */
+  select?: Prisma.RecruiterCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * RecruiterCountOutputType without action
+ */
+export type RecruiterCountOutputTypeCountJobsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.JobWhereInput
+}
 
 
 export type RecruiterSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -536,6 +663,8 @@ export type RecruiterSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   cacReg?: boolean
   isVerified?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  jobs?: boolean | Prisma.Recruiter$jobsArgs<ExtArgs>
+  _count?: boolean | Prisma.RecruiterCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["recruiter"]>
 
 export type RecruiterSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -582,6 +711,8 @@ export type RecruiterSelectScalar = {
 export type RecruiterOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "firstName" | "lastName" | "phoneNumber" | "location" | "institutionName" | "institutionType" | "cacReg" | "isVerified", ExtArgs["result"]["recruiter"]>
 export type RecruiterInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
+  jobs?: boolean | Prisma.Recruiter$jobsArgs<ExtArgs>
+  _count?: boolean | Prisma.RecruiterCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type RecruiterIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -594,6 +725,7 @@ export type $RecruiterPayload<ExtArgs extends runtime.Types.Extensions.InternalA
   name: "Recruiter"
   objects: {
     user: Prisma.$UserPayload<ExtArgs>
+    jobs: Prisma.$JobPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1001,6 +1133,7 @@ readonly fields: RecruiterFieldRefs;
 export interface Prisma__RecruiterClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  jobs<T extends Prisma.Recruiter$jobsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Recruiter$jobsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1438,6 +1571,30 @@ export type RecruiterDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Limit how many Recruiters to delete.
    */
   limit?: number
+}
+
+/**
+ * Recruiter.jobs
+ */
+export type Recruiter$jobsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Job
+   */
+  select?: Prisma.JobSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Job
+   */
+  omit?: Prisma.JobOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.JobInclude<ExtArgs> | null
+  where?: Prisma.JobWhereInput
+  orderBy?: Prisma.JobOrderByWithRelationInput | Prisma.JobOrderByWithRelationInput[]
+  cursor?: Prisma.JobWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.JobScalarFieldEnum | Prisma.JobScalarFieldEnum[]
 }
 
 /**

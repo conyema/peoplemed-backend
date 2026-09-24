@@ -1,6 +1,5 @@
 import express from "express";
 import rateLimit from "express-rate-limit";
-import prisma from "../../lib/prisma.js";
 
 // Validation schemas and middleware
 import validate from "../../middleware/validator.js";

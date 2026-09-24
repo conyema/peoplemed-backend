@@ -1,7 +1,5 @@
 import Debug from "debug";
-import prisma from "../../lib/prisma.js";
 import * as forumDao from "./forum.dao.js";
-import { success } from "zod";
 
 const debug = Debug("app:forum");
 

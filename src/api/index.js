@@ -5,6 +5,7 @@ const express = require("express");
 
 import authRoutes from "./auth/auth.route";
 import forumRoutes from "./forum/forum.route";
+import jobRoutes from "./job/job.route";
 import { healthCheck } from "../lib/healthCheck";
 
 const api = express();
@@ -16,5 +17,6 @@ const api = express();
 api.get("/health", healthCheck);
 api.use("/auth", authRoutes);
 api.use("/forum", forumRoutes);
+api.use("/jobs", jobRoutes);
 
 export default api;
