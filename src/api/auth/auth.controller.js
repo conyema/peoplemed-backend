@@ -2,11 +2,19 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import Debug from "debug";
 import * as authDao from "./auth.dao.js";
+import { error } from "node:console";
 
 const debug = Debug("app:auth");
 
 export const register = async (req, res, next) => {
-    const { email, password, role, ...profileData } = req.body;
+    const {
+        email,
+        password,
+        firstName = "",
+        lastName = "",
+        role,
+        ...profileData
+    } = req.body;
 
     // debug("Request Body: %o", req.body);
 
@@ -28,10 +36,16 @@ export const register = async (req, res, next) => {
         }
 
         const hashedPassword = await bcrypt.hash(password, 10);
+        const username = await generateUniqueUsername(
+            firstName,
+            lastName,
+            email,
+        );
         const userData = {
             email,
             password: hashedPassword,
             role,
+            username,
         };
 
         const newUser = await authDao.createUserWithProfile(
@@ -81,10 +95,20 @@ export const login = async (req, res, next) => {
             });
         }
 
+        debug(user);
         const token = jwt.sign(
-            { id: user.id, email: user.email, role: user.role },
+            // { id: user.id, email: user.email, role: user.role },
+            {
+                id: user.id,
+                email: user.email,
+                role: user.role,
+                profileId: user.professional?.id || user.recruiter?.id,
+                username: user.username,
+            },
             process.env.JWT_SECRET,
-            { expiresIn: process.env.JWT_EXPIRES_IN || "1d" },
+            {
+                expiresIn: process.env.JWT_EXPIRES_IN || "1d",
+            },
         );
 
         const { password: _pw, ...safeUser } = user;
@@ -95,8 +119,9 @@ export const login = async (req, res, next) => {
             data: {
                 token: token,
                 // user: safeUser,
-                userId: user.id,
+                // userId: user.id,
                 role: safeUser.role,
+                username: safeUser.username,
             },
         });
     } catch (error) {
@@ -109,6 +134,48 @@ export const login = async (req, res, next) => {
         });
     }
 };
+
+export async function getCurrentUser(req, res, next) {
+    try {
+        const userId = req.user?.id;
+
+        const user = await authDao.getUserById(userId);
+
+        // Check if the user has either a professional or recruiter profile
+        // if (!user)
+        if (!user.professional && !user.recruiter) {
+            return res.status(404).json({
+                success: false,
+                message: "User profile not found",
+            });
+        }
+
+        const profile =
+            user.role === "professional" ? user.professional : user.recruiter;
+        debug(user);
+        return res.status(200).json({
+            success: true,
+            message: "User retrieved successfully",
+            data: {
+                id: user.id,
+                email: user.email,
+                role: user.role,
+                firstName: profile?.firstName ?? "",
+                lastName: profile?.lastName ?? "",
+                ...(user.role === "recruiter"
+                    ? {
+                          institutionName:
+                              user.recruiter?.institutionName ?? "",
+                      }
+                    : {}),
+            },
+            error: null,
+        });
+    } catch (error) {
+        debug(error);
+        next(error);
+    }
+}
 
 /*const token = jwt.sign(
     { id: user.id, email: user.email, role: user.role },
