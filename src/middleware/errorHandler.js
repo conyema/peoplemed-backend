@@ -3,7 +3,7 @@ import Debug from "debug";
 import { success } from "zod";
 const debug = Debug("app:error-handler");
 
-export default errorHandler = (err, req, res, next) => {
+export default (err, req, res, next) => {
     // debug(err.stack);
     // debug(err.message);
     debug(err);

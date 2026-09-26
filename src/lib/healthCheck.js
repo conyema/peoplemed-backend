@@ -1,5 +1,5 @@
 import Debug from "debug";
-import prisma from "../../src/lib/prisma";
+import prisma from "../../src/lib/prisma.js";
 
 const debug = Debug("app:health-check");
 

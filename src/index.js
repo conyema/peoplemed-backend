@@ -1,7 +1,6 @@
-require("dotenv").config();
-
+import "dotenv/config";
 import Debug from "debug";
-import app from "./app";
+import app from "./app.js";
 
 // const debug = require("debug")("app:server");
 const debug = Debug("app:server");

@@ -2,7 +2,6 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import Debug from "debug";
 import * as authDao from "./auth.dao.js";
-import { error } from "node:console";
 
 const debug = Debug("app:auth");
 

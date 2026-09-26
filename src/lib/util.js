@@ -71,3 +71,43 @@ export function sendError(res, statusCode, message, code, details = null) {
 
     return res.status(statusCode).json(response);
 }
+
+export const getApplicationStats = (job) => {
+    const counts = {
+        total: job._count.applications,
+        submitted: 0,
+        reviewing: 0,
+        shortlisted: 0,
+        hired: 0,
+        rejected: 0,
+    };
+
+    /*
+        for (const application of job.applications) {
+            if (application.status in counts) {
+                counts[application.status] += 1;
+            }
+        } */
+
+    for (const application of job.applications) {
+        switch (application.status) {
+            case "submitted":
+                counts.submitted++;
+                break;
+            case "reviewing":
+                counts.reviewing++;
+                break;
+            case "shortlisted":
+                counts.shortlisted++;
+                break;
+            case "hired":
+                counts.hired++;
+                break;
+            case "rejected":
+                counts.rejected++;
+                break;
+        }
+    }
+
+    return counts;
+};

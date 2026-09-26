@@ -2,6 +2,7 @@ import Debug from "debug";
 import prisma from "../../lib/prisma.js";
 import { success } from "zod";
 import { error } from "node:console";
+import { getApplicationStats } from "../../lib/util.js";
 
 const debug = Debug("app:jobs");
 
@@ -386,20 +387,7 @@ export async function getRecruiterJobs(req, res) {
     });
 
     const data = jobs.map((job) => {
-        const counts = {
-            total: job._count.applications,
-            submitted: 0,
-            reviewing: 0,
-            shortlisted: 0,
-            hired: 0,
-            rejected: 0,
-        };
-
-        for (const application of job.applications) {
-            if (application.status in counts) {
-                counts[application.status] += 1;
-            }
-        }
+        const counts = getApplicationStats(job);
 
         return {
             id: job.id,
@@ -422,6 +410,7 @@ export async function getRecruiterJobs(req, res) {
         data,
     });
 }
+
 // ============================================================
 // PROFESSIONAL CONTROLLERS (Mostly)
 // ============================================================

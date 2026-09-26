@@ -3,7 +3,7 @@ import rateLimit from "express-rate-limit";
 
 // Validation schemas and middleware
 import validate from "../../middleware/validator.js";
-import { authJWT, authorize } from "../../middleware/auth";
+import { authJWT, authorize } from "../../middleware/auth.js";
 import { createPostSchema, createCommentSchema } from "../../lib/schemas.js";
 import { writeLimiter } from "../../middleware/rateLimiter.js";
 import {

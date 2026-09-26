@@ -2,7 +2,7 @@ import { Router } from "express";
 
 // Middleware
 import validate from "../../middleware/validator.js";
-import { authJWT, authorize } from "../../middleware/auth";
+import { authJWT, authorize } from "../../middleware/auth.js";
 import { writeLimiter } from "../../middleware/rateLimiter.js";
 
 // Controllers
