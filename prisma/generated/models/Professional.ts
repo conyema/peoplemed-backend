@@ -286,6 +286,7 @@ export type ProfessionalOrderByWithRelationInput = {
   experiences?: Prisma.ProfessionalExperienceOrderByRelationAggregateInput
   applications?: Prisma.JobApplicationOrderByRelationAggregateInput
   matches?: Prisma.JobMatchOrderByRelationAggregateInput
+  _relevance?: Prisma.ProfessionalOrderByRelevanceInput
 }
 
 export type ProfessionalWhereUniqueInput = Prisma.AtLeast<{
@@ -457,6 +458,12 @@ export type ProfessionalUncheckedUpdateManyInput = {
 export type ProfessionalNullableScalarRelationFilter = {
   is?: Prisma.ProfessionalWhereInput | null
   isNot?: Prisma.ProfessionalWhereInput | null
+}
+
+export type ProfessionalOrderByRelevanceInput = {
+  fields: Prisma.ProfessionalOrderByRelevanceFieldEnum | Prisma.ProfessionalOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type ProfessionalCountOrderByAggregateInput = {
@@ -988,35 +995,7 @@ export type ProfessionalSelect<ExtArgs extends runtime.Types.Extensions.Internal
   _count?: boolean | Prisma.ProfessionalCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["professional"]>
 
-export type ProfessionalSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  userId?: boolean
-  firstName?: boolean
-  lastName?: boolean
-  phoneNumber?: boolean
-  location?: boolean
-  specialization?: boolean
-  yearsOfExperience?: boolean
-  verificationStatus?: boolean
-  nyscCertUrl?: boolean
-  licenceNumber?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["professional"]>
 
-export type ProfessionalSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  userId?: boolean
-  firstName?: boolean
-  lastName?: boolean
-  phoneNumber?: boolean
-  location?: boolean
-  specialization?: boolean
-  yearsOfExperience?: boolean
-  verificationStatus?: boolean
-  nyscCertUrl?: boolean
-  licenceNumber?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["professional"]>
 
 export type ProfessionalSelectScalar = {
   id?: boolean
@@ -1039,12 +1018,6 @@ export type ProfessionalInclude<ExtArgs extends runtime.Types.Extensions.Interna
   applications?: boolean | Prisma.Professional$applicationsArgs<ExtArgs>
   matches?: boolean | Prisma.Professional$matchesArgs<ExtArgs>
   _count?: boolean | Prisma.ProfessionalCountOutputTypeDefaultArgs<ExtArgs>
-}
-export type ProfessionalIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-}
-export type ProfessionalIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
 export type $ProfessionalPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1185,30 +1158,6 @@ export interface ProfessionalDelegate<ExtArgs extends runtime.Types.Extensions.I
   createMany<T extends ProfessionalCreateManyArgs>(args?: Prisma.SelectSubset<T, ProfessionalCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many Professionals and returns the data saved in the database.
-   * @param {ProfessionalCreateManyAndReturnArgs} args - Arguments to create many Professionals.
-   * @example
-   * // Create many Professionals
-   * const professional = await prisma.professional.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many Professionals and only return the `id`
-   * const professionalWithIdOnly = await prisma.professional.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends ProfessionalCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, ProfessionalCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProfessionalPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a Professional.
    * @param {ProfessionalDeleteArgs} args - Arguments to delete one Professional.
    * @example
@@ -1271,36 +1220,6 @@ export interface ProfessionalDelegate<ExtArgs extends runtime.Types.Extensions.I
    * 
    */
   updateMany<T extends ProfessionalUpdateManyArgs>(args: Prisma.SelectSubset<T, ProfessionalUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more Professionals and returns the data updated in the database.
-   * @param {ProfessionalUpdateManyAndReturnArgs} args - Arguments to update many Professionals.
-   * @example
-   * // Update many Professionals
-   * const professional = await prisma.professional.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more Professionals and only return the `id`
-   * const professionalWithIdOnly = await prisma.professional.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends ProfessionalUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, ProfessionalUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProfessionalPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Professional.
@@ -1743,29 +1662,6 @@ export type ProfessionalCreateManyArgs<ExtArgs extends runtime.Types.Extensions.
 }
 
 /**
- * Professional createManyAndReturn
- */
-export type ProfessionalCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Professional
-   */
-  select?: Prisma.ProfessionalSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Professional
-   */
-  omit?: Prisma.ProfessionalOmit<ExtArgs> | null
-  /**
-   * The data used to create many Professionals.
-   */
-  data: Prisma.ProfessionalCreateManyInput | Prisma.ProfessionalCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ProfessionalIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * Professional update
  */
 export type ProfessionalUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1807,36 +1703,6 @@ export type ProfessionalUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.
    * Limit how many Professionals to update.
    */
   limit?: number
-}
-
-/**
- * Professional updateManyAndReturn
- */
-export type ProfessionalUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Professional
-   */
-  select?: Prisma.ProfessionalSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Professional
-   */
-  omit?: Prisma.ProfessionalOmit<ExtArgs> | null
-  /**
-   * The data used to update Professionals.
-   */
-  data: Prisma.XOR<Prisma.ProfessionalUpdateManyMutationInput, Prisma.ProfessionalUncheckedUpdateManyInput>
-  /**
-   * Filter which Professionals to update
-   */
-  where?: Prisma.ProfessionalWhereInput
-  /**
-   * Limit how many Professionals to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ProfessionalIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

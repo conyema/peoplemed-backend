@@ -2,6 +2,7 @@ import bcrypt from "bcryptjs";
 import jwt from "jsonwebtoken";
 import Debug from "debug";
 import * as authDao from "./auth.dao.js";
+import { generateUniqueUsername } from "../../lib/util.js";
 
 const debug = Debug("app:auth");
 
@@ -9,8 +10,8 @@ export const register = async (req, res, next) => {
     const {
         email,
         password,
-        firstName = "",
-        lastName = "",
+        //firstName = "",
+        //lastName = "",
         role,
         ...profileData
     } = req.body;
@@ -36,8 +37,8 @@ export const register = async (req, res, next) => {
 
         const hashedPassword = await bcrypt.hash(password, 10);
         const username = await generateUniqueUsername(
-            firstName,
-            lastName,
+            profileData?.firstName,
+            profileData?.lastName,
             email,
         );
         const userData = {
@@ -151,12 +152,12 @@ export async function getCurrentUser(req, res, next) {
 
         const profile =
             user.role === "professional" ? user.professional : user.recruiter;
-        debug(user);
+        // debug(user);
         return res.status(200).json({
             success: true,
             message: "User retrieved successfully",
             data: {
-                id: user.id,
+                // id: user.id,
                 email: user.email,
                 role: user.role,
                 firstName: profile?.firstName ?? "",

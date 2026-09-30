@@ -156,7 +156,6 @@ export const CommentScalarFieldEnum = {
   content: 'content',
   postId: 'postId',
   authorId: 'authorId',
-  replyTo: 'replyTo',
   createdAt: 'createdAt'
 } as const
 
@@ -225,20 +224,19 @@ export const SortOrder = {
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
 
 
+export const JsonNullValueInput = {
+  JsonNull: JsonNull
+} as const
+
+export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
+
+
 export const NullableJsonNullValueInput = {
   DbNull: DbNull,
   JsonNull: JsonNull
 } as const
 
 export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
-
-
-export const QueryMode = {
-  default: 'default',
-  insensitive: 'insensitive'
-} as const
-
-export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
 
 
 export const NullsOrder = {
@@ -249,6 +247,77 @@ export const NullsOrder = {
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
+export const UserOrderByRelevanceFieldEnum = {
+  id: 'id',
+  username: 'username',
+  email: 'email',
+  password: 'password'
+} as const
+
+export type UserOrderByRelevanceFieldEnum = (typeof UserOrderByRelevanceFieldEnum)[keyof typeof UserOrderByRelevanceFieldEnum]
+
+
+export const ProfessionalOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  phoneNumber: 'phoneNumber',
+  location: 'location',
+  specialization: 'specialization',
+  nyscCertUrl: 'nyscCertUrl',
+  licenceNumber: 'licenceNumber'
+} as const
+
+export type ProfessionalOrderByRelevanceFieldEnum = (typeof ProfessionalOrderByRelevanceFieldEnum)[keyof typeof ProfessionalOrderByRelevanceFieldEnum]
+
+
+export const ProfessionalExperienceOrderByRelevanceFieldEnum = {
+  id: 'id',
+  professionalId: 'professionalId',
+  organization: 'organization',
+  jobTitle: 'jobTitle',
+  description: 'description'
+} as const
+
+export type ProfessionalExperienceOrderByRelevanceFieldEnum = (typeof ProfessionalExperienceOrderByRelevanceFieldEnum)[keyof typeof ProfessionalExperienceOrderByRelevanceFieldEnum]
+
+
+export const RecruiterOrderByRelevanceFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  firstName: 'firstName',
+  lastName: 'lastName',
+  phoneNumber: 'phoneNumber',
+  location: 'location',
+  institutionName: 'institutionName',
+  institutionType: 'institutionType',
+  cacReg: 'cacReg'
+} as const
+
+export type RecruiterOrderByRelevanceFieldEnum = (typeof RecruiterOrderByRelevanceFieldEnum)[keyof typeof RecruiterOrderByRelevanceFieldEnum]
+
+
+export const PostOrderByRelevanceFieldEnum = {
+  id: 'id',
+  title: 'title',
+  content: 'content',
+  authorId: 'authorId'
+} as const
+
+export type PostOrderByRelevanceFieldEnum = (typeof PostOrderByRelevanceFieldEnum)[keyof typeof PostOrderByRelevanceFieldEnum]
+
+
+export const CommentOrderByRelevanceFieldEnum = {
+  id: 'id',
+  content: 'content',
+  postId: 'postId',
+  authorId: 'authorId'
+} as const
+
+export type CommentOrderByRelevanceFieldEnum = (typeof CommentOrderByRelevanceFieldEnum)[keyof typeof CommentOrderByRelevanceFieldEnum]
+
+
 export const JsonNullValueFilter = {
   DbNull: DbNull,
   JsonNull: JsonNull,
@@ -256,4 +325,43 @@ export const JsonNullValueFilter = {
 } as const
 
 export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
+
+
+export const QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+} as const
+
+export type QueryMode = (typeof QueryMode)[keyof typeof QueryMode]
+
+
+export const JobOrderByRelevanceFieldEnum = {
+  id: 'id',
+  recruiterId: 'recruiterId',
+  jobTitle: 'jobTitle',
+  state: 'state',
+  salaryCurrency: 'salaryCurrency',
+  jobDescription: 'jobDescription',
+  responsibility: 'responsibility'
+} as const
+
+export type JobOrderByRelevanceFieldEnum = (typeof JobOrderByRelevanceFieldEnum)[keyof typeof JobOrderByRelevanceFieldEnum]
+
+
+export const JobApplicationOrderByRelevanceFieldEnum = {
+  id: 'id',
+  jobId: 'jobId',
+  professionalId: 'professionalId'
+} as const
+
+export type JobApplicationOrderByRelevanceFieldEnum = (typeof JobApplicationOrderByRelevanceFieldEnum)[keyof typeof JobApplicationOrderByRelevanceFieldEnum]
+
+
+export const JobMatchOrderByRelevanceFieldEnum = {
+  id: 'id',
+  jobId: 'jobId',
+  professionalId: 'professionalId'
+} as const
+
+export type JobMatchOrderByRelevanceFieldEnum = (typeof JobMatchOrderByRelevanceFieldEnum)[keyof typeof JobMatchOrderByRelevanceFieldEnum]
 

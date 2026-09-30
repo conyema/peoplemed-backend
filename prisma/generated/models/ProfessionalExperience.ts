@@ -228,6 +228,7 @@ export type ProfessionalExperienceOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   professional?: Prisma.ProfessionalOrderByWithRelationInput
+  _relevance?: Prisma.ProfessionalExperienceOrderByRelevanceInput
 }
 
 export type ProfessionalExperienceWhereUniqueInput = Prisma.AtLeast<{
@@ -367,6 +368,12 @@ export type ProfessionalExperienceListRelationFilter = {
 
 export type ProfessionalExperienceOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type ProfessionalExperienceOrderByRelevanceInput = {
+  fields: Prisma.ProfessionalExperienceOrderByRelevanceFieldEnum | Prisma.ProfessionalExperienceOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type ProfessionalExperienceCountOrderByAggregateInput = {
@@ -573,31 +580,7 @@ export type ProfessionalExperienceSelect<ExtArgs extends runtime.Types.Extension
   professional?: boolean | Prisma.ProfessionalDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["professionalExperience"]>
 
-export type ProfessionalExperienceSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  professionalId?: boolean
-  organization?: boolean
-  jobTitle?: boolean
-  startDate?: boolean
-  endDate?: boolean
-  description?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  professional?: boolean | Prisma.ProfessionalDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["professionalExperience"]>
 
-export type ProfessionalExperienceSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  professionalId?: boolean
-  organization?: boolean
-  jobTitle?: boolean
-  startDate?: boolean
-  endDate?: boolean
-  description?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  professional?: boolean | Prisma.ProfessionalDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["professionalExperience"]>
 
 export type ProfessionalExperienceSelectScalar = {
   id?: boolean
@@ -613,12 +596,6 @@ export type ProfessionalExperienceSelectScalar = {
 
 export type ProfessionalExperienceOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "professionalId" | "organization" | "jobTitle" | "startDate" | "endDate" | "description" | "createdAt" | "updatedAt", ExtArgs["result"]["professionalExperience"]>
 export type ProfessionalExperienceInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  professional?: boolean | Prisma.ProfessionalDefaultArgs<ExtArgs>
-}
-export type ProfessionalExperienceIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  professional?: boolean | Prisma.ProfessionalDefaultArgs<ExtArgs>
-}
-export type ProfessionalExperienceIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   professional?: boolean | Prisma.ProfessionalDefaultArgs<ExtArgs>
 }
 
@@ -755,30 +732,6 @@ export interface ProfessionalExperienceDelegate<ExtArgs extends runtime.Types.Ex
   createMany<T extends ProfessionalExperienceCreateManyArgs>(args?: Prisma.SelectSubset<T, ProfessionalExperienceCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many ProfessionalExperiences and returns the data saved in the database.
-   * @param {ProfessionalExperienceCreateManyAndReturnArgs} args - Arguments to create many ProfessionalExperiences.
-   * @example
-   * // Create many ProfessionalExperiences
-   * const professionalExperience = await prisma.professionalExperience.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many ProfessionalExperiences and only return the `id`
-   * const professionalExperienceWithIdOnly = await prisma.professionalExperience.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends ProfessionalExperienceCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, ProfessionalExperienceCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProfessionalExperiencePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a ProfessionalExperience.
    * @param {ProfessionalExperienceDeleteArgs} args - Arguments to delete one ProfessionalExperience.
    * @example
@@ -841,36 +794,6 @@ export interface ProfessionalExperienceDelegate<ExtArgs extends runtime.Types.Ex
    * 
    */
   updateMany<T extends ProfessionalExperienceUpdateManyArgs>(args: Prisma.SelectSubset<T, ProfessionalExperienceUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more ProfessionalExperiences and returns the data updated in the database.
-   * @param {ProfessionalExperienceUpdateManyAndReturnArgs} args - Arguments to update many ProfessionalExperiences.
-   * @example
-   * // Update many ProfessionalExperiences
-   * const professionalExperience = await prisma.professionalExperience.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more ProfessionalExperiences and only return the `id`
-   * const professionalExperienceWithIdOnly = await prisma.professionalExperience.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends ProfessionalExperienceUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, ProfessionalExperienceUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProfessionalExperiencePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one ProfessionalExperience.
@@ -1308,29 +1231,6 @@ export type ProfessionalExperienceCreateManyArgs<ExtArgs extends runtime.Types.E
 }
 
 /**
- * ProfessionalExperience createManyAndReturn
- */
-export type ProfessionalExperienceCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the ProfessionalExperience
-   */
-  select?: Prisma.ProfessionalExperienceSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the ProfessionalExperience
-   */
-  omit?: Prisma.ProfessionalExperienceOmit<ExtArgs> | null
-  /**
-   * The data used to create many ProfessionalExperiences.
-   */
-  data: Prisma.ProfessionalExperienceCreateManyInput | Prisma.ProfessionalExperienceCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ProfessionalExperienceIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * ProfessionalExperience update
  */
 export type ProfessionalExperienceUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1372,36 +1272,6 @@ export type ProfessionalExperienceUpdateManyArgs<ExtArgs extends runtime.Types.E
    * Limit how many ProfessionalExperiences to update.
    */
   limit?: number
-}
-
-/**
- * ProfessionalExperience updateManyAndReturn
- */
-export type ProfessionalExperienceUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the ProfessionalExperience
-   */
-  select?: Prisma.ProfessionalExperienceSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the ProfessionalExperience
-   */
-  omit?: Prisma.ProfessionalExperienceOmit<ExtArgs> | null
-  /**
-   * The data used to update ProfessionalExperiences.
-   */
-  data: Prisma.XOR<Prisma.ProfessionalExperienceUpdateManyMutationInput, Prisma.ProfessionalExperienceUncheckedUpdateManyInput>
-  /**
-   * Filter which ProfessionalExperiences to update
-   */
-  where?: Prisma.ProfessionalExperienceWhereInput
-  /**
-   * Limit how many ProfessionalExperiences to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.ProfessionalExperienceIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

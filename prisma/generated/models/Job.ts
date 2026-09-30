@@ -297,8 +297,8 @@ export type JobGroupByOutputType = {
   workArrangement: $Enums.WorkArrangement
   educationRequirements: $Enums.EducationRequirement
   requiredExperience: number
-  requiredSkills: string[]
-  certifications: string[]
+  requiredSkills: runtime.JsonValue
+  certifications: runtime.JsonValue
   salaryMin: runtime.Decimal | null
   salaryMax: runtime.Decimal | null
   salaryCurrency: string
@@ -346,8 +346,8 @@ export type JobWhereInput = {
   workArrangement?: Prisma.EnumWorkArrangementFilter<"Job"> | $Enums.WorkArrangement
   educationRequirements?: Prisma.EnumEducationRequirementFilter<"Job"> | $Enums.EducationRequirement
   requiredExperience?: Prisma.IntFilter<"Job"> | number
-  requiredSkills?: Prisma.StringNullableListFilter<"Job">
-  certifications?: Prisma.StringNullableListFilter<"Job">
+  requiredSkills?: Prisma.JsonFilter<"Job">
+  certifications?: Prisma.JsonFilter<"Job">
   salaryMin?: Prisma.DecimalNullableFilter<"Job"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryMax?: Prisma.DecimalNullableFilter<"Job"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryCurrency?: Prisma.StringFilter<"Job"> | string
@@ -392,6 +392,7 @@ export type JobOrderByWithRelationInput = {
   recruiter?: Prisma.RecruiterOrderByWithRelationInput
   applications?: Prisma.JobApplicationOrderByRelationAggregateInput
   matches?: Prisma.JobMatchOrderByRelationAggregateInput
+  _relevance?: Prisma.JobOrderByRelevanceInput
 }
 
 export type JobWhereUniqueInput = Prisma.AtLeast<{
@@ -407,8 +408,8 @@ export type JobWhereUniqueInput = Prisma.AtLeast<{
   workArrangement?: Prisma.EnumWorkArrangementFilter<"Job"> | $Enums.WorkArrangement
   educationRequirements?: Prisma.EnumEducationRequirementFilter<"Job"> | $Enums.EducationRequirement
   requiredExperience?: Prisma.IntFilter<"Job"> | number
-  requiredSkills?: Prisma.StringNullableListFilter<"Job">
-  certifications?: Prisma.StringNullableListFilter<"Job">
+  requiredSkills?: Prisma.JsonFilter<"Job">
+  certifications?: Prisma.JsonFilter<"Job">
   salaryMin?: Prisma.DecimalNullableFilter<"Job"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryMax?: Prisma.DecimalNullableFilter<"Job"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryCurrency?: Prisma.StringFilter<"Job"> | string
@@ -470,8 +471,8 @@ export type JobScalarWhereWithAggregatesInput = {
   workArrangement?: Prisma.EnumWorkArrangementWithAggregatesFilter<"Job"> | $Enums.WorkArrangement
   educationRequirements?: Prisma.EnumEducationRequirementWithAggregatesFilter<"Job"> | $Enums.EducationRequirement
   requiredExperience?: Prisma.IntWithAggregatesFilter<"Job"> | number
-  requiredSkills?: Prisma.StringNullableListFilter<"Job">
-  certifications?: Prisma.StringNullableListFilter<"Job">
+  requiredSkills?: Prisma.JsonWithAggregatesFilter<"Job">
+  certifications?: Prisma.JsonWithAggregatesFilter<"Job">
   salaryMin?: Prisma.DecimalNullableWithAggregatesFilter<"Job"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryMax?: Prisma.DecimalNullableWithAggregatesFilter<"Job"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryCurrency?: Prisma.StringWithAggregatesFilter<"Job"> | string
@@ -495,8 +496,8 @@ export type JobCreateInput = {
   workArrangement?: $Enums.WorkArrangement
   educationRequirements?: $Enums.EducationRequirement
   requiredExperience: number
-  requiredSkills?: Prisma.JobCreaterequiredSkillsInput | string[]
-  certifications?: Prisma.JobCreatecertificationsInput | string[]
+  requiredSkills: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications: Prisma.JsonNullValueInput | runtime.InputJsonValue
   salaryMin?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryMax?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryCurrency?: string
@@ -524,8 +525,8 @@ export type JobUncheckedCreateInput = {
   workArrangement?: $Enums.WorkArrangement
   educationRequirements?: $Enums.EducationRequirement
   requiredExperience: number
-  requiredSkills?: Prisma.JobCreaterequiredSkillsInput | string[]
-  certifications?: Prisma.JobCreatecertificationsInput | string[]
+  requiredSkills: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications: Prisma.JsonNullValueInput | runtime.InputJsonValue
   salaryMin?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryMax?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryCurrency?: string
@@ -551,8 +552,8 @@ export type JobUpdateInput = {
   workArrangement?: Prisma.EnumWorkArrangementFieldUpdateOperationsInput | $Enums.WorkArrangement
   educationRequirements?: Prisma.EnumEducationRequirementFieldUpdateOperationsInput | $Enums.EducationRequirement
   requiredExperience?: Prisma.IntFieldUpdateOperationsInput | number
-  requiredSkills?: Prisma.JobUpdaterequiredSkillsInput | string[]
-  certifications?: Prisma.JobUpdatecertificationsInput | string[]
+  requiredSkills?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   salaryMin?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryMax?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryCurrency?: Prisma.StringFieldUpdateOperationsInput | string
@@ -580,8 +581,8 @@ export type JobUncheckedUpdateInput = {
   workArrangement?: Prisma.EnumWorkArrangementFieldUpdateOperationsInput | $Enums.WorkArrangement
   educationRequirements?: Prisma.EnumEducationRequirementFieldUpdateOperationsInput | $Enums.EducationRequirement
   requiredExperience?: Prisma.IntFieldUpdateOperationsInput | number
-  requiredSkills?: Prisma.JobUpdaterequiredSkillsInput | string[]
-  certifications?: Prisma.JobUpdatecertificationsInput | string[]
+  requiredSkills?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   salaryMin?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryMax?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryCurrency?: Prisma.StringFieldUpdateOperationsInput | string
@@ -608,8 +609,8 @@ export type JobCreateManyInput = {
   workArrangement?: $Enums.WorkArrangement
   educationRequirements?: $Enums.EducationRequirement
   requiredExperience: number
-  requiredSkills?: Prisma.JobCreaterequiredSkillsInput | string[]
-  certifications?: Prisma.JobCreatecertificationsInput | string[]
+  requiredSkills: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications: Prisma.JsonNullValueInput | runtime.InputJsonValue
   salaryMin?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryMax?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryCurrency?: string
@@ -633,8 +634,8 @@ export type JobUpdateManyMutationInput = {
   workArrangement?: Prisma.EnumWorkArrangementFieldUpdateOperationsInput | $Enums.WorkArrangement
   educationRequirements?: Prisma.EnumEducationRequirementFieldUpdateOperationsInput | $Enums.EducationRequirement
   requiredExperience?: Prisma.IntFieldUpdateOperationsInput | number
-  requiredSkills?: Prisma.JobUpdaterequiredSkillsInput | string[]
-  certifications?: Prisma.JobUpdatecertificationsInput | string[]
+  requiredSkills?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   salaryMin?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryMax?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryCurrency?: Prisma.StringFieldUpdateOperationsInput | string
@@ -659,8 +660,8 @@ export type JobUncheckedUpdateManyInput = {
   workArrangement?: Prisma.EnumWorkArrangementFieldUpdateOperationsInput | $Enums.WorkArrangement
   educationRequirements?: Prisma.EnumEducationRequirementFieldUpdateOperationsInput | $Enums.EducationRequirement
   requiredExperience?: Prisma.IntFieldUpdateOperationsInput | number
-  requiredSkills?: Prisma.JobUpdaterequiredSkillsInput | string[]
-  certifications?: Prisma.JobUpdatecertificationsInput | string[]
+  requiredSkills?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   salaryMin?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryMax?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryCurrency?: Prisma.StringFieldUpdateOperationsInput | string
@@ -685,12 +686,10 @@ export type JobOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
 }
 
-export type StringNullableListFilter<$PrismaModel = never> = {
-  equals?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel> | null
-  has?: string | Prisma.StringFieldRefInput<$PrismaModel> | null
-  hasEvery?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
-  hasSome?: string[] | Prisma.ListStringFieldRefInput<$PrismaModel>
-  isEmpty?: boolean
+export type JobOrderByRelevanceInput = {
+  fields: Prisma.JobOrderByRelevanceFieldEnum | Prisma.JobOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type JobCountOrderByAggregateInput = {
@@ -826,14 +825,6 @@ export type JobUncheckedUpdateManyWithoutRecruiterNestedInput = {
   deleteMany?: Prisma.JobScalarWhereInput | Prisma.JobScalarWhereInput[]
 }
 
-export type JobCreaterequiredSkillsInput = {
-  set: string[]
-}
-
-export type JobCreatecertificationsInput = {
-  set: string[]
-}
-
 export type EnumJobStatusFieldUpdateOperationsInput = {
   set?: $Enums.JobStatus
 }
@@ -848,16 +839,6 @@ export type EnumWorkArrangementFieldUpdateOperationsInput = {
 
 export type EnumEducationRequirementFieldUpdateOperationsInput = {
   set?: $Enums.EducationRequirement
-}
-
-export type JobUpdaterequiredSkillsInput = {
-  set?: string[]
-  push?: string | string[]
-}
-
-export type JobUpdatecertificationsInput = {
-  set?: string[]
-  push?: string | string[]
 }
 
 export type NullableDecimalFieldUpdateOperationsInput = {
@@ -909,8 +890,8 @@ export type JobCreateWithoutRecruiterInput = {
   workArrangement?: $Enums.WorkArrangement
   educationRequirements?: $Enums.EducationRequirement
   requiredExperience: number
-  requiredSkills?: Prisma.JobCreaterequiredSkillsInput | string[]
-  certifications?: Prisma.JobCreatecertificationsInput | string[]
+  requiredSkills: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications: Prisma.JsonNullValueInput | runtime.InputJsonValue
   salaryMin?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryMax?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryCurrency?: string
@@ -936,8 +917,8 @@ export type JobUncheckedCreateWithoutRecruiterInput = {
   workArrangement?: $Enums.WorkArrangement
   educationRequirements?: $Enums.EducationRequirement
   requiredExperience: number
-  requiredSkills?: Prisma.JobCreaterequiredSkillsInput | string[]
-  certifications?: Prisma.JobCreatecertificationsInput | string[]
+  requiredSkills: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications: Prisma.JsonNullValueInput | runtime.InputJsonValue
   salaryMin?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryMax?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryCurrency?: string
@@ -993,8 +974,8 @@ export type JobScalarWhereInput = {
   workArrangement?: Prisma.EnumWorkArrangementFilter<"Job"> | $Enums.WorkArrangement
   educationRequirements?: Prisma.EnumEducationRequirementFilter<"Job"> | $Enums.EducationRequirement
   requiredExperience?: Prisma.IntFilter<"Job"> | number
-  requiredSkills?: Prisma.StringNullableListFilter<"Job">
-  certifications?: Prisma.StringNullableListFilter<"Job">
+  requiredSkills?: Prisma.JsonFilter<"Job">
+  certifications?: Prisma.JsonFilter<"Job">
   salaryMin?: Prisma.DecimalNullableFilter<"Job"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryMax?: Prisma.DecimalNullableFilter<"Job"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryCurrency?: Prisma.StringFilter<"Job"> | string
@@ -1018,8 +999,8 @@ export type JobCreateWithoutApplicationsInput = {
   workArrangement?: $Enums.WorkArrangement
   educationRequirements?: $Enums.EducationRequirement
   requiredExperience: number
-  requiredSkills?: Prisma.JobCreaterequiredSkillsInput | string[]
-  certifications?: Prisma.JobCreatecertificationsInput | string[]
+  requiredSkills: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications: Prisma.JsonNullValueInput | runtime.InputJsonValue
   salaryMin?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryMax?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryCurrency?: string
@@ -1046,8 +1027,8 @@ export type JobUncheckedCreateWithoutApplicationsInput = {
   workArrangement?: $Enums.WorkArrangement
   educationRequirements?: $Enums.EducationRequirement
   requiredExperience: number
-  requiredSkills?: Prisma.JobCreaterequiredSkillsInput | string[]
-  certifications?: Prisma.JobCreatecertificationsInput | string[]
+  requiredSkills: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications: Prisma.JsonNullValueInput | runtime.InputJsonValue
   salaryMin?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryMax?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryCurrency?: string
@@ -1088,8 +1069,8 @@ export type JobUpdateWithoutApplicationsInput = {
   workArrangement?: Prisma.EnumWorkArrangementFieldUpdateOperationsInput | $Enums.WorkArrangement
   educationRequirements?: Prisma.EnumEducationRequirementFieldUpdateOperationsInput | $Enums.EducationRequirement
   requiredExperience?: Prisma.IntFieldUpdateOperationsInput | number
-  requiredSkills?: Prisma.JobUpdaterequiredSkillsInput | string[]
-  certifications?: Prisma.JobUpdatecertificationsInput | string[]
+  requiredSkills?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   salaryMin?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryMax?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryCurrency?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1116,8 +1097,8 @@ export type JobUncheckedUpdateWithoutApplicationsInput = {
   workArrangement?: Prisma.EnumWorkArrangementFieldUpdateOperationsInput | $Enums.WorkArrangement
   educationRequirements?: Prisma.EnumEducationRequirementFieldUpdateOperationsInput | $Enums.EducationRequirement
   requiredExperience?: Prisma.IntFieldUpdateOperationsInput | number
-  requiredSkills?: Prisma.JobUpdaterequiredSkillsInput | string[]
-  certifications?: Prisma.JobUpdatecertificationsInput | string[]
+  requiredSkills?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   salaryMin?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryMax?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryCurrency?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1142,8 +1123,8 @@ export type JobCreateWithoutMatchesInput = {
   workArrangement?: $Enums.WorkArrangement
   educationRequirements?: $Enums.EducationRequirement
   requiredExperience: number
-  requiredSkills?: Prisma.JobCreaterequiredSkillsInput | string[]
-  certifications?: Prisma.JobCreatecertificationsInput | string[]
+  requiredSkills: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications: Prisma.JsonNullValueInput | runtime.InputJsonValue
   salaryMin?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryMax?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryCurrency?: string
@@ -1170,8 +1151,8 @@ export type JobUncheckedCreateWithoutMatchesInput = {
   workArrangement?: $Enums.WorkArrangement
   educationRequirements?: $Enums.EducationRequirement
   requiredExperience: number
-  requiredSkills?: Prisma.JobCreaterequiredSkillsInput | string[]
-  certifications?: Prisma.JobCreatecertificationsInput | string[]
+  requiredSkills: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications: Prisma.JsonNullValueInput | runtime.InputJsonValue
   salaryMin?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryMax?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryCurrency?: string
@@ -1212,8 +1193,8 @@ export type JobUpdateWithoutMatchesInput = {
   workArrangement?: Prisma.EnumWorkArrangementFieldUpdateOperationsInput | $Enums.WorkArrangement
   educationRequirements?: Prisma.EnumEducationRequirementFieldUpdateOperationsInput | $Enums.EducationRequirement
   requiredExperience?: Prisma.IntFieldUpdateOperationsInput | number
-  requiredSkills?: Prisma.JobUpdaterequiredSkillsInput | string[]
-  certifications?: Prisma.JobUpdatecertificationsInput | string[]
+  requiredSkills?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   salaryMin?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryMax?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryCurrency?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1240,8 +1221,8 @@ export type JobUncheckedUpdateWithoutMatchesInput = {
   workArrangement?: Prisma.EnumWorkArrangementFieldUpdateOperationsInput | $Enums.WorkArrangement
   educationRequirements?: Prisma.EnumEducationRequirementFieldUpdateOperationsInput | $Enums.EducationRequirement
   requiredExperience?: Prisma.IntFieldUpdateOperationsInput | number
-  requiredSkills?: Prisma.JobUpdaterequiredSkillsInput | string[]
-  certifications?: Prisma.JobUpdatecertificationsInput | string[]
+  requiredSkills?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   salaryMin?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryMax?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryCurrency?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1266,8 +1247,8 @@ export type JobCreateManyRecruiterInput = {
   workArrangement?: $Enums.WorkArrangement
   educationRequirements?: $Enums.EducationRequirement
   requiredExperience: number
-  requiredSkills?: Prisma.JobCreaterequiredSkillsInput | string[]
-  certifications?: Prisma.JobCreatecertificationsInput | string[]
+  requiredSkills: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications: Prisma.JsonNullValueInput | runtime.InputJsonValue
   salaryMin?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryMax?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryCurrency?: string
@@ -1291,8 +1272,8 @@ export type JobUpdateWithoutRecruiterInput = {
   workArrangement?: Prisma.EnumWorkArrangementFieldUpdateOperationsInput | $Enums.WorkArrangement
   educationRequirements?: Prisma.EnumEducationRequirementFieldUpdateOperationsInput | $Enums.EducationRequirement
   requiredExperience?: Prisma.IntFieldUpdateOperationsInput | number
-  requiredSkills?: Prisma.JobUpdaterequiredSkillsInput | string[]
-  certifications?: Prisma.JobUpdatecertificationsInput | string[]
+  requiredSkills?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   salaryMin?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryMax?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryCurrency?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1318,8 +1299,8 @@ export type JobUncheckedUpdateWithoutRecruiterInput = {
   workArrangement?: Prisma.EnumWorkArrangementFieldUpdateOperationsInput | $Enums.WorkArrangement
   educationRequirements?: Prisma.EnumEducationRequirementFieldUpdateOperationsInput | $Enums.EducationRequirement
   requiredExperience?: Prisma.IntFieldUpdateOperationsInput | number
-  requiredSkills?: Prisma.JobUpdaterequiredSkillsInput | string[]
-  certifications?: Prisma.JobUpdatecertificationsInput | string[]
+  requiredSkills?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   salaryMin?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryMax?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryCurrency?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1345,8 +1326,8 @@ export type JobUncheckedUpdateManyWithoutRecruiterInput = {
   workArrangement?: Prisma.EnumWorkArrangementFieldUpdateOperationsInput | $Enums.WorkArrangement
   educationRequirements?: Prisma.EnumEducationRequirementFieldUpdateOperationsInput | $Enums.EducationRequirement
   requiredExperience?: Prisma.IntFieldUpdateOperationsInput | number
-  requiredSkills?: Prisma.JobUpdaterequiredSkillsInput | string[]
-  certifications?: Prisma.JobUpdatecertificationsInput | string[]
+  requiredSkills?: Prisma.JsonNullValueInput | runtime.InputJsonValue
+  certifications?: Prisma.JsonNullValueInput | runtime.InputJsonValue
   salaryMin?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryMax?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   salaryCurrency?: Prisma.StringFieldUpdateOperationsInput | string
@@ -1431,59 +1412,7 @@ export type JobSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   _count?: boolean | Prisma.JobCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["job"]>
 
-export type JobSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  recruiterId?: boolean
-  jobTitle?: boolean
-  status?: boolean
-  state?: boolean
-  jobType?: boolean
-  workArrangement?: boolean
-  educationRequirements?: boolean
-  requiredExperience?: boolean
-  requiredSkills?: boolean
-  certifications?: boolean
-  salaryMin?: boolean
-  salaryMax?: boolean
-  salaryCurrency?: boolean
-  salaryPeriod?: boolean
-  jobDescription?: boolean
-  responsibility?: boolean
-  applicationDeadline?: boolean
-  aiMatchingEnabled?: boolean
-  publishedAt?: boolean
-  closedAt?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  recruiter?: boolean | Prisma.RecruiterDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["job"]>
 
-export type JobSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  recruiterId?: boolean
-  jobTitle?: boolean
-  status?: boolean
-  state?: boolean
-  jobType?: boolean
-  workArrangement?: boolean
-  educationRequirements?: boolean
-  requiredExperience?: boolean
-  requiredSkills?: boolean
-  certifications?: boolean
-  salaryMin?: boolean
-  salaryMax?: boolean
-  salaryCurrency?: boolean
-  salaryPeriod?: boolean
-  jobDescription?: boolean
-  responsibility?: boolean
-  applicationDeadline?: boolean
-  aiMatchingEnabled?: boolean
-  publishedAt?: boolean
-  closedAt?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  recruiter?: boolean | Prisma.RecruiterDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["job"]>
 
 export type JobSelectScalar = {
   id?: boolean
@@ -1518,12 +1447,6 @@ export type JobInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   matches?: boolean | Prisma.Job$matchesArgs<ExtArgs>
   _count?: boolean | Prisma.JobCountOutputTypeDefaultArgs<ExtArgs>
 }
-export type JobIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  recruiter?: boolean | Prisma.RecruiterDefaultArgs<ExtArgs>
-}
-export type JobIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  recruiter?: boolean | Prisma.RecruiterDefaultArgs<ExtArgs>
-}
 
 export type $JobPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Job"
@@ -1542,8 +1465,8 @@ export type $JobPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
     workArrangement: $Enums.WorkArrangement
     educationRequirements: $Enums.EducationRequirement
     requiredExperience: number
-    requiredSkills: string[]
-    certifications: string[]
+    requiredSkills: runtime.JsonValue
+    certifications: runtime.JsonValue
     salaryMin: runtime.Decimal | null
     salaryMax: runtime.Decimal | null
     salaryCurrency: string
@@ -1674,30 +1597,6 @@ export interface JobDelegate<ExtArgs extends runtime.Types.Extensions.InternalAr
   createMany<T extends JobCreateManyArgs>(args?: Prisma.SelectSubset<T, JobCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many Jobs and returns the data saved in the database.
-   * @param {JobCreateManyAndReturnArgs} args - Arguments to create many Jobs.
-   * @example
-   * // Create many Jobs
-   * const job = await prisma.job.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many Jobs and only return the `id`
-   * const jobWithIdOnly = await prisma.job.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends JobCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, JobCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a Job.
    * @param {JobDeleteArgs} args - Arguments to delete one Job.
    * @example
@@ -1760,36 +1659,6 @@ export interface JobDelegate<ExtArgs extends runtime.Types.Extensions.InternalAr
    * 
    */
   updateMany<T extends JobUpdateManyArgs>(args: Prisma.SelectSubset<T, JobUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more Jobs and returns the data updated in the database.
-   * @param {JobUpdateManyAndReturnArgs} args - Arguments to update many Jobs.
-   * @example
-   * // Update many Jobs
-   * const job = await prisma.job.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more Jobs and only return the `id`
-   * const jobWithIdOnly = await prisma.job.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends JobUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, JobUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Job.
@@ -1991,8 +1860,8 @@ export interface JobFieldRefs {
   readonly workArrangement: Prisma.FieldRef<"Job", 'WorkArrangement'>
   readonly educationRequirements: Prisma.FieldRef<"Job", 'EducationRequirement'>
   readonly requiredExperience: Prisma.FieldRef<"Job", 'Int'>
-  readonly requiredSkills: Prisma.FieldRef<"Job", 'String[]'>
-  readonly certifications: Prisma.FieldRef<"Job", 'String[]'>
+  readonly requiredSkills: Prisma.FieldRef<"Job", 'Json'>
+  readonly certifications: Prisma.FieldRef<"Job", 'Json'>
   readonly salaryMin: Prisma.FieldRef<"Job", 'Decimal'>
   readonly salaryMax: Prisma.FieldRef<"Job", 'Decimal'>
   readonly salaryCurrency: Prisma.FieldRef<"Job", 'String'>
@@ -2243,29 +2112,6 @@ export type JobCreateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalA
 }
 
 /**
- * Job createManyAndReturn
- */
-export type JobCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Job
-   */
-  select?: Prisma.JobSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Job
-   */
-  omit?: Prisma.JobOmit<ExtArgs> | null
-  /**
-   * The data used to create many Jobs.
-   */
-  data: Prisma.JobCreateManyInput | Prisma.JobCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.JobIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * Job update
  */
 export type JobUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -2307,36 +2153,6 @@ export type JobUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.InternalA
    * Limit how many Jobs to update.
    */
   limit?: number
-}
-
-/**
- * Job updateManyAndReturn
- */
-export type JobUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Job
-   */
-  select?: Prisma.JobSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Job
-   */
-  omit?: Prisma.JobOmit<ExtArgs> | null
-  /**
-   * The data used to update Jobs.
-   */
-  data: Prisma.XOR<Prisma.JobUpdateManyMutationInput, Prisma.JobUncheckedUpdateManyInput>
-  /**
-   * Filter which Jobs to update
-   */
-  where?: Prisma.JobWhereInput
-  /**
-   * Limit how many Jobs to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.JobIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

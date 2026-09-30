@@ -242,6 +242,7 @@ export type JobMatchOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   job?: Prisma.JobOrderByWithRelationInput
   professional?: Prisma.ProfessionalOrderByWithRelationInput
+  _relevance?: Prisma.JobMatchOrderByRelevanceInput
 }
 
 export type JobMatchWhereUniqueInput = Prisma.AtLeast<{
@@ -364,6 +365,12 @@ export type JobMatchListRelationFilter = {
 
 export type JobMatchOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type JobMatchOrderByRelevanceInput = {
+  fields: Prisma.JobMatchOrderByRelevanceFieldEnum | Prisma.JobMatchOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type JobMatchJobIdProfessionalIdCompoundUniqueInput = {
@@ -686,29 +693,7 @@ export type JobMatchSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   professional?: boolean | Prisma.ProfessionalDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["jobMatch"]>
 
-export type JobMatchSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  jobId?: boolean
-  professionalId?: boolean
-  score?: boolean
-  reasons?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  job?: boolean | Prisma.JobDefaultArgs<ExtArgs>
-  professional?: boolean | Prisma.ProfessionalDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["jobMatch"]>
 
-export type JobMatchSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  jobId?: boolean
-  professionalId?: boolean
-  score?: boolean
-  reasons?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  job?: boolean | Prisma.JobDefaultArgs<ExtArgs>
-  professional?: boolean | Prisma.ProfessionalDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["jobMatch"]>
 
 export type JobMatchSelectScalar = {
   id?: boolean
@@ -722,14 +707,6 @@ export type JobMatchSelectScalar = {
 
 export type JobMatchOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "jobId" | "professionalId" | "score" | "reasons" | "createdAt" | "updatedAt", ExtArgs["result"]["jobMatch"]>
 export type JobMatchInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  job?: boolean | Prisma.JobDefaultArgs<ExtArgs>
-  professional?: boolean | Prisma.ProfessionalDefaultArgs<ExtArgs>
-}
-export type JobMatchIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  job?: boolean | Prisma.JobDefaultArgs<ExtArgs>
-  professional?: boolean | Prisma.ProfessionalDefaultArgs<ExtArgs>
-}
-export type JobMatchIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   job?: boolean | Prisma.JobDefaultArgs<ExtArgs>
   professional?: boolean | Prisma.ProfessionalDefaultArgs<ExtArgs>
 }
@@ -866,30 +843,6 @@ export interface JobMatchDelegate<ExtArgs extends runtime.Types.Extensions.Inter
   createMany<T extends JobMatchCreateManyArgs>(args?: Prisma.SelectSubset<T, JobMatchCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many JobMatches and returns the data saved in the database.
-   * @param {JobMatchCreateManyAndReturnArgs} args - Arguments to create many JobMatches.
-   * @example
-   * // Create many JobMatches
-   * const jobMatch = await prisma.jobMatch.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many JobMatches and only return the `id`
-   * const jobMatchWithIdOnly = await prisma.jobMatch.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends JobMatchCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, JobMatchCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobMatchPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a JobMatch.
    * @param {JobMatchDeleteArgs} args - Arguments to delete one JobMatch.
    * @example
@@ -952,36 +905,6 @@ export interface JobMatchDelegate<ExtArgs extends runtime.Types.Extensions.Inter
    * 
    */
   updateMany<T extends JobMatchUpdateManyArgs>(args: Prisma.SelectSubset<T, JobMatchUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more JobMatches and returns the data updated in the database.
-   * @param {JobMatchUpdateManyAndReturnArgs} args - Arguments to update many JobMatches.
-   * @example
-   * // Update many JobMatches
-   * const jobMatch = await prisma.jobMatch.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more JobMatches and only return the `id`
-   * const jobMatchWithIdOnly = await prisma.jobMatch.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends JobMatchUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, JobMatchUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobMatchPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one JobMatch.
@@ -1418,29 +1341,6 @@ export type JobMatchCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
 }
 
 /**
- * JobMatch createManyAndReturn
- */
-export type JobMatchCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the JobMatch
-   */
-  select?: Prisma.JobMatchSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the JobMatch
-   */
-  omit?: Prisma.JobMatchOmit<ExtArgs> | null
-  /**
-   * The data used to create many JobMatches.
-   */
-  data: Prisma.JobMatchCreateManyInput | Prisma.JobMatchCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.JobMatchIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * JobMatch update
  */
 export type JobMatchUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1482,36 +1382,6 @@ export type JobMatchUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many JobMatches to update.
    */
   limit?: number
-}
-
-/**
- * JobMatch updateManyAndReturn
- */
-export type JobMatchUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the JobMatch
-   */
-  select?: Prisma.JobMatchSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the JobMatch
-   */
-  omit?: Prisma.JobMatchOmit<ExtArgs> | null
-  /**
-   * The data used to update JobMatches.
-   */
-  data: Prisma.XOR<Prisma.JobMatchUpdateManyMutationInput, Prisma.JobMatchUncheckedUpdateManyInput>
-  /**
-   * Filter which JobMatches to update
-   */
-  where?: Prisma.JobMatchWhereInput
-  /**
-   * Limit how many JobMatches to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.JobMatchIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

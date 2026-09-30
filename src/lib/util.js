@@ -1,3 +1,5 @@
+import prisma from "./prisma";
+
 /**
  * Generates a clean, unique handle based on full name or email prefix.
  * e.g., "Dr. Chioma Okeke" -> "dr_chioma_okeke" or "dr_chioma_okeke_42"

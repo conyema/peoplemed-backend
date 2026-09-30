@@ -1,21 +1,33 @@
 services:
-  postgres:
-    image: postgres:17-alpine
-    container_name: peoplemed_db
+  mysql:
+    image: mysql
+    container_name: peoplemed_db_mysql
     restart: unless-stopped
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:-peoplemed}
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-peoplemed_secret}
-      POSTGRES_DB: ${POSTGRES_DB:-peoplemed}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_secret}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-peoplemed}
+      MYSQL_USER: ${MYSQL_USER:-peoplemed}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-peoplemed_secret}
     ports:
-      - "${POSTGRES_PORT:-5432}:5432"
+      - "${MYSQL_PORT:-3306}:3306"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-peoplemed} -d ${POSTGRES_DB:-peoplemed}"]
+      test:
+        [
+          "CMD",
+          "mysqladmin",
+          "ping",
+          "-h",
+          "localhost",
+          "-u",
+          "${MYSQL_USER:-peoplemed}",
+          "-p${MYSQL_PASSWORD:-peoplemed_secret}"
+        ]
       interval: 10s
       timeout: 5s
       retries: 5
 
 volumes:
-  postgres_data:
+  mysql_data:

@@ -1,5 +1,6 @@
 # Developer-specific files
 archive/
+docker/
 
 
 # Logs

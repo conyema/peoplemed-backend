@@ -18,8 +18,8 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 // Routes
-// app.use("/v1", api);
-app.use("/api/v1", api);
+app.use("/v1", api);
+// app.use("/api/v1", api);
 
 // Catch-all 404 handler
 /* app.use((req, res) => {

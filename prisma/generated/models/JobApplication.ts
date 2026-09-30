@@ -203,6 +203,7 @@ export type JobApplicationOrderByWithRelationInput = {
   updatedAt?: Prisma.SortOrder
   job?: Prisma.JobOrderByWithRelationInput
   professional?: Prisma.ProfessionalOrderByWithRelationInput
+  _relevance?: Prisma.JobApplicationOrderByRelevanceInput
 }
 
 export type JobApplicationWhereUniqueInput = Prisma.AtLeast<{
@@ -313,6 +314,12 @@ export type JobApplicationListRelationFilter = {
 
 export type JobApplicationOrderByRelationAggregateInput = {
   _count?: Prisma.SortOrder
+}
+
+export type JobApplicationOrderByRelevanceInput = {
+  fields: Prisma.JobApplicationOrderByRelevanceFieldEnum | Prisma.JobApplicationOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type JobApplicationJobIdProfessionalIdCompoundUniqueInput = {
@@ -608,27 +615,7 @@ export type JobApplicationSelect<ExtArgs extends runtime.Types.Extensions.Intern
   professional?: boolean | Prisma.ProfessionalDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["jobApplication"]>
 
-export type JobApplicationSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  jobId?: boolean
-  professionalId?: boolean
-  status?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  job?: boolean | Prisma.JobDefaultArgs<ExtArgs>
-  professional?: boolean | Prisma.ProfessionalDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["jobApplication"]>
 
-export type JobApplicationSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  jobId?: boolean
-  professionalId?: boolean
-  status?: boolean
-  createdAt?: boolean
-  updatedAt?: boolean
-  job?: boolean | Prisma.JobDefaultArgs<ExtArgs>
-  professional?: boolean | Prisma.ProfessionalDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["jobApplication"]>
 
 export type JobApplicationSelectScalar = {
   id?: boolean
@@ -641,14 +628,6 @@ export type JobApplicationSelectScalar = {
 
 export type JobApplicationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "jobId" | "professionalId" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["jobApplication"]>
 export type JobApplicationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  job?: boolean | Prisma.JobDefaultArgs<ExtArgs>
-  professional?: boolean | Prisma.ProfessionalDefaultArgs<ExtArgs>
-}
-export type JobApplicationIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  job?: boolean | Prisma.JobDefaultArgs<ExtArgs>
-  professional?: boolean | Prisma.ProfessionalDefaultArgs<ExtArgs>
-}
-export type JobApplicationIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   job?: boolean | Prisma.JobDefaultArgs<ExtArgs>
   professional?: boolean | Prisma.ProfessionalDefaultArgs<ExtArgs>
 }
@@ -784,30 +763,6 @@ export interface JobApplicationDelegate<ExtArgs extends runtime.Types.Extensions
   createMany<T extends JobApplicationCreateManyArgs>(args?: Prisma.SelectSubset<T, JobApplicationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many JobApplications and returns the data saved in the database.
-   * @param {JobApplicationCreateManyAndReturnArgs} args - Arguments to create many JobApplications.
-   * @example
-   * // Create many JobApplications
-   * const jobApplication = await prisma.jobApplication.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many JobApplications and only return the `id`
-   * const jobApplicationWithIdOnly = await prisma.jobApplication.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends JobApplicationCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, JobApplicationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobApplicationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a JobApplication.
    * @param {JobApplicationDeleteArgs} args - Arguments to delete one JobApplication.
    * @example
@@ -870,36 +825,6 @@ export interface JobApplicationDelegate<ExtArgs extends runtime.Types.Extensions
    * 
    */
   updateMany<T extends JobApplicationUpdateManyArgs>(args: Prisma.SelectSubset<T, JobApplicationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more JobApplications and returns the data updated in the database.
-   * @param {JobApplicationUpdateManyAndReturnArgs} args - Arguments to update many JobApplications.
-   * @example
-   * // Update many JobApplications
-   * const jobApplication = await prisma.jobApplication.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more JobApplications and only return the `id`
-   * const jobApplicationWithIdOnly = await prisma.jobApplication.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends JobApplicationUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, JobApplicationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$JobApplicationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one JobApplication.
@@ -1335,29 +1260,6 @@ export type JobApplicationCreateManyArgs<ExtArgs extends runtime.Types.Extension
 }
 
 /**
- * JobApplication createManyAndReturn
- */
-export type JobApplicationCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the JobApplication
-   */
-  select?: Prisma.JobApplicationSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the JobApplication
-   */
-  omit?: Prisma.JobApplicationOmit<ExtArgs> | null
-  /**
-   * The data used to create many JobApplications.
-   */
-  data: Prisma.JobApplicationCreateManyInput | Prisma.JobApplicationCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.JobApplicationIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * JobApplication update
  */
 export type JobApplicationUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1399,36 +1301,6 @@ export type JobApplicationUpdateManyArgs<ExtArgs extends runtime.Types.Extension
    * Limit how many JobApplications to update.
    */
   limit?: number
-}
-
-/**
- * JobApplication updateManyAndReturn
- */
-export type JobApplicationUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the JobApplication
-   */
-  select?: Prisma.JobApplicationSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the JobApplication
-   */
-  omit?: Prisma.JobApplicationOmit<ExtArgs> | null
-  /**
-   * The data used to update JobApplications.
-   */
-  data: Prisma.XOR<Prisma.JobApplicationUpdateManyMutationInput, Prisma.JobApplicationUncheckedUpdateManyInput>
-  /**
-   * Filter which JobApplications to update
-   */
-  where?: Prisma.JobApplicationWhereInput
-  /**
-   * Limit how many JobApplications to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.JobApplicationIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**

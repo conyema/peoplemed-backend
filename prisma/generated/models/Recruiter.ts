@@ -239,6 +239,7 @@ export type RecruiterOrderByWithRelationInput = {
   isVerified?: Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   jobs?: Prisma.JobOrderByRelationAggregateInput
+  _relevance?: Prisma.RecruiterOrderByRelevanceInput
 }
 
 export type RecruiterWhereUniqueInput = Prisma.AtLeast<{
@@ -388,6 +389,12 @@ export type RecruiterUncheckedUpdateManyInput = {
 export type RecruiterNullableScalarRelationFilter = {
   is?: Prisma.RecruiterWhereInput | null
   isNot?: Prisma.RecruiterWhereInput | null
+}
+
+export type RecruiterOrderByRelevanceInput = {
+  fields: Prisma.RecruiterOrderByRelevanceFieldEnum | Prisma.RecruiterOrderByRelevanceFieldEnum[]
+  sort: Prisma.SortOrder
+  search: string
 }
 
 export type RecruiterCountOrderByAggregateInput = {
@@ -667,33 +674,7 @@ export type RecruiterSelect<ExtArgs extends runtime.Types.Extensions.InternalArg
   _count?: boolean | Prisma.RecruiterCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["recruiter"]>
 
-export type RecruiterSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  userId?: boolean
-  firstName?: boolean
-  lastName?: boolean
-  phoneNumber?: boolean
-  location?: boolean
-  institutionName?: boolean
-  institutionType?: boolean
-  cacReg?: boolean
-  isVerified?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["recruiter"]>
 
-export type RecruiterSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
-  id?: boolean
-  userId?: boolean
-  firstName?: boolean
-  lastName?: boolean
-  phoneNumber?: boolean
-  location?: boolean
-  institutionName?: boolean
-  institutionType?: boolean
-  cacReg?: boolean
-  isVerified?: boolean
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-}, ExtArgs["result"]["recruiter"]>
 
 export type RecruiterSelectScalar = {
   id?: boolean
@@ -713,12 +694,6 @@ export type RecruiterInclude<ExtArgs extends runtime.Types.Extensions.InternalAr
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   jobs?: boolean | Prisma.Recruiter$jobsArgs<ExtArgs>
   _count?: boolean | Prisma.RecruiterCountOutputTypeDefaultArgs<ExtArgs>
-}
-export type RecruiterIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
-}
-export type RecruiterIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
 export type $RecruiterPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -856,30 +831,6 @@ export interface RecruiterDelegate<ExtArgs extends runtime.Types.Extensions.Inte
   createMany<T extends RecruiterCreateManyArgs>(args?: Prisma.SelectSubset<T, RecruiterCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
 
   /**
-   * Create many Recruiters and returns the data saved in the database.
-   * @param {RecruiterCreateManyAndReturnArgs} args - Arguments to create many Recruiters.
-   * @example
-   * // Create many Recruiters
-   * const recruiter = await prisma.recruiter.createManyAndReturn({
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Create many Recruiters and only return the `id`
-   * const recruiterWithIdOnly = await prisma.recruiter.createManyAndReturn({
-   *   select: { id: true },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  createManyAndReturn<T extends RecruiterCreateManyAndReturnArgs>(args?: Prisma.SelectSubset<T, RecruiterCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RecruiterPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
-
-  /**
    * Delete a Recruiter.
    * @param {RecruiterDeleteArgs} args - Arguments to delete one Recruiter.
    * @example
@@ -942,36 +893,6 @@ export interface RecruiterDelegate<ExtArgs extends runtime.Types.Extensions.Inte
    * 
    */
   updateMany<T extends RecruiterUpdateManyArgs>(args: Prisma.SelectSubset<T, RecruiterUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<Prisma.BatchPayload>
-
-  /**
-   * Update zero or more Recruiters and returns the data updated in the database.
-   * @param {RecruiterUpdateManyAndReturnArgs} args - Arguments to update many Recruiters.
-   * @example
-   * // Update many Recruiters
-   * const recruiter = await prisma.recruiter.updateManyAndReturn({
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * 
-   * // Update zero or more Recruiters and only return the `id`
-   * const recruiterWithIdOnly = await prisma.recruiter.updateManyAndReturn({
-   *   select: { id: true },
-   *   where: {
-   *     // ... provide filter here
-   *   },
-   *   data: [
-   *     // ... provide data here
-   *   ]
-   * })
-   * Note, that providing `undefined` is treated as the value not being there.
-   * Read more here: https://pris.ly/d/null-undefined
-   * 
-   */
-  updateManyAndReturn<T extends RecruiterUpdateManyAndReturnArgs>(args: Prisma.SelectSubset<T, RecruiterUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RecruiterPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
 
   /**
    * Create or update one Recruiter.
@@ -1411,29 +1332,6 @@ export type RecruiterCreateManyArgs<ExtArgs extends runtime.Types.Extensions.Int
 }
 
 /**
- * Recruiter createManyAndReturn
- */
-export type RecruiterCreateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Recruiter
-   */
-  select?: Prisma.RecruiterSelectCreateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Recruiter
-   */
-  omit?: Prisma.RecruiterOmit<ExtArgs> | null
-  /**
-   * The data used to create many Recruiters.
-   */
-  data: Prisma.RecruiterCreateManyInput | Prisma.RecruiterCreateManyInput[]
-  skipDuplicates?: boolean
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.RecruiterIncludeCreateManyAndReturn<ExtArgs> | null
-}
-
-/**
  * Recruiter update
  */
 export type RecruiterUpdateArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1475,36 +1373,6 @@ export type RecruiterUpdateManyArgs<ExtArgs extends runtime.Types.Extensions.Int
    * Limit how many Recruiters to update.
    */
   limit?: number
-}
-
-/**
- * Recruiter updateManyAndReturn
- */
-export type RecruiterUpdateManyAndReturnArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
-  /**
-   * Select specific fields to fetch from the Recruiter
-   */
-  select?: Prisma.RecruiterSelectUpdateManyAndReturn<ExtArgs> | null
-  /**
-   * Omit specific fields from the Recruiter
-   */
-  omit?: Prisma.RecruiterOmit<ExtArgs> | null
-  /**
-   * The data used to update Recruiters.
-   */
-  data: Prisma.XOR<Prisma.RecruiterUpdateManyMutationInput, Prisma.RecruiterUncheckedUpdateManyInput>
-  /**
-   * Filter which Recruiters to update
-   */
-  where?: Prisma.RecruiterWhereInput
-  /**
-   * Limit how many Recruiters to update.
-   */
-  limit?: number
-  /**
-   * Choose, which related nodes to fetch as well
-   */
-  include?: Prisma.RecruiterIncludeUpdateManyAndReturn<ExtArgs> | null
 }
 
 /**
