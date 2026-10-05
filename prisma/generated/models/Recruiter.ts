@@ -473,10 +473,6 @@ export type RecruiterUncheckedUpdateOneWithoutUserNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.RecruiterUpdateToOneWithWhereWithoutUserInput, Prisma.RecruiterUpdateWithoutUserInput>, Prisma.RecruiterUncheckedUpdateWithoutUserInput>
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
-}
-
 export type RecruiterCreateNestedOneWithoutJobsInput = {
   create?: Prisma.XOR<Prisma.RecruiterCreateWithoutJobsInput, Prisma.RecruiterUncheckedCreateWithoutJobsInput>
   connectOrCreate?: Prisma.RecruiterCreateOrConnectWithoutJobsInput

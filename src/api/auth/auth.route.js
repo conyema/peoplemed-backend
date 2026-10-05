@@ -3,8 +3,19 @@ import rateLimit from "express-rate-limit";
 
 // Import validation schemas and middleware
 import validate from "../../middleware/validator.js";
-import { registerSchema, signInSchema } from "../../lib/schemas.js";
-import { getCurrentUser, login, register } from "./auth.controller.js";
+import {
+    registerSchema,
+    signInSchema,
+    verifyEmailSchema,
+    resendVerificationSchema,
+} from "../../lib/schemas.js";
+import {
+    getCurrentUser,
+    login,
+    register,
+    resendVerificationEmail,
+    verifyEmail,
+} from "./auth.controller.js";
 import { authLimiter } from "../../middleware/rateLimiter.js";
 import { authJWT, authorize } from "../../middleware/auth.js";
 
@@ -22,4 +33,19 @@ router.get(
     //authorize(["professional", "recruiter", "admin"]),
     getCurrentUser,
 );
+
+router.get(
+    "/verify-email",
+    authLimiter,
+    validate(verifyEmailSchema),
+    verifyEmail,
+);
+
+router.post(
+    "/resend-verification",
+    authLimiter,
+    validate(resendVerificationSchema),
+    resendVerificationEmail,
+);
+
 export default router;

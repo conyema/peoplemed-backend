@@ -22,14 +22,12 @@ export const registerSchema = {
             firstName: z
                 .string()
                 .min(2, { error: "Name must be at least 2 characters long." })
-                .trim()
-                .optional(),
+                .trim(),
             lastName: z
                 .string()
                 .min(2, { error: "Name must be at least 2 characters long." })
-                .trim()
-                .optional(),
-            medicalProfession: z.string().optional(),
+                .trim(),
+            specialization: z.string().optional(),
 
             // Recruiter fields
             institutionName: z.string().optional(),
@@ -55,6 +53,19 @@ export const signInSchema = {
     body: z.object({
         email: z.string().email("Invalid email address"),
         password: z.string().min(1, "Password is required"),
+    }),
+};
+
+export const verifyEmailSchema = {
+    query: z.object({
+        token: z.string().min(1, "Verification token is required"),
+        email: z.string().email("Invalid email format"),
+    }),
+};
+
+export const resendVerificationSchema = {
+    body: z.object({
+        email: z.string().email("Invalid email format"),
     }),
 };
 

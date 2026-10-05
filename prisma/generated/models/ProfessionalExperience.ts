@@ -454,10 +454,6 @@ export type ProfessionalExperienceUncheckedUpdateManyWithoutProfessionalNestedIn
   deleteMany?: Prisma.ProfessionalExperienceScalarWhereInput | Prisma.ProfessionalExperienceScalarWhereInput[]
 }
 
-export type NullableDateTimeFieldUpdateOperationsInput = {
-  set?: Date | string | null
-}
-
 export type ProfessionalExperienceCreateWithoutProfessionalInput = {
   id?: string
   organization: string

@@ -79,13 +79,24 @@ enum ApplicationStatus {
 
 model User {
   id        String   @id @default(uuid())
-  username  String?   @unique
+  username  String?  @unique
   email     String   @unique
   password  String
   role      Role     @default(professional)
 
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
+  // Verification & Security
+  isEmailVerified          Boolean   @default(false)
+  emailVerificationToken   String?   // Hashed SHA-256 token
+  emailVerificationExpires DateTime?
+  lastEmailSentAt          DateTime? // For rate limiting email requests
+
+  // Password Reset
+  passwordResetToken     String?   // Hashed SHA-256 token
+  passwordResetExpires   DateTime?
+
+  verifiedAt DateTime? // Optional timestamp recorded upon successful verification
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
 
   professional Professional?
   recruiter    Recruiter?

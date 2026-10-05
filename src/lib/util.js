@@ -1,4 +1,5 @@
-import prisma from "./prisma";
+import crypto from "crypto";
+import prisma from "./prisma.js";
 
 /**
  * Generates a clean, unique handle based on full name or email prefix.
@@ -112,4 +113,13 @@ export const getApplicationStats = (job) => {
     }
 
     return counts;
+};
+
+export const generateSecureToken = async () => {
+    const plainToken = crypto.randomBytes(32).toString("hex");
+    const hashedToken = crypto
+        .createHash("sha256")
+        .update(plainToken)
+        .digest("hex");
+    return { plainToken, hashedToken };
 };

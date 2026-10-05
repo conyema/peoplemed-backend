@@ -56,3 +56,13 @@ export const authorize = (...allowRoles) => {
         next();
     };
 };
+
+export const requireEmailVerification = (req, res, next) => {
+    if (!req.user?.isEmailVerified) {
+        return res.status(403).json({
+            message:
+                "Access denied. Please verify your email address to perform this action.",
+        });
+    }
+    next();
+};

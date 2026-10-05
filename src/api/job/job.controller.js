@@ -536,7 +536,11 @@ export const getRecommendedJobs = async (req, res) => {
 
         if (professional.location) {
             matchConditions.push({
-                state: { equals: professional.location, mode: "insensitive" },
+                state: {
+                    contains: professional.location,
+                    // equals: professional.location,
+                    // mode: "insensitive"
+                },
             });
         }
         if (professional.specialization) {
@@ -590,6 +594,7 @@ export const getRecommendedJobs = async (req, res) => {
             error: null,
         });
     } catch (error) {
+        debug(error);
         return res
             .status(500)
             .json({ message: "Failed to fetch recommended jobs." });
