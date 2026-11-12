@@ -43,7 +43,8 @@ export type JobMinAggregateOutputType = {
   recruiterId: string | null
   jobTitle: string | null
   status: $Enums.JobStatus | null
-  state: string | null
+  country: string | null
+  city: string | null
   jobType: $Enums.JobType | null
   workArrangement: $Enums.WorkArrangement | null
   educationRequirements: $Enums.EducationRequirement | null
@@ -67,7 +68,8 @@ export type JobMaxAggregateOutputType = {
   recruiterId: string | null
   jobTitle: string | null
   status: $Enums.JobStatus | null
-  state: string | null
+  country: string | null
+  city: string | null
   jobType: $Enums.JobType | null
   workArrangement: $Enums.WorkArrangement | null
   educationRequirements: $Enums.EducationRequirement | null
@@ -91,7 +93,8 @@ export type JobCountAggregateOutputType = {
   recruiterId: number
   jobTitle: number
   status: number
-  state: number
+  country: number
+  city: number
   jobType: number
   workArrangement: number
   educationRequirements: number
@@ -131,7 +134,8 @@ export type JobMinAggregateInputType = {
   recruiterId?: true
   jobTitle?: true
   status?: true
-  state?: true
+  country?: true
+  city?: true
   jobType?: true
   workArrangement?: true
   educationRequirements?: true
@@ -155,7 +159,8 @@ export type JobMaxAggregateInputType = {
   recruiterId?: true
   jobTitle?: true
   status?: true
-  state?: true
+  country?: true
+  city?: true
   jobType?: true
   workArrangement?: true
   educationRequirements?: true
@@ -179,7 +184,8 @@ export type JobCountAggregateInputType = {
   recruiterId?: true
   jobTitle?: true
   status?: true
-  state?: true
+  country?: true
+  city?: true
   jobType?: true
   workArrangement?: true
   educationRequirements?: true
@@ -292,7 +298,8 @@ export type JobGroupByOutputType = {
   recruiterId: string
   jobTitle: string
   status: $Enums.JobStatus
-  state: string
+  country: string | null
+  city: string | null
   jobType: $Enums.JobType
   workArrangement: $Enums.WorkArrangement
   educationRequirements: $Enums.EducationRequirement
@@ -341,7 +348,8 @@ export type JobWhereInput = {
   recruiterId?: Prisma.StringFilter<"Job"> | string
   jobTitle?: Prisma.StringFilter<"Job"> | string
   status?: Prisma.EnumJobStatusFilter<"Job"> | $Enums.JobStatus
-  state?: Prisma.StringFilter<"Job"> | string
+  country?: Prisma.StringNullableFilter<"Job"> | string | null
+  city?: Prisma.StringNullableFilter<"Job"> | string | null
   jobType?: Prisma.EnumJobTypeFilter<"Job"> | $Enums.JobType
   workArrangement?: Prisma.EnumWorkArrangementFilter<"Job"> | $Enums.WorkArrangement
   educationRequirements?: Prisma.EnumEducationRequirementFilter<"Job"> | $Enums.EducationRequirement
@@ -370,7 +378,8 @@ export type JobOrderByWithRelationInput = {
   recruiterId?: Prisma.SortOrder
   jobTitle?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  state?: Prisma.SortOrder
+  country?: Prisma.SortOrderInput | Prisma.SortOrder
+  city?: Prisma.SortOrderInput | Prisma.SortOrder
   jobType?: Prisma.SortOrder
   workArrangement?: Prisma.SortOrder
   educationRequirements?: Prisma.SortOrder
@@ -403,7 +412,8 @@ export type JobWhereUniqueInput = Prisma.AtLeast<{
   recruiterId?: Prisma.StringFilter<"Job"> | string
   jobTitle?: Prisma.StringFilter<"Job"> | string
   status?: Prisma.EnumJobStatusFilter<"Job"> | $Enums.JobStatus
-  state?: Prisma.StringFilter<"Job"> | string
+  country?: Prisma.StringNullableFilter<"Job"> | string | null
+  city?: Prisma.StringNullableFilter<"Job"> | string | null
   jobType?: Prisma.EnumJobTypeFilter<"Job"> | $Enums.JobType
   workArrangement?: Prisma.EnumWorkArrangementFilter<"Job"> | $Enums.WorkArrangement
   educationRequirements?: Prisma.EnumEducationRequirementFilter<"Job"> | $Enums.EducationRequirement
@@ -432,7 +442,8 @@ export type JobOrderByWithAggregationInput = {
   recruiterId?: Prisma.SortOrder
   jobTitle?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  state?: Prisma.SortOrder
+  country?: Prisma.SortOrderInput | Prisma.SortOrder
+  city?: Prisma.SortOrderInput | Prisma.SortOrder
   jobType?: Prisma.SortOrder
   workArrangement?: Prisma.SortOrder
   educationRequirements?: Prisma.SortOrder
@@ -466,7 +477,8 @@ export type JobScalarWhereWithAggregatesInput = {
   recruiterId?: Prisma.StringWithAggregatesFilter<"Job"> | string
   jobTitle?: Prisma.StringWithAggregatesFilter<"Job"> | string
   status?: Prisma.EnumJobStatusWithAggregatesFilter<"Job"> | $Enums.JobStatus
-  state?: Prisma.StringWithAggregatesFilter<"Job"> | string
+  country?: Prisma.StringNullableWithAggregatesFilter<"Job"> | string | null
+  city?: Prisma.StringNullableWithAggregatesFilter<"Job"> | string | null
   jobType?: Prisma.EnumJobTypeWithAggregatesFilter<"Job"> | $Enums.JobType
   workArrangement?: Prisma.EnumWorkArrangementWithAggregatesFilter<"Job"> | $Enums.WorkArrangement
   educationRequirements?: Prisma.EnumEducationRequirementWithAggregatesFilter<"Job"> | $Enums.EducationRequirement
@@ -491,7 +503,8 @@ export type JobCreateInput = {
   id?: string
   jobTitle: string
   status?: $Enums.JobStatus
-  state: string
+  country?: string | null
+  city?: string | null
   jobType?: $Enums.JobType
   workArrangement?: $Enums.WorkArrangement
   educationRequirements?: $Enums.EducationRequirement
@@ -520,7 +533,8 @@ export type JobUncheckedCreateInput = {
   recruiterId: string
   jobTitle: string
   status?: $Enums.JobStatus
-  state: string
+  country?: string | null
+  city?: string | null
   jobType?: $Enums.JobType
   workArrangement?: $Enums.WorkArrangement
   educationRequirements?: $Enums.EducationRequirement
@@ -547,7 +561,8 @@ export type JobUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   jobTitle?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
-  state?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobType?: Prisma.EnumJobTypeFieldUpdateOperationsInput | $Enums.JobType
   workArrangement?: Prisma.EnumWorkArrangementFieldUpdateOperationsInput | $Enums.WorkArrangement
   educationRequirements?: Prisma.EnumEducationRequirementFieldUpdateOperationsInput | $Enums.EducationRequirement
@@ -576,7 +591,8 @@ export type JobUncheckedUpdateInput = {
   recruiterId?: Prisma.StringFieldUpdateOperationsInput | string
   jobTitle?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
-  state?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobType?: Prisma.EnumJobTypeFieldUpdateOperationsInput | $Enums.JobType
   workArrangement?: Prisma.EnumWorkArrangementFieldUpdateOperationsInput | $Enums.WorkArrangement
   educationRequirements?: Prisma.EnumEducationRequirementFieldUpdateOperationsInput | $Enums.EducationRequirement
@@ -604,7 +620,8 @@ export type JobCreateManyInput = {
   recruiterId: string
   jobTitle: string
   status?: $Enums.JobStatus
-  state: string
+  country?: string | null
+  city?: string | null
   jobType?: $Enums.JobType
   workArrangement?: $Enums.WorkArrangement
   educationRequirements?: $Enums.EducationRequirement
@@ -629,7 +646,8 @@ export type JobUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   jobTitle?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
-  state?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobType?: Prisma.EnumJobTypeFieldUpdateOperationsInput | $Enums.JobType
   workArrangement?: Prisma.EnumWorkArrangementFieldUpdateOperationsInput | $Enums.WorkArrangement
   educationRequirements?: Prisma.EnumEducationRequirementFieldUpdateOperationsInput | $Enums.EducationRequirement
@@ -655,7 +673,8 @@ export type JobUncheckedUpdateManyInput = {
   recruiterId?: Prisma.StringFieldUpdateOperationsInput | string
   jobTitle?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
-  state?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobType?: Prisma.EnumJobTypeFieldUpdateOperationsInput | $Enums.JobType
   workArrangement?: Prisma.EnumWorkArrangementFieldUpdateOperationsInput | $Enums.WorkArrangement
   educationRequirements?: Prisma.EnumEducationRequirementFieldUpdateOperationsInput | $Enums.EducationRequirement
@@ -697,7 +716,8 @@ export type JobCountOrderByAggregateInput = {
   recruiterId?: Prisma.SortOrder
   jobTitle?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  state?: Prisma.SortOrder
+  country?: Prisma.SortOrder
+  city?: Prisma.SortOrder
   jobType?: Prisma.SortOrder
   workArrangement?: Prisma.SortOrder
   educationRequirements?: Prisma.SortOrder
@@ -729,7 +749,8 @@ export type JobMaxOrderByAggregateInput = {
   recruiterId?: Prisma.SortOrder
   jobTitle?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  state?: Prisma.SortOrder
+  country?: Prisma.SortOrder
+  city?: Prisma.SortOrder
   jobType?: Prisma.SortOrder
   workArrangement?: Prisma.SortOrder
   educationRequirements?: Prisma.SortOrder
@@ -753,7 +774,8 @@ export type JobMinOrderByAggregateInput = {
   recruiterId?: Prisma.SortOrder
   jobTitle?: Prisma.SortOrder
   status?: Prisma.SortOrder
-  state?: Prisma.SortOrder
+  country?: Prisma.SortOrder
+  city?: Prisma.SortOrder
   jobType?: Prisma.SortOrder
   workArrangement?: Prisma.SortOrder
   educationRequirements?: Prisma.SortOrder
@@ -885,7 +907,8 @@ export type JobCreateWithoutRecruiterInput = {
   id?: string
   jobTitle: string
   status?: $Enums.JobStatus
-  state: string
+  country?: string | null
+  city?: string | null
   jobType?: $Enums.JobType
   workArrangement?: $Enums.WorkArrangement
   educationRequirements?: $Enums.EducationRequirement
@@ -912,7 +935,8 @@ export type JobUncheckedCreateWithoutRecruiterInput = {
   id?: string
   jobTitle: string
   status?: $Enums.JobStatus
-  state: string
+  country?: string | null
+  city?: string | null
   jobType?: $Enums.JobType
   workArrangement?: $Enums.WorkArrangement
   educationRequirements?: $Enums.EducationRequirement
@@ -969,7 +993,8 @@ export type JobScalarWhereInput = {
   recruiterId?: Prisma.StringFilter<"Job"> | string
   jobTitle?: Prisma.StringFilter<"Job"> | string
   status?: Prisma.EnumJobStatusFilter<"Job"> | $Enums.JobStatus
-  state?: Prisma.StringFilter<"Job"> | string
+  country?: Prisma.StringNullableFilter<"Job"> | string | null
+  city?: Prisma.StringNullableFilter<"Job"> | string | null
   jobType?: Prisma.EnumJobTypeFilter<"Job"> | $Enums.JobType
   workArrangement?: Prisma.EnumWorkArrangementFilter<"Job"> | $Enums.WorkArrangement
   educationRequirements?: Prisma.EnumEducationRequirementFilter<"Job"> | $Enums.EducationRequirement
@@ -994,7 +1019,8 @@ export type JobCreateWithoutApplicationsInput = {
   id?: string
   jobTitle: string
   status?: $Enums.JobStatus
-  state: string
+  country?: string | null
+  city?: string | null
   jobType?: $Enums.JobType
   workArrangement?: $Enums.WorkArrangement
   educationRequirements?: $Enums.EducationRequirement
@@ -1022,7 +1048,8 @@ export type JobUncheckedCreateWithoutApplicationsInput = {
   recruiterId: string
   jobTitle: string
   status?: $Enums.JobStatus
-  state: string
+  country?: string | null
+  city?: string | null
   jobType?: $Enums.JobType
   workArrangement?: $Enums.WorkArrangement
   educationRequirements?: $Enums.EducationRequirement
@@ -1064,7 +1091,8 @@ export type JobUpdateWithoutApplicationsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   jobTitle?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
-  state?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobType?: Prisma.EnumJobTypeFieldUpdateOperationsInput | $Enums.JobType
   workArrangement?: Prisma.EnumWorkArrangementFieldUpdateOperationsInput | $Enums.WorkArrangement
   educationRequirements?: Prisma.EnumEducationRequirementFieldUpdateOperationsInput | $Enums.EducationRequirement
@@ -1092,7 +1120,8 @@ export type JobUncheckedUpdateWithoutApplicationsInput = {
   recruiterId?: Prisma.StringFieldUpdateOperationsInput | string
   jobTitle?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
-  state?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobType?: Prisma.EnumJobTypeFieldUpdateOperationsInput | $Enums.JobType
   workArrangement?: Prisma.EnumWorkArrangementFieldUpdateOperationsInput | $Enums.WorkArrangement
   educationRequirements?: Prisma.EnumEducationRequirementFieldUpdateOperationsInput | $Enums.EducationRequirement
@@ -1118,7 +1147,8 @@ export type JobCreateWithoutMatchesInput = {
   id?: string
   jobTitle: string
   status?: $Enums.JobStatus
-  state: string
+  country?: string | null
+  city?: string | null
   jobType?: $Enums.JobType
   workArrangement?: $Enums.WorkArrangement
   educationRequirements?: $Enums.EducationRequirement
@@ -1146,7 +1176,8 @@ export type JobUncheckedCreateWithoutMatchesInput = {
   recruiterId: string
   jobTitle: string
   status?: $Enums.JobStatus
-  state: string
+  country?: string | null
+  city?: string | null
   jobType?: $Enums.JobType
   workArrangement?: $Enums.WorkArrangement
   educationRequirements?: $Enums.EducationRequirement
@@ -1188,7 +1219,8 @@ export type JobUpdateWithoutMatchesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   jobTitle?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
-  state?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobType?: Prisma.EnumJobTypeFieldUpdateOperationsInput | $Enums.JobType
   workArrangement?: Prisma.EnumWorkArrangementFieldUpdateOperationsInput | $Enums.WorkArrangement
   educationRequirements?: Prisma.EnumEducationRequirementFieldUpdateOperationsInput | $Enums.EducationRequirement
@@ -1216,7 +1248,8 @@ export type JobUncheckedUpdateWithoutMatchesInput = {
   recruiterId?: Prisma.StringFieldUpdateOperationsInput | string
   jobTitle?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
-  state?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobType?: Prisma.EnumJobTypeFieldUpdateOperationsInput | $Enums.JobType
   workArrangement?: Prisma.EnumWorkArrangementFieldUpdateOperationsInput | $Enums.WorkArrangement
   educationRequirements?: Prisma.EnumEducationRequirementFieldUpdateOperationsInput | $Enums.EducationRequirement
@@ -1242,7 +1275,8 @@ export type JobCreateManyRecruiterInput = {
   id?: string
   jobTitle: string
   status?: $Enums.JobStatus
-  state: string
+  country?: string | null
+  city?: string | null
   jobType?: $Enums.JobType
   workArrangement?: $Enums.WorkArrangement
   educationRequirements?: $Enums.EducationRequirement
@@ -1267,7 +1301,8 @@ export type JobUpdateWithoutRecruiterInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   jobTitle?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
-  state?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobType?: Prisma.EnumJobTypeFieldUpdateOperationsInput | $Enums.JobType
   workArrangement?: Prisma.EnumWorkArrangementFieldUpdateOperationsInput | $Enums.WorkArrangement
   educationRequirements?: Prisma.EnumEducationRequirementFieldUpdateOperationsInput | $Enums.EducationRequirement
@@ -1294,7 +1329,8 @@ export type JobUncheckedUpdateWithoutRecruiterInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   jobTitle?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
-  state?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobType?: Prisma.EnumJobTypeFieldUpdateOperationsInput | $Enums.JobType
   workArrangement?: Prisma.EnumWorkArrangementFieldUpdateOperationsInput | $Enums.WorkArrangement
   educationRequirements?: Prisma.EnumEducationRequirementFieldUpdateOperationsInput | $Enums.EducationRequirement
@@ -1321,7 +1357,8 @@ export type JobUncheckedUpdateManyWithoutRecruiterInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   jobTitle?: Prisma.StringFieldUpdateOperationsInput | string
   status?: Prisma.EnumJobStatusFieldUpdateOperationsInput | $Enums.JobStatus
-  state?: Prisma.StringFieldUpdateOperationsInput | string
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   jobType?: Prisma.EnumJobTypeFieldUpdateOperationsInput | $Enums.JobType
   workArrangement?: Prisma.EnumWorkArrangementFieldUpdateOperationsInput | $Enums.WorkArrangement
   educationRequirements?: Prisma.EnumEducationRequirementFieldUpdateOperationsInput | $Enums.EducationRequirement
@@ -1387,7 +1424,8 @@ export type JobSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = ru
   recruiterId?: boolean
   jobTitle?: boolean
   status?: boolean
-  state?: boolean
+  country?: boolean
+  city?: boolean
   jobType?: boolean
   workArrangement?: boolean
   educationRequirements?: boolean
@@ -1419,7 +1457,8 @@ export type JobSelectScalar = {
   recruiterId?: boolean
   jobTitle?: boolean
   status?: boolean
-  state?: boolean
+  country?: boolean
+  city?: boolean
   jobType?: boolean
   workArrangement?: boolean
   educationRequirements?: boolean
@@ -1440,7 +1479,7 @@ export type JobSelectScalar = {
   updatedAt?: boolean
 }
 
-export type JobOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "recruiterId" | "jobTitle" | "status" | "state" | "jobType" | "workArrangement" | "educationRequirements" | "requiredExperience" | "requiredSkills" | "certifications" | "salaryMin" | "salaryMax" | "salaryCurrency" | "salaryPeriod" | "jobDescription" | "responsibility" | "applicationDeadline" | "aiMatchingEnabled" | "publishedAt" | "closedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["job"]>
+export type JobOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "recruiterId" | "jobTitle" | "status" | "country" | "city" | "jobType" | "workArrangement" | "educationRequirements" | "requiredExperience" | "requiredSkills" | "certifications" | "salaryMin" | "salaryMax" | "salaryCurrency" | "salaryPeriod" | "jobDescription" | "responsibility" | "applicationDeadline" | "aiMatchingEnabled" | "publishedAt" | "closedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["job"]>
 export type JobInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   recruiter?: boolean | Prisma.RecruiterDefaultArgs<ExtArgs>
   applications?: boolean | Prisma.Job$applicationsArgs<ExtArgs>
@@ -1460,7 +1499,8 @@ export type $JobPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
     recruiterId: string
     jobTitle: string
     status: $Enums.JobStatus
-    state: string
+    country: string | null
+    city: string | null
     jobType: $Enums.JobType
     workArrangement: $Enums.WorkArrangement
     educationRequirements: $Enums.EducationRequirement
@@ -1855,7 +1895,8 @@ export interface JobFieldRefs {
   readonly recruiterId: Prisma.FieldRef<"Job", 'String'>
   readonly jobTitle: Prisma.FieldRef<"Job", 'String'>
   readonly status: Prisma.FieldRef<"Job", 'JobStatus'>
-  readonly state: Prisma.FieldRef<"Job", 'String'>
+  readonly country: Prisma.FieldRef<"Job", 'String'>
+  readonly city: Prisma.FieldRef<"Job", 'String'>
   readonly jobType: Prisma.FieldRef<"Job", 'JobType'>
   readonly workArrangement: Prisma.FieldRef<"Job", 'WorkArrangement'>
   readonly educationRequirements: Prisma.FieldRef<"Job", 'EducationRequirement'>

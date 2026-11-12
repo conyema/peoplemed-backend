@@ -117,7 +117,8 @@ model Professional {
   firstName          String
   lastName           String
   phoneNumber        String?
-  location           String?
+  country            String?
+  city               String?
   specialization     String?
   yearsOfExperience  Int                @default(0)
   verificationStatus VerificationStatus @default(unverified)
@@ -129,7 +130,8 @@ model Professional {
   matches      JobMatch[]
 
   @@index([specialization])
-  @@index([location])
+  @@index([country])
+  @@index([city])
 }
 
 // ============================================================
@@ -165,7 +167,8 @@ model Recruiter {
   firstName       String
   lastName        String
   phoneNumber     String?
-  location        String?
+  country         String?
+  city            String?
   institutionName String
   institutionType String
   cacReg          String?
@@ -174,7 +177,8 @@ model Recruiter {
   jobs Job[]
 
   @@index([institutionName])
-  @@index([location])
+  @@index([country])
+  @@index([city])
 }
 
 // ============================================================
@@ -228,7 +232,8 @@ model Job {
   // Basic Information
   jobTitle              String
   status                JobStatus            @default(draft)
-  state                 String
+  country               String?
+  city                  String?
   jobType               JobType              @default(full_time)
   workArrangement       WorkArrangement      @default(on_site)
   educationRequirements EducationRequirement @default(bachelors)
@@ -266,7 +271,8 @@ model Job {
 
   @@index([recruiterId])
   @@index([status])
-  @@index([state])
+  @@index([country])
+  @@index([city])
   @@index([jobType])
   @@index([workArrangement])
   @@index([educationRequirements])

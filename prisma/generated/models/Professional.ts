@@ -40,7 +40,8 @@ export type ProfessionalMinAggregateOutputType = {
   firstName: string | null
   lastName: string | null
   phoneNumber: string | null
-  location: string | null
+  country: string | null
+  city: string | null
   specialization: string | null
   yearsOfExperience: number | null
   verificationStatus: $Enums.VerificationStatus | null
@@ -54,7 +55,8 @@ export type ProfessionalMaxAggregateOutputType = {
   firstName: string | null
   lastName: string | null
   phoneNumber: string | null
-  location: string | null
+  country: string | null
+  city: string | null
   specialization: string | null
   yearsOfExperience: number | null
   verificationStatus: $Enums.VerificationStatus | null
@@ -68,7 +70,8 @@ export type ProfessionalCountAggregateOutputType = {
   firstName: number
   lastName: number
   phoneNumber: number
-  location: number
+  country: number
+  city: number
   specialization: number
   yearsOfExperience: number
   verificationStatus: number
@@ -92,7 +95,8 @@ export type ProfessionalMinAggregateInputType = {
   firstName?: true
   lastName?: true
   phoneNumber?: true
-  location?: true
+  country?: true
+  city?: true
   specialization?: true
   yearsOfExperience?: true
   verificationStatus?: true
@@ -106,7 +110,8 @@ export type ProfessionalMaxAggregateInputType = {
   firstName?: true
   lastName?: true
   phoneNumber?: true
-  location?: true
+  country?: true
+  city?: true
   specialization?: true
   yearsOfExperience?: true
   verificationStatus?: true
@@ -120,7 +125,8 @@ export type ProfessionalCountAggregateInputType = {
   firstName?: true
   lastName?: true
   phoneNumber?: true
-  location?: true
+  country?: true
+  city?: true
   specialization?: true
   yearsOfExperience?: true
   verificationStatus?: true
@@ -221,7 +227,8 @@ export type ProfessionalGroupByOutputType = {
   firstName: string
   lastName: string
   phoneNumber: string | null
-  location: string | null
+  country: string | null
+  city: string | null
   specialization: string | null
   yearsOfExperience: number
   verificationStatus: $Enums.VerificationStatus
@@ -258,7 +265,8 @@ export type ProfessionalWhereInput = {
   firstName?: Prisma.StringFilter<"Professional"> | string
   lastName?: Prisma.StringFilter<"Professional"> | string
   phoneNumber?: Prisma.StringNullableFilter<"Professional"> | string | null
-  location?: Prisma.StringNullableFilter<"Professional"> | string | null
+  country?: Prisma.StringNullableFilter<"Professional"> | string | null
+  city?: Prisma.StringNullableFilter<"Professional"> | string | null
   specialization?: Prisma.StringNullableFilter<"Professional"> | string | null
   yearsOfExperience?: Prisma.IntFilter<"Professional"> | number
   verificationStatus?: Prisma.EnumVerificationStatusFilter<"Professional"> | $Enums.VerificationStatus
@@ -276,7 +284,8 @@ export type ProfessionalOrderByWithRelationInput = {
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   phoneNumber?: Prisma.SortOrderInput | Prisma.SortOrder
-  location?: Prisma.SortOrderInput | Prisma.SortOrder
+  country?: Prisma.SortOrderInput | Prisma.SortOrder
+  city?: Prisma.SortOrderInput | Prisma.SortOrder
   specialization?: Prisma.SortOrderInput | Prisma.SortOrder
   yearsOfExperience?: Prisma.SortOrder
   verificationStatus?: Prisma.SortOrder
@@ -298,7 +307,8 @@ export type ProfessionalWhereUniqueInput = Prisma.AtLeast<{
   firstName?: Prisma.StringFilter<"Professional"> | string
   lastName?: Prisma.StringFilter<"Professional"> | string
   phoneNumber?: Prisma.StringNullableFilter<"Professional"> | string | null
-  location?: Prisma.StringNullableFilter<"Professional"> | string | null
+  country?: Prisma.StringNullableFilter<"Professional"> | string | null
+  city?: Prisma.StringNullableFilter<"Professional"> | string | null
   specialization?: Prisma.StringNullableFilter<"Professional"> | string | null
   yearsOfExperience?: Prisma.IntFilter<"Professional"> | number
   verificationStatus?: Prisma.EnumVerificationStatusFilter<"Professional"> | $Enums.VerificationStatus
@@ -316,7 +326,8 @@ export type ProfessionalOrderByWithAggregationInput = {
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   phoneNumber?: Prisma.SortOrderInput | Prisma.SortOrder
-  location?: Prisma.SortOrderInput | Prisma.SortOrder
+  country?: Prisma.SortOrderInput | Prisma.SortOrder
+  city?: Prisma.SortOrderInput | Prisma.SortOrder
   specialization?: Prisma.SortOrderInput | Prisma.SortOrder
   yearsOfExperience?: Prisma.SortOrder
   verificationStatus?: Prisma.SortOrder
@@ -338,7 +349,8 @@ export type ProfessionalScalarWhereWithAggregatesInput = {
   firstName?: Prisma.StringWithAggregatesFilter<"Professional"> | string
   lastName?: Prisma.StringWithAggregatesFilter<"Professional"> | string
   phoneNumber?: Prisma.StringNullableWithAggregatesFilter<"Professional"> | string | null
-  location?: Prisma.StringNullableWithAggregatesFilter<"Professional"> | string | null
+  country?: Prisma.StringNullableWithAggregatesFilter<"Professional"> | string | null
+  city?: Prisma.StringNullableWithAggregatesFilter<"Professional"> | string | null
   specialization?: Prisma.StringNullableWithAggregatesFilter<"Professional"> | string | null
   yearsOfExperience?: Prisma.IntWithAggregatesFilter<"Professional"> | number
   verificationStatus?: Prisma.EnumVerificationStatusWithAggregatesFilter<"Professional"> | $Enums.VerificationStatus
@@ -351,7 +363,8 @@ export type ProfessionalCreateInput = {
   firstName: string
   lastName: string
   phoneNumber?: string | null
-  location?: string | null
+  country?: string | null
+  city?: string | null
   specialization?: string | null
   yearsOfExperience?: number
   verificationStatus?: $Enums.VerificationStatus
@@ -369,7 +382,8 @@ export type ProfessionalUncheckedCreateInput = {
   firstName: string
   lastName: string
   phoneNumber?: string | null
-  location?: string | null
+  country?: string | null
+  city?: string | null
   specialization?: string | null
   yearsOfExperience?: number
   verificationStatus?: $Enums.VerificationStatus
@@ -385,7 +399,8 @@ export type ProfessionalUpdateInput = {
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearsOfExperience?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
@@ -403,7 +418,8 @@ export type ProfessionalUncheckedUpdateInput = {
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearsOfExperience?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
@@ -420,7 +436,8 @@ export type ProfessionalCreateManyInput = {
   firstName: string
   lastName: string
   phoneNumber?: string | null
-  location?: string | null
+  country?: string | null
+  city?: string | null
   specialization?: string | null
   yearsOfExperience?: number
   verificationStatus?: $Enums.VerificationStatus
@@ -433,7 +450,8 @@ export type ProfessionalUpdateManyMutationInput = {
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearsOfExperience?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
@@ -447,7 +465,8 @@ export type ProfessionalUncheckedUpdateManyInput = {
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearsOfExperience?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
@@ -472,7 +491,8 @@ export type ProfessionalCountOrderByAggregateInput = {
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   phoneNumber?: Prisma.SortOrder
-  location?: Prisma.SortOrder
+  country?: Prisma.SortOrder
+  city?: Prisma.SortOrder
   specialization?: Prisma.SortOrder
   yearsOfExperience?: Prisma.SortOrder
   verificationStatus?: Prisma.SortOrder
@@ -490,7 +510,8 @@ export type ProfessionalMaxOrderByAggregateInput = {
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   phoneNumber?: Prisma.SortOrder
-  location?: Prisma.SortOrder
+  country?: Prisma.SortOrder
+  city?: Prisma.SortOrder
   specialization?: Prisma.SortOrder
   yearsOfExperience?: Prisma.SortOrder
   verificationStatus?: Prisma.SortOrder
@@ -504,7 +525,8 @@ export type ProfessionalMinOrderByAggregateInput = {
   firstName?: Prisma.SortOrder
   lastName?: Prisma.SortOrder
   phoneNumber?: Prisma.SortOrder
-  location?: Prisma.SortOrder
+  country?: Prisma.SortOrder
+  city?: Prisma.SortOrder
   specialization?: Prisma.SortOrder
   yearsOfExperience?: Prisma.SortOrder
   verificationStatus?: Prisma.SortOrder
@@ -612,7 +634,8 @@ export type ProfessionalCreateWithoutUserInput = {
   firstName: string
   lastName: string
   phoneNumber?: string | null
-  location?: string | null
+  country?: string | null
+  city?: string | null
   specialization?: string | null
   yearsOfExperience?: number
   verificationStatus?: $Enums.VerificationStatus
@@ -628,7 +651,8 @@ export type ProfessionalUncheckedCreateWithoutUserInput = {
   firstName: string
   lastName: string
   phoneNumber?: string | null
-  location?: string | null
+  country?: string | null
+  city?: string | null
   specialization?: string | null
   yearsOfExperience?: number
   verificationStatus?: $Enums.VerificationStatus
@@ -660,7 +684,8 @@ export type ProfessionalUpdateWithoutUserInput = {
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearsOfExperience?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
@@ -676,7 +701,8 @@ export type ProfessionalUncheckedUpdateWithoutUserInput = {
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearsOfExperience?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
@@ -692,7 +718,8 @@ export type ProfessionalCreateWithoutExperiencesInput = {
   firstName: string
   lastName: string
   phoneNumber?: string | null
-  location?: string | null
+  country?: string | null
+  city?: string | null
   specialization?: string | null
   yearsOfExperience?: number
   verificationStatus?: $Enums.VerificationStatus
@@ -709,7 +736,8 @@ export type ProfessionalUncheckedCreateWithoutExperiencesInput = {
   firstName: string
   lastName: string
   phoneNumber?: string | null
-  location?: string | null
+  country?: string | null
+  city?: string | null
   specialization?: string | null
   yearsOfExperience?: number
   verificationStatus?: $Enums.VerificationStatus
@@ -740,7 +768,8 @@ export type ProfessionalUpdateWithoutExperiencesInput = {
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearsOfExperience?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
@@ -757,7 +786,8 @@ export type ProfessionalUncheckedUpdateWithoutExperiencesInput = {
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearsOfExperience?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
@@ -772,7 +802,8 @@ export type ProfessionalCreateWithoutApplicationsInput = {
   firstName: string
   lastName: string
   phoneNumber?: string | null
-  location?: string | null
+  country?: string | null
+  city?: string | null
   specialization?: string | null
   yearsOfExperience?: number
   verificationStatus?: $Enums.VerificationStatus
@@ -789,7 +820,8 @@ export type ProfessionalUncheckedCreateWithoutApplicationsInput = {
   firstName: string
   lastName: string
   phoneNumber?: string | null
-  location?: string | null
+  country?: string | null
+  city?: string | null
   specialization?: string | null
   yearsOfExperience?: number
   verificationStatus?: $Enums.VerificationStatus
@@ -820,7 +852,8 @@ export type ProfessionalUpdateWithoutApplicationsInput = {
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearsOfExperience?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
@@ -837,7 +870,8 @@ export type ProfessionalUncheckedUpdateWithoutApplicationsInput = {
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearsOfExperience?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
@@ -852,7 +886,8 @@ export type ProfessionalCreateWithoutMatchesInput = {
   firstName: string
   lastName: string
   phoneNumber?: string | null
-  location?: string | null
+  country?: string | null
+  city?: string | null
   specialization?: string | null
   yearsOfExperience?: number
   verificationStatus?: $Enums.VerificationStatus
@@ -869,7 +904,8 @@ export type ProfessionalUncheckedCreateWithoutMatchesInput = {
   firstName: string
   lastName: string
   phoneNumber?: string | null
-  location?: string | null
+  country?: string | null
+  city?: string | null
   specialization?: string | null
   yearsOfExperience?: number
   verificationStatus?: $Enums.VerificationStatus
@@ -900,7 +936,8 @@ export type ProfessionalUpdateWithoutMatchesInput = {
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearsOfExperience?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
@@ -917,7 +954,8 @@ export type ProfessionalUncheckedUpdateWithoutMatchesInput = {
   firstName?: Prisma.StringFieldUpdateOperationsInput | string
   lastName?: Prisma.StringFieldUpdateOperationsInput | string
   phoneNumber?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
-  location?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  country?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  city?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   specialization?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   yearsOfExperience?: Prisma.IntFieldUpdateOperationsInput | number
   verificationStatus?: Prisma.EnumVerificationStatusFieldUpdateOperationsInput | $Enums.VerificationStatus
@@ -982,7 +1020,8 @@ export type ProfessionalSelect<ExtArgs extends runtime.Types.Extensions.Internal
   firstName?: boolean
   lastName?: boolean
   phoneNumber?: boolean
-  location?: boolean
+  country?: boolean
+  city?: boolean
   specialization?: boolean
   yearsOfExperience?: boolean
   verificationStatus?: boolean
@@ -1003,7 +1042,8 @@ export type ProfessionalSelectScalar = {
   firstName?: boolean
   lastName?: boolean
   phoneNumber?: boolean
-  location?: boolean
+  country?: boolean
+  city?: boolean
   specialization?: boolean
   yearsOfExperience?: boolean
   verificationStatus?: boolean
@@ -1011,7 +1051,7 @@ export type ProfessionalSelectScalar = {
   licenceNumber?: boolean
 }
 
-export type ProfessionalOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "firstName" | "lastName" | "phoneNumber" | "location" | "specialization" | "yearsOfExperience" | "verificationStatus" | "nyscCertUrl" | "licenceNumber", ExtArgs["result"]["professional"]>
+export type ProfessionalOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "firstName" | "lastName" | "phoneNumber" | "country" | "city" | "specialization" | "yearsOfExperience" | "verificationStatus" | "nyscCertUrl" | "licenceNumber", ExtArgs["result"]["professional"]>
 export type ProfessionalInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   experiences?: boolean | Prisma.Professional$experiencesArgs<ExtArgs>
@@ -1034,7 +1074,8 @@ export type $ProfessionalPayload<ExtArgs extends runtime.Types.Extensions.Intern
     firstName: string
     lastName: string
     phoneNumber: string | null
-    location: string | null
+    country: string | null
+    city: string | null
     specialization: string | null
     yearsOfExperience: number
     verificationStatus: $Enums.VerificationStatus
@@ -1418,7 +1459,8 @@ export interface ProfessionalFieldRefs {
   readonly firstName: Prisma.FieldRef<"Professional", 'String'>
   readonly lastName: Prisma.FieldRef<"Professional", 'String'>
   readonly phoneNumber: Prisma.FieldRef<"Professional", 'String'>
-  readonly location: Prisma.FieldRef<"Professional", 'String'>
+  readonly country: Prisma.FieldRef<"Professional", 'String'>
+  readonly city: Prisma.FieldRef<"Professional", 'String'>
   readonly specialization: Prisma.FieldRef<"Professional", 'String'>
   readonly yearsOfExperience: Prisma.FieldRef<"Professional", 'Int'>
   readonly verificationStatus: Prisma.FieldRef<"Professional", 'VerificationStatus'>
