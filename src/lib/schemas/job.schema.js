@@ -2,103 +2,6 @@
 import { z } from "zod";
 
 // ==========================================
-// 1. AUTHENTICATION SCHEMAS
-// ==========================================
-
-export const registerSchema = {
-    body: z
-        .object({
-            email: z.email({ error: "Please enter a valid email." }).trim(),
-            password: z
-                .string()
-                .min(8, { error: "Be at least 8 characters long" })
-                .regex(/[a-zA-Z]/, { error: "Contain at least one letter." })
-                .regex(/[0-9]/, { error: "Contain at least one number." })
-                .regex(/[^a-zA-Z0-9]/, {
-                    error: "Contain at least one special character.",
-                })
-                .trim(),
-            role: z.enum(["professional", "recruiter"]),
-            firstName: z
-                .string()
-                .min(2, { error: "Name must be at least 2 characters long." })
-                .trim(),
-            lastName: z
-                .string()
-                .min(2, { error: "Name must be at least 2 characters long." })
-                .trim(),
-            specialization: z.string().optional(),
-
-            // Recruiter fields
-            institutionName: z.string().optional(),
-            institutionType: z.string().optional(),
-            location: z.string().optional(),
-        })
-        .refine(
-            (data) => {
-                if (data.role === "recruiter") {
-                    return !!data.institutionName && !!data.location;
-                }
-                return true;
-            },
-            {
-                message:
-                    "institutionName and location are required for recruiter role",
-                path: ["institutionName"],
-            },
-        ),
-};
-
-export const signInSchema = {
-    body: z.object({
-        email: z.string().email("Invalid email address"),
-        password: z.string().min(1, "Password is required"),
-    }),
-};
-
-export const verifyEmailSchema = {
-    query: z.object({
-        token: z.string().min(1, "Verification token is required"),
-        email: z.string().email("Invalid email format"),
-    }),
-};
-
-export const resendVerificationSchema = {
-    body: z.object({
-        email: z.string().email("Invalid email format"),
-    }),
-};
-
-// ==========================================
-// 2. FORUM SCHEMAS
-// ==========================================
-
-export const createPostSchema = {
-    body: z.object({
-        title: z
-            .string()
-            .min(3, "Title must be at least 3 characters")
-            .max(150, "Title is too long"),
-        content: z
-            .string()
-            .min(10, "Post content must be at least 10 characters"),
-    }),
-};
-
-export const createCommentSchema = {
-    params: z.object({
-        postId: z.string().uuid("Invalid post ID format"),
-    }),
-    body: z.object({
-        content: z
-            .string()
-            .min(1, "Comment cannot be empty")
-            .max(1000, "Comment is too long"),
-        replyTo: z.string().uuid("Invalid parent comment ID").optional(),
-    }),
-};
-
-// ==========================================
 // 3. JOB SCHEMAS
 // ==========================================
 
@@ -106,6 +9,19 @@ export const createCommentSchema = {
 export const jobIdSchema = {
     params: z.object({
         jobId: z.string().uuid("Invalid job ID format"),
+    }),
+};
+
+export const professionalIdSchema = {
+    params: z.object({
+        professionalId: z.string().uuid("Invalid professional ID format"),
+    }),
+};
+
+export const adminListQuerySchema = {
+    query: z.object({
+        page: z.coerce.number().int().min(1).default(1),
+        limit: z.coerce.number().int().min(1).max(100).default(20),
     }),
 };
 
@@ -138,7 +54,8 @@ export const getJobsSchema = {
 const createJobBodySchema = z.object({
     jobTitle: z.string().min(3, "Job title is required"),
     status: z.enum(["draft", "active", "closed"]).default("draft"),
-    state: z.string().min(2, "State location is required"),
+    country: z.string().min(2, "Country is required"),
+    city: z.string().min(2, "City is required"),
     jobType: z
         .enum(["full_time", "part_time", "locum", "contract"])
         .default("full_time"),
@@ -147,10 +64,14 @@ const createJobBodySchema = z.object({
         .enum(["diploma", "hnd", "bachelors", "masters", "doctorate", "other"])
         .default("bachelors"),
 
-    requiredExperience: z
+    requiredExperience: z.coerce
         .number()
         .int()
         .min(0, "Required experience must be 0 or greater"),
+    /*requiredExperience: z
+        .number()
+        .int()
+        .min(0, "Required experience must be 0 or greater"),*/
     requiredSkills: z
         .array(z.string())
         .min(1, "At least one skill is required"),

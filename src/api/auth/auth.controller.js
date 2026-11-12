@@ -9,6 +9,7 @@ import { sendVerificationEmail } from "../../lib/mailer.js";
 import { verifyEmailHtml } from "../../lib/emailTemplates.js";
 
 import prisma from "../../lib/prisma.js";
+import { date } from "zod";
 
 const debug = Debug("app:auth");
 
@@ -108,6 +109,7 @@ export const login = async (req, res, next) => {
 
     try {
         const user = await authDao.getUserByEmail(email);
+        debug(user);
 
         if (!user || !(await bcrypt.compare(password, user.password))) {
             return res.status(401).json({
@@ -116,19 +118,17 @@ export const login = async (req, res, next) => {
             });
         }
 
-        debug(user);
         const token = jwt.sign(
-            // { id: user.id, email: user.email, role: user.role },
+            // { id: user.id, role: user.role },
             {
                 id: user.id,
-                email: user.email,
                 role: user.role,
                 profileId: user.professional?.id || user.recruiter?.id,
                 username: user.username,
             },
             process.env.JWT_SECRET,
             {
-                expiresIn: process.env.JWT_EXPIRES_IN || "1d",
+                expiresIn: process.env.JWT_EXPIRES_IN || "1h",
             },
         );
 
@@ -139,6 +139,7 @@ export const login = async (req, res, next) => {
             message: "User authenticated",
             data: {
                 token: token,
+                token_expiry: new Date(Date.now() + 24 * 60 * 60 * 1000),
                 // user: safeUser,
                 // userId: user.id,
                 role: safeUser.role,
@@ -156,23 +157,22 @@ export const login = async (req, res, next) => {
     }
 };
 
-export async function getCurrentUser(req, res, next) {
+export const logout = async (req, res) => {
+    // Invalidate the token by removing it from storage
+    // Optionally, implement server-side token blacklisting if needed
+
+    return res.status(200).json({
+        success: true,
+        message: "User logged out successfully.",
+    });
+};
+
+export async function getCurrentSession(req, res, next) {
     try {
         const userId = req.user?.id;
 
         const user = await authDao.getUserById(userId);
 
-        // Check if the user has either a professional or recruiter profile
-        // if (!user)
-        if (!user.professional && !user.recruiter) {
-            return res.status(404).json({
-                success: false,
-                message: "User profile not found",
-            });
-        }
-
-        const profile =
-            user.role === "professional" ? user.professional : user.recruiter;
         // debug(user);
         return res.status(200).json({
             success: true,
@@ -181,14 +181,7 @@ export async function getCurrentUser(req, res, next) {
                 // id: user.id,
                 email: user.email,
                 role: user.role,
-                firstName: profile?.firstName ?? "",
-                lastName: profile?.lastName ?? "",
-                ...(user.role === "recruiter"
-                    ? {
-                          institutionName:
-                              user.recruiter?.institutionName ?? "",
-                      }
-                    : {}),
+                isVerified: user.isEmailVerified,
             },
             error: null,
         });
@@ -319,6 +312,7 @@ export const requestPasswordReset = async (req, res) => {
     // Always respond with success to prevent user enumeration
     if (!user) {
         return res.status(200).json({
+            success: false,
             message: "If an account exists, a reset link has been sent.",
         });
     }
@@ -345,6 +339,82 @@ export const requestPasswordReset = async (req, res) => {
     return res
         .status(200)
         .json({ message: "If an account exists, a reset link has been sent." });
+};
+
+export const generateAccessToken = async (req, res) => {
+    try {
+        res.setHeader("Cache-Control", "no-store");
+        const user = req.user;
+
+        /*
+        if (!user?.id) {
+            return res.status(401).json({
+                success: false,
+                message: "Unauthorized.",
+            });
+        } */
+
+        const token = jwt.sign(
+            {
+                id: user.id,
+                role: user.role,
+                username: user.username,
+            },
+            process.env.JWT_SECRET,
+            {
+                expiresIn: "7d",
+            },
+        );
+
+        return res.status(200).json({
+            success: true,
+            message: "Token generated successfully.",
+            data: {
+                token,
+                expiresIn: "7d",
+            },
+        });
+    } catch (error) {
+        console.error("Token generation error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to generate token.",
+        });
+    }
+};
+
+export const getCurrentToken = async (req, res) => {
+    try {
+        res.setHeader("Cache-Control", "no-store");
+        // Replace "access_token" with the actual name of your JWT cookie
+        const token = req.cookies?.access_token;
+
+        debug("Current token:", token);
+        debug("Request cookies:", req.cookies);
+
+        if (!token) {
+            return res.status(404).json({
+                success: false,
+                message: "No active authentication token found.",
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            message: "Authentication token retrieved successfully.",
+            data: {
+                token,
+            },
+        });
+    } catch (error) {
+        console.error("Get current token error:", error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Unable to retrieve authentication token.",
+        });
+    }
 };
 
 /*const token = jwt.sign(

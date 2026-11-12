@@ -24,17 +24,13 @@ import {
 
 // Validation Schemas
 import {
-    registerSchema,
-    signInSchema,
-    createPostSchema,
-    createCommentSchema,
     createJobSchema,
     updateJobSchema,
     toggleAiMatchingSchema,
     getJobsSchema,
     jobIdSchema,
     updateApplicationStatusSchema,
-} from "../../lib/schemas.js";
+} from "../../lib/schemas/job.schema.js";
 
 const router = Router();
 
@@ -123,8 +119,6 @@ router.get(
     validate(jobIdSchema),
     getMatchedCandidates,
 );
-
-router.get("/mine", authJWT, authorize("recruiter"), getRecruiterJobs);
 
 // ============================================================
 // PROFESSIONAL JOB ROUTES

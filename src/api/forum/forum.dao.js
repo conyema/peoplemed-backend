@@ -54,7 +54,8 @@ export const selectAllPosts = async () => {
                         select: {
                             firstName: true,
                             lastName: true,
-                            location: true,
+                            country: true,
+                            city: true,
                             specialization: true,
                         },
                     },
@@ -79,7 +80,8 @@ export const selectOnePost = async (postId) => {
                         select: {
                             firstName: true,
                             lastName: true,
-                            location: true,
+                            country: true,
+                            city: true,
                             specialization: true,
                         },
                     },
@@ -102,7 +104,8 @@ export const selectOnePost = async (postId) => {
                         select: {
                             firstName: true,
                             lastName: true,
-                            location: true,
+                            country: true,
+                            city: true,
                             specialization: true,
                         },
                     },
@@ -120,7 +123,8 @@ export const selectOnePost = async (postId) => {
                                 select: {
                                     firstName: true,
                                     lastName: true,
-                                    location: true,
+                                    country: true,
+                                    city: true,
                                     specialization: true,
                                 },
                             },
@@ -150,7 +154,8 @@ export const selectPostWithComments = async (postId) => {
                         select: {
                             firstName: true,
                             lastName: true,
-                            location: true,
+                            country: true,
+                            city: true,
                             specialization: true,
                         },
                     },
@@ -168,7 +173,8 @@ export const selectPostWithComments = async (postId) => {
                                 select: {
                                     firstName: true,
                                     lastName: true,
-                                    location: true,
+                                    country: true,
+                                    city: true,
                                     specialization: true,
                                 },
                             },
@@ -200,7 +206,8 @@ export const createComment = async (postId, authorId, data) => {
                         select: {
                             firstName: true,
                             lastName: true,
-                            location: true,
+                            country: true,
+                            city: true,
                             specialization: true,
                         },
                     },
@@ -223,7 +230,8 @@ export const selectComment = async (postId) => {
                         select: {
                             firstName: true,
                             lastName: true,
-                            location: true,
+                            country: true,
+                            city: true,
                             specialization: true,
                         },
                     },

@@ -13,7 +13,7 @@ export const authJWT = (req, res, next) => {
     // Return early if not authenticated
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
         return res.status(401).json({
-            status: "error",
+            success: false,
             message: "Access Denied. No token provided.",
         });
     }
@@ -28,7 +28,7 @@ export const authJWT = (req, res, next) => {
         debug(error);
 
         res.status(401).json({
-            status: "error",
+            success: false,
             message: `Invalid or expired token`,
         });
     }
@@ -49,8 +49,8 @@ export const authorize = (...allowRoles) => {
 
         if (!allowRoles.includes(req.user.role)) {
             return res.status(403).json({
-                status: "error",
-                error: "Forbidden: insufficient permissions",
+                success: false,
+                message: "Forbidden: insufficient permissions",
             });
         }
         next();
@@ -60,6 +60,7 @@ export const authorize = (...allowRoles) => {
 export const requireEmailVerification = (req, res, next) => {
     if (!req.user?.isEmailVerified) {
         return res.status(403).json({
+            success: false,
             message:
                 "Access denied. Please verify your email address to perform this action.",
         });

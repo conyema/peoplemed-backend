@@ -25,6 +25,8 @@ const validate = (schema) => (req, res, next) => {
 
         next();
     } catch (error) {
+        debug(error);
+
         if (error instanceof z.ZodError) {
             const formattedErrors = error.issues.map((err) => ({
                 field: err.path.join("."),
@@ -37,8 +39,6 @@ const validate = (schema) => (req, res, next) => {
                 errors: formattedErrors,
             });
         }
-
-        debug(error);
 
         next();
     }

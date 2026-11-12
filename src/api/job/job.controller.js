@@ -198,7 +198,8 @@ export const getJobApplicants = async (req, res) => {
                                 lastName: true,
                                 specialization: true,
                                 yearsOfExperience: true,
-                                location: true,
+                                country: true,
+                                city: true,
                                 verificationStatus: true,
                                 user: {
                                     select: { email: true, username: true },
@@ -271,7 +272,8 @@ export const getMatchedCandidates = async (req, res) => {
                         lastName: true,
                         specialization: true,
                         yearsOfExperience: true,
-                        location: true,
+                        country: true,
+                        city: true,
                         verificationStatus: true,
                     },
                 },
@@ -442,8 +444,8 @@ export const getJobs = async (req, res) => {
         // Handle general search query across String & Enum fields
         if (search) {
             const searchConditions = [
-                { jobTitle: { contains: search, mode: "insensitive" } },
-                { state: { contains: search, mode: "insensitive" } },
+                { jobTitle: { contains: search } },
+                { state: { contains: search } },
                 // { jobType: { equals: search.toLowerCase() } },
             ];
 
@@ -453,11 +455,11 @@ export const getJobs = async (req, res) => {
         // Handle optional direct filters
         if (title)
             andConditions.push({
-                jobTitle: { contains: title, mode: "insensitive" },
+                jobTitle: { contains: title },
             });
         if (state)
             andConditions.push({
-                state: { contains: state, mode: "insensitive" },
+                state: { contains: state },
             });
         if (jobType) andConditions.push({ jobType });
         if (workArrangement) andConditions.push({ workArrangement });
@@ -477,7 +479,8 @@ export const getJobs = async (req, res) => {
                         select: {
                             institutionName: true,
                             institutionType: true,
-                            location: true,
+                            country: true,
+                            city: true,
                             isVerified: true,
                         },
                     },
@@ -489,6 +492,7 @@ export const getJobs = async (req, res) => {
             prisma.job.count({ where: whereClause }),
         ]);
 
+        // debug("jobs", jobs, total);
         return res.status(200).json({
             success: true,
             message: "Jobs fetch successful",
@@ -539,7 +543,7 @@ export const getRecommendedJobs = async (req, res) => {
                 state: {
                     contains: professional.location,
                     // equals: professional.location,
-                    // mode: "insensitive"
+                    //
                 },
             });
         }
@@ -547,7 +551,6 @@ export const getRecommendedJobs = async (req, res) => {
             matchConditions.push({
                 jobTitle: {
                     contains: professional.specialization,
-                    mode: "insensitive",
                 },
             });
         }
@@ -565,7 +568,8 @@ export const getRecommendedJobs = async (req, res) => {
                         select: {
                             institutionName: true,
                             institutionType: true,
-                            location: true,
+                            country: true,
+                            city: true,
                             isVerified: true,
                         },
                     },
@@ -616,7 +620,8 @@ export const getJobById = async (req, res) => {
                         lastName: true,
                         institutionName: true,
                         institutionType: true,
-                        location: true,
+                        country: true,
+                        city: true,
                         isVerified: true,
                     },
                 },
