@@ -1,0 +1,33 @@
+services:
+  mysql:
+    image: mysql
+    container_name: peoplemed_db_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_secret}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-peoplemed}
+      MYSQL_USER: ${MYSQL_USER:-peoplemed}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-peoplemed_secret}
+    ports:
+      - "${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./docker/mysql/init:/docker-entrypoint-initdb.d
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "mysqladmin",
+          "ping",
+          "-h",
+          "localhost",
+          "-u",
+          "${MYSQL_USER:-peoplemed}",
+          "-p${MYSQL_PASSWORD:-peoplemed_secret}"
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  mysql_data:
