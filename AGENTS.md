@@ -97,14 +97,10 @@ explicit-only `autopilot` and `continuous`.
 - Apply migrations (production): `npm run db:migrate:deploy`
 - Dev server: `npm run dev` (http://localhost:5000, API under `/v1`, health at `/v1/health`)
 - Production server: `npm start`
+- Test: `npm test` (Node's built-in `node:test` runner over `test/**/*.test.js`; no database, server or `.env` needed)
 
-No working build, lint or test command yet: `npm run build` runs `tsc` but
-there is no `tsconfig.json`, ESLint is installed without a config or `lint`
-script, and `npm test` is the npm placeholder that exits with an error.
-
-Testing is opt-in. If this project does not already have a unit test runner, run
-`/tests` or `$tests` to add one and update this section with the real test
-commands.
+No working build or lint command yet: `npm run build` runs `tsc` but there is
+no `tsconfig.json`, and ESLint is installed without a config or `lint` script.
 
 Browser testing is also opt-in. Run `/tests browser` or `$tests browser` to add
 or normalize a browser harness and document its exact command as `Browser

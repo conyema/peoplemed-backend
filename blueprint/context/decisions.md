@@ -17,3 +17,5 @@
 - [all] Deploys: sometime git pull insode cPanel at other times, direct file/folder upload
 - [12] Split item 12: 12a now, 12b later. 12a Access control and validation; 12b Consistent response shape, a contract change done with the frontend.
 - [all] Feature branches start from and merge back into main, after catching main up to demo-mvp-mysql
+- [14] Empty suite: Accept and reword. Keep `node --test` as is; change the standard to: the summary must show a non-zero test count.
+- [14] Prisma mock: Assign in the test. The test replaces `prisma.user.findUnique` with a fake and puts the original back after each test; util.js stays untouched.

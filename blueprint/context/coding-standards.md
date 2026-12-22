@@ -105,9 +105,12 @@
 
 ## Testing
 
-No test runner is configured. `npm test` is the npm placeholder that exits
-with an error, and `test/` is empty. Testing is opt-in; build plan item 14
-adds a runner.
+The runner is Node's built-in `node:test` with `node:assert/strict`, run by
+`npm test` (`node --test "test/**/*.test.js"`). It adds no dependency and works
+on Node 22. Tests live in `test/` as `<unit>.test.js`, one `describe` per unit,
+importing source by relative path (`../src/lib/util.js`). The suite needs no
+database, server or `.env` value; set any env a module reads at load time (for
+example `JWT_SECRET`) before a dynamic `import()`.
 
 **The opt-in switch is one signal: a `test` command in the Commands section of
 `AGENTS.md`.** Declare one and **tests become a gate for logic-bearing steps**,
@@ -130,12 +133,25 @@ and CI setup.
   logic must ship a passing test in the same reviewable diff, and the test
   command must be green before the step is approved, before any checkpoint
   commit, and before `/complete` merges.
-- An empty suite should fail, not pass.
-- Mock Prisma and external services (SMTP, MongoDB) in unit tests.
+- `node --test` exits 0 when no file matches, so the summary must show a
+  non-zero test count.
+- Mock Prisma and external services (SMTP, MongoDB) in unit tests. Prisma 7
+  model delegates reject `mock.method`, so assign a fake directly and restore
+  the original after each test:
 
-Until then, verify changes by running `npm run dev` and calling the affected
-endpoints (curl or an HTTP client), and record the request and response as
-evidence.
+  ```js
+  const original = prisma.user.findUnique;
+  afterEach(() => { prisma.user.findUnique = original; });
+  prisma.user.findUnique = mock.fn(async () => null);
+  ```
+
+- A test that exposes a bug stays in the suite marked
+  `{ todo: "<bug>" }` until a `/fix` lands. Never change the assertion to
+  match the bug.
+
+HTTP and database behaviour is still verified by running `npm run dev` and
+calling the affected endpoints (curl or an HTTP client), recording the request
+and response as evidence.
 
 ## Code Quality
 
