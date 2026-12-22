@@ -9,7 +9,7 @@ Product requirements live in `docs/peoplemed.md`.
 
 ## Basics
 
-- **Base URL:** `http://localhost:5000/v1` in development (`PORT` env var, default 5000). Production host not decided.
+- **Base URL:** `https://api.peoplemed.ng/v1` in production; `http://localhost:5000/v1` in development (`PORT` env var, default 5000).
 - **Format:** JSON request and response bodies. Send `Content-Type: application/json`.
 - **Auth:** `Authorization: Bearer <token>`, with the token from `POST /auth/login`. No cookies.
 - **IDs:** UUID strings.

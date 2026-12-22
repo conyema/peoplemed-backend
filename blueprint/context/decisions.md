@@ -11,3 +11,7 @@
 - [9] Chat or forum: yes - maybe in the future if not important or technically/resource demanding
 - [22] "Credit-based": CPD credits from professional bodies
 - [23, 24] Items 5 and 6 (patient and pharmacy users, regulatory constraints, scope before leaving Later): ok
+- [all] backend goes on cPanel too
+- [all] cPanel Node.js version: 22.24.0 (the one i use currently)
+- [all] API domain: api.peoplemed.ng
+- [all] Deploys: sometime git pull insode cPanel at other times, direct file/folder upload

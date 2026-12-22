@@ -159,11 +159,24 @@ mostly shaped `{ success, message, data, error }`.
 
 ## 8. Deployment - Where and how will this ship?
 
-> TODO (confirm): target host is not established.
+Target host: **cPanel**, as a Node.js application (the frontend is also on
+cPanel, using a custom `server.js` to run Next.js).
 
 Known facts:
 
 - App type: Node.js HTTP API, start command `npm start` (`node src/index.js`)
+- cPanel has no Docker: `docker-compose.yml` is local development only. Use
+  cPanel's MySQL databases in production.
+- MongoDB is not provided by cPanel; `MONGODB_URI` must point to an external
+  host.
+- Node.js version: **22.24.0** in cPanel. `src/lib/prisma.js` imports the
+  generated client as a `.ts` file, which plain `node` handles only from
+  22.18+ (or 23.6+), so don't select an older version.
+- Domain: **api.peoplemed.ng** (API base URL `https://api.peoplemed.ng/v1`).
+- Deploys: sometimes `git pull` inside cPanel, sometimes direct file/folder
+  upload. Either way, install dependencies and run
+  `npm run db:migrate:deploy` on the server before restarting the app.
+  `prisma/generated` is committed, so a pull or upload includes it.
 - Port from `PORT`, default 5000; routes mounted under `/v1`
 - Health check: `GET /v1/health`
 - Migrations in production: `npm run db:migrate:deploy`

@@ -1,6 +1,6 @@
 # PeopleMed Backend - Project Overview
 
-<!-- blueprint:source-hash 5c924ba59300950e4712ff9fd62168f2c0c1181362eb31955a124bb933bad80a -->
+<!-- blueprint:source-hash db1e8d897d68dc18b6ce0ba630aa12a7229fe18226e374d57af4c394b59bb5b5 -->
 
 > The backend API for PeopleMed, a trusted two-sided network linking healthcare
 > professionals and health institutions through job matching, a professional
@@ -186,13 +186,15 @@ JSON API consumed by a separate frontend (`CLIENT_BASE_URL`). Responses use
 
 ## Deployment
 
-> TODO: target host not decided.
+Host: **cPanel** Node.js application, Node **22.24.0**, at **api.peoplemed.ng** (base URL `https://api.peoplemed.ng/v1`). The frontend is on cPanel too.
 
 - Start: `npm start` (`node src/index.js`); port `PORT`, default 5000
 - Migrations: `npm run db:migrate:deploy` before start
 - Health check: `GET /v1/health`
 - Env vars: `PORT`, `NODE_ENV`, `JWT_SECRET`, `MYSQL_HOST`, `MYSQL_USER`, `MYSQL_PASSWORD`, `MYSQL_DATABASE`, `MYSQL_PORT`, `DATABASE_URL`, `SHADOW_DATABASE_URL`, `MONGODB_URI`, `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, `SMTP_FROM_EMAIL`, `CLIENT_BASE_URL`
-- Storage: MySQL (or PostgreSQL) plus MongoDB
+- Storage: cPanel MySQL in production (Docker Compose is local only); MongoDB on an external host via `MONGODB_URI`
+- Runtime: plain `node` must support `.ts` imports (Node 22.18+ or 23.6+) because `src/lib/prisma.js` imports the generated client as `.ts`; do not select an older cPanel Node version
+- Deploy: `git pull` inside cPanel or direct file/folder upload; then install dependencies and run `npm run db:migrate:deploy` before restarting. `prisma/generated` is committed.
 
 ## Open questions
 
@@ -207,4 +209,3 @@ JSON API consumed by a separate frontend (`CLIENT_BASE_URL`). Responses use
   or mentor value yet. Item 17 or 16 should decide.
 - **Career preferences for matching:** item 18 scores on "preferences", but
   `Professional` stores no skills or career preferences.
-- **Deployment host** is undecided.
