@@ -22,23 +22,21 @@ const AUDIENCE = "peoplemed-api";
  * @returns {string} signed JWT
  */
 export const generateJwtToken = (payload = {}, options = {}) => {
-    const now = Math.floor(Date.now() / 1000);
+    // iss, aud and jti are set only through the sign options: jsonwebtoken
+    // throws when a claim is in the payload and in the options.
+    const { iss, aud, jti, ...claims } = payload;
 
     const tokenPayload = {
         sub: payload.sub || payload.id || crypto.randomBytes(16).toString("hex"),
-        iat: now,
-        iss: ISSUER,
-        aud: AUDIENCE,
-        jti: payload.jti || crypto.randomBytes(16).toString("hex"),
         role: payload.role,
-        ...payload,
+        ...claims,
     };
 
     return jwt.sign(tokenPayload, JWT_SECRET, {
         expiresIn: options.expiresIn || "1h",
         issuer: ISSUER,
         audience: AUDIENCE,
-        jwtid: tokenPayload.jti,
+        jwtid: jti || crypto.randomBytes(16).toString("hex"),
         ...options,
     });
 };

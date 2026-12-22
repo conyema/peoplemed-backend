@@ -5,12 +5,6 @@ import jwt from "jsonwebtoken";
 // jwt.js reads JWT_SECRET when it loads, so set it before importing.
 process.env.JWT_SECRET = "test-secret";
 
-// Known bug: generateJwtToken puts `aud` in the payload and also passes the
-// `audience` option, so jsonwebtoken throws on every call. The helper is not
-// imported anywhere yet (login signs tokens directly). Tests that call it are
-// marked todo until a /fix lands; they still run and report.
-const KNOWN_BUG = "generateJwtToken throws: payload aud plus audience option";
-
 let generateJwtToken;
 let verifyJwtToken;
 
@@ -19,7 +13,7 @@ before(async () => {
 });
 
 describe("JWT helpers", () => {
-    it("round-trips a token with issuer, audience and role", { todo: KNOWN_BUG }, () => {
+    it("round-trips a token with issuer, audience and role", () => {
         const token = generateJwtToken({ id: "user-1", role: "professional" });
         const decoded = verifyJwtToken(token);
 
@@ -32,7 +26,7 @@ describe("JWT helpers", () => {
         assert.equal(decoded.exp - decoded.iat, 3600);
     });
 
-    it("honours a custom expiry", { todo: KNOWN_BUG }, () => {
+    it("honours a custom expiry", () => {
         const decoded = verifyJwtToken(generateJwtToken({ id: "u" }, { expiresIn: "7d" }));
         assert.equal(decoded.exp - decoded.iat, 7 * 24 * 3600);
     });
@@ -45,6 +39,15 @@ describe("JWT helpers", () => {
         const decoded = verifyJwtToken(token);
         assert.equal(decoded.sub, "user-1");
         assert.equal(decoded.role, "admin");
+    });
+
+    it("ignores iss, aud and jti claims in the caller payload", () => {
+        const decoded = verifyJwtToken(
+            generateJwtToken({ id: "user-1", iss: "evil", aud: "evil", jti: "fixed-id" }),
+        );
+        assert.equal(decoded.iss, "peoplemed");
+        assert.equal(decoded.aud, "peoplemed-api");
+        assert.equal(decoded.jti, "fixed-id");
     });
 
     it("rejects a token signed with another secret", () => {
@@ -63,7 +66,7 @@ describe("JWT helpers", () => {
         assert.throws(() => verifyJwtToken(wrongAudience), { name: "JsonWebTokenError" });
     });
 
-    it("rejects an expired token", { todo: KNOWN_BUG }, () => {
+    it("rejects an expired token", () => {
         const expired = generateJwtToken({ id: "u" }, { expiresIn: -10 });
         assert.throws(() => verifyJwtToken(expired), { name: "TokenExpiredError" });
     });
