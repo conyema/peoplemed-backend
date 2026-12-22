@@ -1,6 +1,6 @@
 # PeopleMed Backend - Project Overview
 
-<!-- blueprint:source-hash 67b94a0cc319ec0e91490d57b52635b4c0e57b3a0653ee8c0df1840ce45633a8 -->
+<!-- blueprint:source-hash 41de95350f146a27768f21de93390738e50f49f10ffedcb839eb58f946f40489 -->
 
 > The backend API for PeopleMed, a trusted two-sided network linking healthcare
 > professionals and health institutions through job matching, a professional

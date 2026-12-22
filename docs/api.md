@@ -30,7 +30,7 @@ token. The server does not revoke it.
 | `professional` | Browse, recommended and apply to jobs; create forum posts; update own professional profile |
 | `recruiter` | Create and manage own jobs, applicants and matches; update own recruiter profile |
 | `admin` | Admin routes, generate long-lived tokens |
-| Anonymous | Register, login, verify email, public job board, read forum, health |
+| Anonymous | Register, login, verify email, reset password, public job board, read forum, health |
 
 ### Response shape
 
@@ -68,7 +68,7 @@ Error:
 
 Per IP, 15-minute window:
 
-- **auth limiter** (20 requests): register, login, verify-email, resend-verification, public job board
+- **auth limiter** (20 requests): register, login, verify-email, resend-verification, forgot-password, reset-password, public job board
 - **write limiter** (60 requests): job writes, apply, forum post and comment
 
 ### Pagination
@@ -171,6 +171,44 @@ Public, auth limiter. Body `{ email }`. `200 { message }`; `404` if no account;
 `400` if already verified. **Shape varies.**
 
 > Currently broken. See Known issues.
+
+### `POST /auth/forgot-password`
+
+Public, auth limiter. Body `{ email }`.
+
+| Case | Status | Body |
+|---|---|---|
+| Account exists or not | 200 | `{ "success": true, "message": "If an account exists, a reset link has been sent." }` |
+| Invalid email | 400 | `"Validation failed"` with `errors` |
+| Unexpected error | 500 | `{ "success": false, "message": "Failed to process request." }` |
+
+The response is identical whether or not the email has an account, so show the
+same confirmation either way. When it does, the server emails a link valid for
+**30 minutes**:
+
+```text
+{CLIENT_BASE_URL}/reset-password?token=<token>&email=<URL-encoded email>
+```
+
+A new request replaces any earlier link. The **frontend owns the
+`/reset-password` page**: it reads `token` and `email` from the query string,
+asks for the new password, and calls `POST /auth/reset-password`.
+
+### `POST /auth/reset-password`
+
+Public, auth limiter. Body `{ email, token, password }`, where `password`
+follows the registration rules (8+ chars, at least one letter, one digit, one
+special character).
+
+| Case | Status | Body |
+|---|---|---|
+| Valid, unexpired token for that email | 200 | `{ "success": true, "message": "Password reset successful. You can now log in." }` |
+| Wrong, used or expired token, or wrong email | 400 | `{ "success": false, "message": "Invalid or expired reset token." }` |
+| Bad input (including a weak password) | 400 | `"Validation failed"` with `errors` |
+| Unexpected error | 500 | `{ "success": false, "message": "Failed to reset password." }` |
+
+Each link works once. After success, send the user to login. Existing login
+tokens are not revoked; they expire on their own (1 hour by default).
 
 ### `POST /auth/generate-token`
 
@@ -404,7 +442,6 @@ job_salary_currency, job_salary_period, job_posted_at, search_role`
 
 | Capability | Backend item |
 |---|---|
-| Password reset (request and confirm) | 13 |
 | Forum edit and delete | 15 |
 | Admin verification of professionals and recruiters | 16 |
 | Mentorship | 17 |

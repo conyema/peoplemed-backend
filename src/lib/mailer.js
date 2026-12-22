@@ -5,7 +5,7 @@ import dotenv from "dotenv";
 // Ensures environment variables are loaded if mailer is imported standalone
 dotenv.config();
 
-import { verifyEmailHtml } from "./emailTemplates.js";
+import { resetPasswordHtml, verifyEmailHtml } from "./emailTemplates.js";
 
 const isSecure = Number(process.env.SMTP_PORT) === 465;
 
@@ -32,5 +32,17 @@ export const sendVerificationEmail = async (email, plainToken) => {
         to: email,
         subject: "Verify Your Email - Peoplemed",
         html: verifyEmailHtml(verifyUrl),
+    });
+};
+
+export const sendPasswordResetEmail = async (email, plainToken) => {
+    const resetUrl = `${process.env.CLIENT_BASE_URL}/reset-password?token=${plainToken}&email=${encodeURIComponent(email)}`;
+
+    return transporter.sendMail({
+        from: `"Peoplemed Team" <${process.env.SMTP_FROM_EMAIL}>`,
+        replyTo: "support@peoplemed.ng",
+        to: email,
+        subject: "Reset Your Password - Peoplemed",
+        html: resetPasswordHtml(resetUrl, 30),
     });
 };

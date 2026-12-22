@@ -5,7 +5,10 @@ import crypto from "crypto";
 
 import * as authDao from "./auth.dao.js";
 import { generateUniqueUsername, generateSecureToken } from "../../lib/util.js";
-import { sendVerificationEmail } from "../../lib/mailer.js";
+import {
+    sendPasswordResetEmail,
+    sendVerificationEmail,
+} from "../../lib/mailer.js";
 import { verifyEmailHtml } from "../../lib/emailTemplates.js";
 
 import prisma from "../../lib/prisma.js";
@@ -64,8 +67,6 @@ export const register = async (req, res, next) => {
             userData,
             profileData,
         );
-
-        const verifyUrl = `${process.env.CLIENT_URL}/verify-email?token=${plainToken}&email=${email}`;
 
         // Non-blocking async send (or send to queue)
         sendVerificationEmail(email, plainToken).catch((err) => {
@@ -303,41 +304,96 @@ export const resendVerificationEmail = async (req, res) => {
     }
 };
 
+const RESET_TOKEN_TTL_MS = 30 * 60 * 1000;
+
+/**
+ * @desc Email a password reset link; the response never reveals whether the account exists
+ * @route POST /api/v1/auth/forgot-password
+ */
 export const requestPasswordReset = async (req, res) => {
-    const { email } = req.body;
+    try {
+        const { email } = req.body;
 
-    const user = await prisma.user.findUnique({ where: { email } });
+        const user = await prisma.user.findUnique({ where: { email } });
 
-    // Always respond with success to prevent user enumeration
-    if (!user) {
+        if (user) {
+            const { plainToken, hashedToken } = await generateSecureToken();
+
+            await prisma.user.update({
+                where: { id: user.id },
+                data: {
+                    passwordResetToken: hashedToken,
+                    passwordResetExpires: new Date(
+                        Date.now() + RESET_TOKEN_TTL_MS,
+                    ),
+                },
+            });
+
+            // Not awaited so known and unknown emails respond alike.
+            sendPasswordResetEmail(email, plainToken).catch((err) => {
+                debug("Error sending password reset email:", err);
+            });
+        }
+
         return res.status(200).json({
-            success: false,
+            success: true,
             message: "If an account exists, a reset link has been sent.",
         });
+    } catch (error) {
+        debug(error);
+        return res.status(500).json({
+            success: false,
+            message: "Failed to process request.",
+        });
     }
+};
 
-    const { plainToken, hashedToken } = generateSecureToken();
-    const resetExpires = new Date(Date.now() + 30 * 60 * 1000); // 30 mins
+/**
+ * @desc Set a new password with a valid, unexpired reset token (single use)
+ * @route POST /api/v1/auth/reset-password
+ */
+export const confirmPasswordReset = async (req, res) => {
+    try {
+        const { email, token, password } = req.body;
 
-    await prisma.user.update({
-        where: { id: user.id },
-        data: {
-            passwordResetToken: hashedToken,
-            passwordResetExpires: resetExpires,
-        },
-    });
+        const hashedToken = crypto
+            .createHash("sha256")
+            .update(token)
+            .digest("hex");
+        const hashedPassword = await bcrypt.hash(password, 10);
 
-    const resetUrl = `${process.env.CLIENT_URL}/reset-password?token=${plainToken}&id=${user.id}`;
+        // Matching on token and expiry in the write itself makes the token single-use.
+        const { count } = await prisma.user.updateMany({
+            where: {
+                email,
+                passwordResetToken: hashedToken,
+                passwordResetExpires: { gt: new Date() },
+            },
+            data: {
+                password: hashedPassword,
+                passwordResetToken: null,
+                passwordResetExpires: null,
+            },
+        });
 
-    sendEmail({
-        to: email,
-        subject: "Password Reset Request",
-        html: `<p>Click <a href="${resetUrl}">here</a> to reset your password. Valid for 30 minutes.</p>`,
-    });
+        if (count !== 1) {
+            return res.status(400).json({
+                success: false,
+                message: "Invalid or expired reset token.",
+            });
+        }
 
-    return res
-        .status(200)
-        .json({ message: "If an account exists, a reset link has been sent." });
+        return res.status(200).json({
+            success: true,
+            message: "Password reset successful. You can now log in.",
+        });
+    } catch (error) {
+        debug(error);
+        return res.status(500).json({
+            success: false,
+            message: "Failed to reset password.",
+        });
+    }
 };
 
 export const generateAccessToken = async (req, res) => {

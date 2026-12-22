@@ -28,3 +28,30 @@ frontend copy). Requirement lost: a frontend that shows another user's email on
 their profile page. This changes shipped contract behaviour, so it needs the
 user's explicit decision first.
 **Resolution:**
+
+### F-02 [P3] open - Auth controller still carries unused imports after its import block was edited
+
+**File:** src/api/auth/auth.controller.js:12
+**Found:** 2026-12-22 by /audit (scope: current; lens: quality; independent review)
+**Why it matters:** This change edits the controller's import block and removes
+the unused `verifyUrl` variable, but `verifyEmailHtml` (line 12) and `date` from
+`zod` (line 15) are still imported and never used. Coding standards (Code
+Quality) say to clean up unused imports when editing a file. No runtime effect.
+**Suggested fix:** Delete both import lines. Requirement lost: None.
+**Resolution:**
+
+### F-03 [P3] open - New reset handlers query Prisma from the controller instead of the auth DAO
+
+**File:** src/api/auth/auth.controller.js:317
+**Found:** 2026-12-22 by /audit (scope: current; lens: quality; independent review)
+**Why it matters:** Coding standards (File Organization, Code Quality) say new
+code puts database access in a DAO; `requestPasswordReset` (lines 317, 322) and
+`confirmPasswordReset` (line 366) call `prisma.user` directly, although
+`auth.dao.js` already exposes `getUserByEmail`. The spec's wording ("in one
+`prisma.user.updateMany`") and the neighbouring verify/resend handlers follow the
+same direct pattern, so this is drift rather than a defect.
+**Suggested fix:** Use `authDao.getUserByEmail` for the lookup and add small DAO
+functions for storing the reset token and for the conditional `updateMany`,
+keeping the token and expiry in its `where`. Requirement lost: None. Optional;
+the user may accept it as matching the file's existing pattern.
+**Resolution:**

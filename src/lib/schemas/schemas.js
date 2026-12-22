@@ -4,17 +4,19 @@ import { z } from "zod";
 // ==========================================
 // 1. AUTHENTICATION SCHEMAS
 // ==========================================
+const passwordRule = z
+    .string()
+    .min(8, { error: "Be at least 8 characters long" })
+    .regex(/[a-zA-Z]/, { error: "Contain at least one letter." })
+    .regex(/[0-9]/, { error: "Contain at least one number." })
+    .regex(/[^a-zA-Z0-9]/, {
+        error: "Contain at least one special character.",
+    })
+    .trim();
+
 const professionalBodySchema = z.object({
     email: z.email({ error: "Please enter a valid email." }).trim(),
-    password: z
-        .string()
-        .min(8, { error: "Be at least 8 characters long" })
-        .regex(/[a-zA-Z]/, { error: "Contain at least one letter." })
-        .regex(/[0-9]/, { error: "Contain at least one number." })
-        .regex(/[^a-zA-Z0-9]/, {
-            error: "Contain at least one special character.",
-        })
-        .trim(),
+    password: passwordRule,
     role: z.literal("professional"),
     firstName: z
         .string()
@@ -39,15 +41,7 @@ const professionalBodySchema = z.object({
 
 const recruiterBodySchema = z.object({
     email: z.email({ error: "Please enter a valid email." }).trim(),
-    password: z
-        .string()
-        .min(8, { error: "Be at least 8 characters long" })
-        .regex(/[a-zA-Z]/, { error: "Contain at least one letter." })
-        .regex(/[0-9]/, { error: "Contain at least one number." })
-        .regex(/[^a-zA-Z0-9]/, {
-            error: "Contain at least one special character.",
-        })
-        .trim(),
+    password: passwordRule,
     role: z.literal("recruiter"),
     firstName: z
         .string()
@@ -142,6 +136,14 @@ export const resendVerificationSchema = {
 export const passwordResetSchema = {
     body: z.object({
         email: z.string().email("Invalid email format"),
+    }),
+};
+
+export const confirmPasswordResetSchema = {
+    body: z.object({
+        email: z.string().email("Invalid email format"),
+        token: z.string().min(1, "Reset token is required"),
+        password: passwordRule,
     }),
 };
 

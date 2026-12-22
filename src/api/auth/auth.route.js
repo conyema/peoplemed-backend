@@ -10,6 +10,8 @@ import {
     signInSchema,
     verifyEmailSchema,
     resendVerificationSchema,
+    passwordResetSchema,
+    confirmPasswordResetSchema,
 } from "../../lib/schemas/schemas.js";
 import {
     getCurrentSession,
@@ -21,6 +23,8 @@ import {
     register,
     resendVerificationEmail,
     verifyEmail,
+    requestPasswordReset,
+    confirmPasswordReset,
 } from "./auth.controller.js";
 import { authLimiter } from "../../middleware/rateLimiter.js";
 import { authJWT, authorize } from "../../middleware/auth.js";
@@ -77,6 +81,20 @@ router.post(
     authLimiter,
     validate(resendVerificationSchema),
     resendVerificationEmail,
+);
+
+router.post(
+    "/forgot-password",
+    authLimiter,
+    validate(passwordResetSchema),
+    requestPasswordReset,
+);
+
+router.post(
+    "/reset-password",
+    authLimiter,
+    validate(confirmPasswordResetSchema),
+    confirmPasswordReset,
 );
 
 router.get(
