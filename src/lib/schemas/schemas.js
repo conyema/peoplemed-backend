@@ -4,7 +4,7 @@ import { z } from "zod";
 // ==========================================
 // 1. AUTHENTICATION SCHEMAS
 // ==========================================
-export const professionalSchema = z.object({
+const professionalBodySchema = z.object({
     email: z.email({ error: "Please enter a valid email." }).trim(),
     password: z
         .string()
@@ -15,17 +15,15 @@ export const professionalSchema = z.object({
             error: "Contain at least one special character.",
         })
         .trim(),
-    role: z.enum(["professional", "recruiter"]),
+    role: z.literal("professional"),
     firstName: z
         .string()
         .min(2, { error: "Name must be at least 2 characters long." })
-        .trim()
-        .optional(),
+        .trim(),
     lastName: z
         .string()
         .min(2, { error: "Name must be at least 2 characters long." })
-        .trim()
-        .optional(),
+        .trim(),
 
     // location: z.string().optional(),
     country: z.string().optional(),
@@ -35,12 +33,11 @@ export const professionalSchema = z.object({
 
     // Only Professional
     specialization: z.string().optional(),
-    verificationStatus: z.string().optional(),
     nyscCertUrl: z.string().optional(),
     licenceNumber: z.string().optional(),
 });
 
-export const recruiterSchema = z.object({
+const recruiterBodySchema = z.object({
     email: z.email({ error: "Please enter a valid email." }).trim(),
     password: z
         .string()
@@ -51,17 +48,15 @@ export const recruiterSchema = z.object({
             error: "Contain at least one special character.",
         })
         .trim(),
-    role: z.enum(["professional", "recruiter"]),
+    role: z.literal("recruiter"),
     firstName: z
         .string()
         .min(2, { error: "Name must be at least 2 characters long." })
-        .trim()
-        .optional(),
+        .trim(),
     lastName: z
         .string()
         .min(2, { error: "Name must be at least 2 characters long." })
-        .trim()
-        .optional(),
+        .trim(),
 
     // location: z.string().optional(),
     country: z.string(),
@@ -73,8 +68,11 @@ export const recruiterSchema = z.object({
     institutionName: z.string(),
     institutionType: z.string(),
     cacReg: z.string().optional(),
-    isVerified: z.boolean().optional(),
 });
+
+export const professionalSchema = { body: professionalBodySchema };
+
+export const recruiterSchema = { body: recruiterBodySchema };
 
 export const registerSchema = {
     body: z

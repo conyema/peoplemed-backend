@@ -109,7 +109,6 @@ export const login = async (req, res, next) => {
 
     try {
         const user = await authDao.getUserByEmail(email);
-        debug(user);
 
         if (!user || !(await bcrypt.compare(password, user.password))) {
             return res.status(401).json({
@@ -234,9 +233,9 @@ export const verifyEmail = async (req, res) => {
             message: "Email verified successfully. You can now log in.",
         });
     } catch (error) {
+        debug(error);
         return res.status(500).json({
             message: "Failed to verify email.",
-            error: error.message,
         });
     }
 };
@@ -297,9 +296,9 @@ export const resendVerificationEmail = async (req, res) => {
                 "Verification email sent successfully. Please check your inbox.",
         });
     } catch (error) {
+        debug(error);
         return res.status(500).json({
             message: "Failed to process request.",
-            error: error.message,
         });
     }
 };

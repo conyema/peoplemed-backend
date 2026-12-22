@@ -33,6 +33,8 @@ Shipped (adopted from the existing code):
 Roadmap:
 
 - [ ] 12. **Security hardening** - require auth on admin `/professionals`, fail fast without `JWT_SECRET`, fix `authorize([...])` array calls that always 403 (e.g. `GET /profile/:username`), consistent `{ success, message, data, error }` responses, no internal error messages leaked to clients
+  - [x] 12a. **Access control and validation** - admin route auth, required `JWT_SECRET`, fix array `authorize` calls and the profile lookup, validate registration and profile update bodies, block self-set verification fields, stop leaking internal error messages
+  - [ ] 12b. **Consistent response shape** - every endpoint returns `{ success, message, data, error }`; a contract change coordinated with the frontend
 - [ ] 13. **Password reset** - request and confirm endpoints using the existing hashed reset token fields
 - [ ] 14. **Unit test runner** - add a runner and first tests for validators and pure helpers
 - [ ] 15. **Forum edit and delete** - authors edit and delete their own posts and comments

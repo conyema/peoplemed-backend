@@ -1,6 +1,6 @@
 # PeopleMed Backend - Project Overview
 
-<!-- blueprint:source-hash db1e8d897d68dc18b6ce0ba630aa12a7229fe18226e374d57af4c394b59bb5b5 -->
+<!-- blueprint:source-hash 67b94a0cc319ec0e91490d57b52635b4c0e57b3a0653ee8c0df1840ce45633a8 -->
 
 > The backend API for PeopleMed, a trusted two-sided network linking healthcare
 > professionals and health institutions through job matching, a professional
@@ -57,7 +57,9 @@ Shipped:
 
 Roadmap:
 
-12. **Security hardening** - next up; auth on admin routes, required `JWT_SECRET`, fix array `authorize` calls, consistent responses, no leaked errors.
+12. **Security hardening**, split in two:
+    - 12a. **Access control and validation** - next up; admin route auth, required `JWT_SECRET`, `authorize` and profile lookup fixes, validated registration and profile bodies, no self-set verification, no leaked errors.
+    - 12b. **Consistent response shape** - `{ success, message, data, error }` everywhere; coordinated with the frontend.
 13. **Password reset** - request and confirm using existing token fields.
 14. **Unit test runner** - runner plus first tests for validators and helpers.
 15. **Forum edit and delete** - authors manage their own posts and comments.

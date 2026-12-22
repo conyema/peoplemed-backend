@@ -8,7 +8,7 @@ const debug = Debug("app:authentication");
  */
 export const authJWT = (req, res, next) => {
     const authHeader = req.headers.authorization;
-    const authSecret = process.env.JWT_SECRET || "secret";
+    const authSecret = process.env.JWT_SECRET;
 
     // Return early if not authenticated
     if (!authHeader || !authHeader.startsWith("Bearer ")) {

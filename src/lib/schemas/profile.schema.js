@@ -22,7 +22,6 @@ export const professionalBodySchema = z.object({
     yearsOfExperience: z.coerce.number().int().min(0),
     //yearsOfExperience: z.number().int(),
     specialization: z.string().optional(),
-    verificationStatus: z.string().optional(),
     nyscCertUrl: z.string().optional(),
     licenceNumber: z.string().optional(),
 });
@@ -52,22 +51,12 @@ export const recruiterBodySchema = z.object({
 });
 
 export const updateRecruiterSchema = {
-    params: z.object({
-        // profileId: z.string().uuid("Invalid job ID format"),
-        userName: z.string(),
-    }),
     body: recruiterBodySchema.partial(),
 };
 
 export const updateProfessionalSchema = {
-    params: z.object({
-        // profileId: z.string().uuid("Invalid job ID format"),
-        userName: z.string(),
-    }),
     body: professionalBodySchema.partial(),
 };
-
-import { z } from "zod";
 
 export const updateProfileSchema = z.object({
     username: z

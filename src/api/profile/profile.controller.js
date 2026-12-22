@@ -102,11 +102,9 @@ export async function getCurrentUser(req, res, next) {
 
 export const getPublicProfile = async (req, res, next) => {
     try {
-        const userName = req.params?.id;
+        const user = await profileDao.getUserByUsername(req.params.username);
 
-        const user = await profileDao.getUserByUsername(userName);
-
-        if (!user.professional && !user.recruiter) {
+        if (!user || (!user.professional && !user.recruiter)) {
             return res.status(404).json({
                 success: false,
                 message: "User profile not found",
@@ -157,9 +155,7 @@ export const updateRecruiter = async (req, res) => {
             .json({ message: "user updated successfully.", user: updateduser });
     } catch (error) {
         debug("Error updating user:", error);
-        return res
-            .status(500)
-            .json({ message: "Failed to update user.", error: error.message });
+        return res.status(500).json({ message: "Failed to update user." });
     }
 };
 
@@ -195,8 +191,6 @@ export const updateProfessional = async (req, res) => {
             .json({ message: "user updated successfully.", user: updateduser });
     } catch (error) {
         debug("Error updating user:", error);
-        return res
-            .status(500)
-            .json({ message: "Failed to update user.", error: error.message });
+        return res.status(500).json({ message: "Failed to update user." });
     }
 };

@@ -3,7 +3,10 @@ import rateLimit from "express-rate-limit";
 
 // Import validation schemas and middleware
 import validate from "../../middleware/validator.js";
-import {} from "../../lib/schemas/schemas.js";
+import {
+    updateProfessionalSchema,
+    updateRecruiterSchema,
+} from "../../lib/schemas/profile.schema.js";
 import {
     getCurrentUser,
     getPublicProfile,
@@ -29,7 +32,7 @@ router.get(
 router.get(
     "/:username",
     authJWT,
-    authorize(["professional", "recruiter", "admin"]),
+    authorize("professional", "recruiter", "admin"),
     getPublicProfile,
 );
 
@@ -41,12 +44,19 @@ router.get(
     getUserById,
 );
 */
-router.patch("/recruiter", authJWT, authorize("recruiter"), updateRecruiter);
+router.patch(
+    "/recruiter",
+    authJWT,
+    authorize("recruiter"),
+    validate(updateRecruiterSchema),
+    updateRecruiter,
+);
 
 router.patch(
     "/professional",
     authJWT,
     authorize("professional"),
+    validate(updateProfessionalSchema),
     updateProfessional,
 );
 

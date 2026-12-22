@@ -38,7 +38,7 @@ export const createJob = async (req, res) => {
         debug(error);
         return res
             .status(500)
-            .json({ message: "Failed to create job.", error: error.message });
+            .json({ message: "Failed to create job." });
     }
 };
 
@@ -68,9 +68,8 @@ export const updateJob = async (req, res) => {
             .status(200)
             .json({ message: "Job updated successfully.", job: updatedJob });
     } catch (error) {
-        return res
-            .status(500)
-            .json({ message: "Failed to update job.", error: error.message });
+        debug(error);
+        return res.status(500).json({ message: "Failed to update job." });
     }
 };
 

@@ -19,7 +19,12 @@ const router = express.Router();
  */
 
 // Get all professionals (bulk) with profiles and experiences
-router.get("/professionals", getAllProfessionals);
+router.get(
+    "/professionals",
+    authJWT,
+    authorize("admin"),
+    getAllProfessionals,
+);
 
 // Get professional experience by professional ID
 router.get(

@@ -15,3 +15,5 @@
 - [all] cPanel Node.js version: 22.24.0 (the one i use currently)
 - [all] API domain: api.peoplemed.ng
 - [all] Deploys: sometime git pull insode cPanel at other times, direct file/folder upload
+- [12] Split item 12: 12a now, 12b later. 12a Access control and validation; 12b Consistent response shape, a contract change done with the frontend.
+- [all] Feature branches start from and merge back into main, after catching main up to demo-mvp-mysql

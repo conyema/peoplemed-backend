@@ -49,7 +49,7 @@ Error:
 > Not every endpoint follows this yet. Some return `{ message }` or
 > `{ message, job }` without `success`/`data` (marked **shape varies** below).
 > Read `message` defensively and rely on the HTTP status for success or failure.
-> Backend item 12 makes the shape consistent.
+> Backend item 12b makes the shape consistent.
 
 ### Standard errors
 
@@ -111,8 +111,8 @@ Public, auth limiter.
 |---|---|---|---|
 | `email` | string | yes | valid email |
 | `password` | string | yes | 8+ chars, at least one letter, one digit, one special character |
-| `role` | `"professional"` | yes | |
-| `firstName`, `lastName` | string | no | 2+ chars |
+| `role` | `"professional"` | yes | must be exactly `"professional"` |
+| `firstName`, `lastName` | string | yes | 2+ chars |
 | `country`, `city` | string | no | |
 | `phoneNumber` | string | no | E.164, for example `+2348012345678` |
 | `specialization` | string | no | |
@@ -120,13 +120,13 @@ Public, auth limiter.
 | `nyscCertUrl` | string | no | URL of an already-uploaded file (there is no upload endpoint) |
 
 `201 { success, message, data: { userId, role } }`. Sends a verification email
-(valid 24 hours). `409` if the email exists.
-
-> Do not send `verificationStatus`. See Known issues.
+(valid 24 hours). `400 "Validation failed"` with `errors` for bad input; `409`
+if the email exists. Fields not listed (including `verificationStatus`) are
+ignored: new professionals always start `unverified`.
 
 ### `POST /auth/register/recruiter`
 
-Same as professional, with `role: "recruiter"` and:
+Same as professional, with `role` exactly `"recruiter"` and:
 
 | Field | Type | Required |
 |---|---|---|
@@ -134,7 +134,8 @@ Same as professional, with `role: "recruiter"` and:
 | `institutionName`, `institutionType` | string | yes |
 | `cacReg` | string | no |
 
-> Do not send `isVerified`. See Known issues.
+Fields not listed (including `isVerified`) are ignored: new recruiters always
+start unverified.
 
 ### `POST /auth/login`
 
@@ -191,9 +192,9 @@ Fields that don't apply to the role are `""` (or `undefined` for
 
 ### `GET /profile/:username`
 
-Authenticated. Intended to return the same fields as `/me` plus `username`.
-
-> Currently always fails. See Known issues.
+Authenticated, any role. `200 data:` the same fields as `/me` plus `username`.
+`404 "User profile not found"` when the username doesn't exist or has no
+professional or recruiter profile (admins have none).
 
 ### `PATCH /profile/professional`
 
@@ -210,8 +211,10 @@ Recruiter only. Body: any of `firstName`, `lastName`, `phoneNumber`,
 
 `200 { message, user }`. **Shape varies.**
 
-> No server-side validation on either PATCH yet. Validate on the client and
-> send only the fields listed.
+Both PATCHes validate with the same rules as registration (names 2+ chars,
+E.164 `phoneNumber`, `yearsOfExperience` an integer >= 0) and return
+`400 "Validation failed"` with `errors` for bad input. Fields not listed,
+including `verificationStatus` and `isVerified`, are ignored.
 
 ## Jobs
 
@@ -378,7 +381,7 @@ Editing and deleting posts and comments are not available yet (backend item 15).
 
 All admin-only, except as noted.
 
-- `GET /admin/professionals?page&limit` - `data: { professionals, total, page, limit, pageCount }`. **No auth today**; see Known issues.
+- `GET /admin/professionals?page&limit` - `data: { professionals, total, page, limit, pageCount }`.
 - `GET /admin/professionals/:professionalId/experience` - `data: ProfessionalExperience[]`, newest first.
 - `GET /admin/jobs?page&limit` - `data: { jobs, total, page, limit, pageCount }`.
 
@@ -413,15 +416,12 @@ job_salary_currency, job_salary_period, job_posted_at, search_role`
 
 ## Known issues
 
-Backend item 12 (security hardening) owns most of these. Don't build
-workarounds that depend on the broken behaviour.
+Backend item 12b (consistent response shape) owns the shape issue; the rest
+are open bugs. Don't build workarounds that depend on the broken behaviour.
 
-1. **`GET /profile/:username` always fails.** It returns 403 for every role, and the handler reads the wrong route parameter.
-2. **`GET /admin/professionals` has no auth.** Treat it as admin-only anyway.
-3. **Registration and profile PATCH bodies are not validated server-side.** The rules above are the intended contract. Never send `verificationStatus` or `isVerified`: the server would currently accept them.
-4. **`POST /auth/resend-verification` emails a broken link.** The new token is not generated correctly.
-5. **`GET /jobs` with `search` or `state` returns 500.** Use `title` for text search until fixed.
-6. **`GET /jobs/recommended` ignores location.** Only specialization is used.
-7. **Email verification is not enforced.** Unverified users can use every endpoint. Use `isVerified` from `/profile/me` or `/auth/session` for any UI nudges.
-8. **`token_expiry` in the login response is wrong.** Use the JWT `exp` claim.
-9. **Response shapes vary.** Endpoints marked "shape varies" omit `success`/`data`.
+1. **`POST /auth/resend-verification` emails a broken link.** The new token is not generated correctly.
+2. **`GET /jobs` with `search` or `state` returns 500.** Use `title` for text search until fixed.
+3. **`GET /jobs/recommended` ignores location.** Only specialization is used.
+4. **Email verification is not enforced.** Unverified users can use every endpoint. Use `isVerified` from `/profile/me` or `/auth/session` for any UI nudges.
+5. **`token_expiry` in the login response is wrong.** Use the JWT `exp` claim.
+6. **Response shapes vary.** Endpoints marked "shape varies" omit `success`/`data`.
